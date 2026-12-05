@@ -1,6 +1,6 @@
 const byId = id => document.getElementById(id);
-const articles = Array.from(document.querySelectorAll("article"));
-const rows = Array.from(document.querySelectorAll("nav li")).map(row => {
+const articles = Array.from(document.querySelectorAll("#briefings article"));
+const rows = Array.from(document.querySelectorAll("#briefings nav li")).map(row => {
   const article = byId(row.querySelector("a").hash.slice(1));
   return {row, article, text: article.textContent.toLowerCase()};
 });
@@ -17,7 +17,26 @@ function filter() {
   byId("count").textContent = count + (count === 1 ? " document" : " documents");
 }
 function selectDocument(scroll) {
-  const target = byId(decodeURIComponent(location.hash.slice(1))) || byId(document.body.dataset.latest);
+  let fragment;
+  try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { fragment = ""; }
+  const target = byId(fragment) || byId("map");
+  const archive = Boolean(target.closest("#briefings"));
+  byId("database").hidden = archive;
+  byId("briefings").hidden = !archive;
+  for (const a of document.querySelectorAll("#topics a[href^='#']")) {
+    const active = a.hash === "#" + target.id || (archive && a.hash === "#briefings");
+    a.setAttribute("aria-current", active ? "location" : "false");
+  }
+  if (!archive) {
+    const database = byId("database");
+    const overview = target.id === "map";
+    for (const panel of database.children) {
+      panel.hidden = overview ? !(panel.id === "map" || panel.classList.contains("cards"))
+                              : !panel.contains(target);
+    }
+    if (scroll) target.scrollIntoView();
+    return;
+  }
   const selected = target.closest("article") || byId(document.body.dataset.latest);
   for (const article of articles) article.hidden = article !== selected;
   for (const {row, article} of rows) {
@@ -29,3 +48,14 @@ for (const id of ["query", "topic", "month"]) byId(id).addEventListener("input",
 window.addEventListener("hashchange", () => selectDocument(true));
 filter();
 selectDocument(Boolean(location.hash));
+
+const menu = document.querySelector(".topic-menu");
+const toggle = menu.querySelector("button");
+function showMenu(open) {
+  menu.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+}
+toggle.addEventListener("click", () => showMenu(!menu.classList.contains("open")));
+menu.querySelector("nav").addEventListener("click", event => {
+  if (event.target.closest("a")) showMenu(false);
+});

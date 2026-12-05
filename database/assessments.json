@@ -1,0 +1,472 @@
+[
+  {
+    "capability": "inference",
+    "dimension": "context",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "radiance-long",
+      "strata-four"
+    ],
+    "sources": [],
+    "frontier": "One nominal 256k run; separate Strata retrieval succeeded at 188,038 tokens.",
+    "local": "Trial one slot on the 32 GiB R9700.",
+    "gap": "Exact occupied tokens and 256k retention remain open.",
+    "next": "Count input tokens and recover two distinct needles at different depths."
+  },
+  {
+    "capability": "inference",
+    "dimension": "speed",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "radiance-long",
+      "vulkan-short"
+    ],
+    "sources": [
+      "trial"
+    ],
+    "frontier": "222 tok/s and 27.8 s to first token at nominal 256k in one tester report.",
+    "local": "Trial stock Radiance IQ4R-V4 before tuning Vulkan.",
+    "gap": "Cold prefill and reused-prefix behavior need matched timings.",
+    "next": "Record both latencies and p50 decode on identical inputs."
+  },
+  {
+    "capability": "inference",
+    "dimension": "slots",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "strata-four"
+    ],
+    "sources": [],
+    "frontier": "143.2 aggregate tok/s at four short requests using host experts.",
+    "local": "Keep a one-slot baseline before enabling concurrency.",
+    "gap": "Full slots and GPU-only expert residency unverified.",
+    "next": "Log per-slot occupancy, expert placement and peak VRAM/RAM."
+  },
+  {
+    "capability": "inference",
+    "dimension": "parity",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "radiance-long",
+      "vulkan-short"
+    ],
+    "sources": [
+      "trial"
+    ],
+    "frontier": "Bounded measurements include a reasoning-enabled Vulkan run.",
+    "local": "Retain Flash-Next as the control and fallback.",
+    "gap": "Numerical parity, coding correctness and image input remain unverified.",
+    "next": "Require verified tasks, tool/vision correctness and lower median time to correct."
+  },
+  {
+    "capability": "delivery",
+    "dimension": "quality",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "pr-review",
+      "mirrorcode",
+      "bounded-local"
+    ],
+    "sources": [],
+    "frontier": "Hosted MirrorCode reached 77%; passing SWE-bench tests alone missed merge issues.",
+    "local": "Compare Flash-Next and Qwen4 under the same harness.",
+    "gap": "Local reviewable completion rate unknown.",
+    "next": "Compile, test and independently review representative changes."
+  },
+  {
+    "capability": "delivery",
+    "dimension": "recovery",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "mirrorcode"
+    ],
+    "sources": [],
+    "frontier": "Hosted reimplementation tasks exercise a longer horizon.",
+    "local": "Inject one tool failure and require a clean rollback.",
+    "gap": "No matched local recovery result.",
+    "next": "Measure successful recovery and residual broken state."
+  },
+  {
+    "capability": "delivery",
+    "dimension": "cost",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "pr-review"
+    ],
+    "sources": [],
+    "frontier": "Review can uncover work remaining after tests pass.",
+    "local": "Time through accepted patch, including retries.",
+    "gap": "Cost and time per correct result unknown.",
+    "next": "Compare matched tasks with fixed budgets and review criteria."
+  },
+  {
+    "capability": "delivery",
+    "dimension": "tools",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "bounded-local"
+    ],
+    "sources": [
+      "agentopt"
+    ],
+    "frontier": "AgentOpt describes harness optimization; the local evaluation pins one setup.",
+    "local": "Keep the tool schema and error policy fixed for the first comparison.",
+    "gap": "No demonstrated adaptive local harness.",
+    "next": "Replay schema-valid calls and failures across two harness configurations."
+  },
+  {
+    "capability": "verification",
+    "dimension": "shapes",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [],
+    "sources": [
+      "shacl"
+    ],
+    "frontier": "SHACL checks graph shapes against vocabulary constraints.",
+    "local": "Model SKU, warehouse, reservation and quantities.",
+    "gap": "Temporal rules exceed shape validation.",
+    "next": "Reject a malformed reservation and accept a well-formed one."
+  },
+  {
+    "capability": "verification",
+    "dimension": "spec",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "nl-spec",
+      "spec-bench"
+    ],
+    "sources": [],
+    "frontier": "Executable specification benchmarks check generated models.",
+    "local": "Translate bounded inventory reservation rules into TLA+.",
+    "gap": "Correct translation of domain intent is open.",
+    "next": "Reject a deliberately wrong specification."
+  },
+  {
+    "capability": "verification",
+    "dimension": "checking",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "nl-spec",
+      "spec-bench"
+    ],
+    "sources": [
+      "tla"
+    ],
+    "frontier": "SANY and TLC support syntax and bounded model checks.",
+    "local": "Check conservation and retry idempotency on small state spaces.",
+    "gap": "Passing a vacuous model gives no behavioral assurance.",
+    "next": "Produce counterexamples for injected transition faults."
+  },
+  {
+    "capability": "verification",
+    "dimension": "conformance",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "spec-bench"
+    ],
+    "sources": [],
+    "frontier": "Executable specifications provide reference behavior.",
+    "local": "Compare independent C# traces with the model.",
+    "gap": "No local ontology-to-implementation guarantee.",
+    "next": "Detect a separately wrong implementation and confirm its repaired trace."
+  },
+  {
+    "capability": "image",
+    "dimension": "identity",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "qimage-native",
+      "klein"
+    ],
+    "sources": [],
+    "frontier": "Multi-reference inputs available; ten inputs supported in Qwen workflow.",
+    "local": "Pair identical references across both engines.",
+    "gap": "Identity retention remains unmeasured.",
+    "next": "Blind-score subject consistency at 1024 and 2048."
+  },
+  {
+    "capability": "image",
+    "dimension": "edit",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "klein",
+      "h3-image"
+    ],
+    "sources": [],
+    "frontier": "Klein exposes bounding boxes; H3 demonstrates reference edits.",
+    "local": "Use identical target and protected regions.",
+    "gap": "Leakage outside the edit mask unknown.",
+    "next": "Score intended change and preservation separately."
+  },
+  {
+    "capability": "image",
+    "dimension": "format",
+    "date": "2026-12-05",
+    "status": "demonstrated-elsewhere",
+    "events": [
+      "qimage-native",
+      "h3-image"
+    ],
+    "sources": [],
+    "frontier": "Native 2K RGBA is documented; H3 describes 4K.",
+    "local": "Inspect exported alpha at subject boundaries.",
+    "gap": "Useful transparent detail at output resolution unverified locally.",
+    "next": "Inspect edge halos and native dimensions on fixed samples."
+  },
+  {
+    "capability": "image",
+    "dimension": "fit",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "klein"
+    ],
+    "sources": [],
+    "frontier": "A 5070 timing combines quantization and distillation.",
+    "local": "Measure the complete workflow on a 16 GiB 5060 Ti.",
+    "gap": "Local peak and equal-quality latency unknown.",
+    "next": "Log cold/warm runtime and peak allocation at both sizes."
+  },
+  {
+    "capability": "visual-qa",
+    "dimension": "typed",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "d3-jev"
+    ],
+    "sources": [
+      "piccolo",
+      "piccolo-matrix"
+    ],
+    "frontier": "Piccolo reports VL decision performance for its 27B model; d3-flash evaluates multimodal decisions.",
+    "local": "Test full Piccolo-4B-VL with paired images and a typed response.",
+    "gap": "The text-only GGUF path cannot validate image use.",
+    "next": "Swap the image while holding text fixed and verify schema-valid decisions."
+  },
+  {
+    "capability": "visual-qa",
+    "dimension": "rubric",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "d3-jev"
+    ],
+    "sources": [],
+    "frontier": "Published decision benchmarks cover their own rubrics.",
+    "local": "Use held-out accepted and rejected edits.",
+    "gap": "Discrimination and calibration on edit defects unknown.",
+    "next": "Measure false accepts, false rejects and confidence calibration."
+  },
+  {
+    "capability": "visual-qa",
+    "dimension": "fit",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "d3-jev"
+    ],
+    "sources": [
+      "piccolo-matrix"
+    ],
+    "frontier": "Published checkpoint sizes identify full VL candidates.",
+    "local": "Instrument full 4B-VL before testing d3-flash 9B.",
+    "gap": "No verified resident 16 GiB configuration.",
+    "next": "Record image preprocessing, allocator peak and end-to-end latency."
+  },
+  {
+    "capability": "video",
+    "dimension": "format",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "ltx-av",
+      "ltx-multi"
+    ],
+    "sources": [],
+    "frontier": "Open LTX-2.5 provides a short generation path.",
+    "local": "Start with a 3 s, 480p clip and fixed input/seed.",
+    "gap": "Sustainable duration × resolution × fps unknown.",
+    "next": "Record actual frames, resolution, fps and wall time."
+  },
+  {
+    "capability": "video",
+    "dimension": "continuity",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "ltx-multi",
+      "h3-native"
+    ],
+    "sources": [],
+    "frontier": "Multi-shot control is available.",
+    "local": "Compare movement and identity over one short shot first.",
+    "gap": "Long consistent multi-shot output unverified.",
+    "next": "Blind-score subject drift and continuity over matched shots."
+  },
+  {
+    "capability": "video",
+    "dimension": "control",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "ltx-av",
+      "ltx-multi"
+    ],
+    "sources": [],
+    "frontier": "Native joint A/V and multi-shot workflows exist.",
+    "local": "Specify a timed action and sound cue.",
+    "gap": "Sync precision and edit locality unmeasured.",
+    "next": "Measure onset offset and inspect adjacent frames."
+  },
+  {
+    "capability": "video",
+    "dimension": "fit",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "ltx-multi",
+      "h3-native"
+    ],
+    "sources": [
+      "h3-fit"
+    ],
+    "frontier": "Windows H3 BF16 validation uses staged offload and reused cache.",
+    "local": "Measure cold and cached runs separately on the 16 GiB path.",
+    "gap": "Linux/OCuLink transfer costs unverified.",
+    "next": "Record peak VRAM, transfer volume and time per usable shot."
+  },
+  {
+    "capability": "audio",
+    "dimension": "structure",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "music3-control"
+    ],
+    "sources": [],
+    "frontier": "Author demos use structured captions and lyrics.",
+    "local": "Run repeated matched-length prompts with ACE-Step 2B as baseline.",
+    "gap": "Section adherence across seeds unknown.",
+    "next": "Blind-score requested section order and lyric placement."
+  },
+  {
+    "capability": "audio",
+    "dimension": "voice",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "music3-control"
+    ],
+    "sources": [],
+    "frontier": "Full-song examples demonstrate prompted vocals.",
+    "local": "Hold lyrics and arrangement fixed.",
+    "gap": "Repeatability of voice and pronunciation unverified.",
+    "next": "Blind-rate repeated takes for voice consistency."
+  },
+  {
+    "capability": "audio",
+    "dimension": "edits",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "music3-control",
+      "ace-xl"
+    ],
+    "sources": [],
+    "frontier": "Current sources establish releases and generation controls.",
+    "local": "Replace one section and retain its neighbors.",
+    "gap": "Reliable local covers and partial edits lack matched evidence.",
+    "next": "Compare untouched sections and target adherence."
+  },
+  {
+    "capability": "audio",
+    "dimension": "fit",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "ace-xl"
+    ],
+    "sources": [
+      "hot",
+      "ace-fit"
+    ],
+    "frontier": "Official docs favor 2B for low overhead and describe XL mitigation.",
+    "local": "Start with 2B; HOT-Step mixed quant is an artifact-size candidate.",
+    "gap": "File size does not determine peak allocation.",
+    "next": "Measure real memory and time at equal duration."
+  },
+  {
+    "capability": "assets",
+    "dimension": "surface",
+    "date": "2026-12-05",
+    "status": "candidate",
+    "events": [
+      "native-3d"
+    ],
+    "sources": [
+      "trellis-paper",
+      "pixal-paper"
+    ],
+    "frontier": "Image-conditioned generation includes PBR material paths.",
+    "local": "Compare the same references and inspect unseen views.",
+    "gap": "Reference identity and UV coverage unverified.",
+    "next": "Audit silhouettes, UV seams and exported texture maps."
+  },
+  {
+    "capability": "assets",
+    "dimension": "topology",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "native-3d"
+    ],
+    "sources": [],
+    "frontier": "Integration exposes mesh processing.",
+    "local": "Inspect normals, degenerate faces and deformation loops.",
+    "gap": "Reliable rigging and hair topology unestablished.",
+    "next": "Deform a rigged sample and audit failures."
+  },
+  {
+    "capability": "assets",
+    "dimension": "engine",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "native-3d"
+    ],
+    "sources": [],
+    "frontier": "Native export provides an engine-import candidate.",
+    "local": "Import mesh, UVs and textures into the target engine.",
+    "gap": "Material, scale and shading parity unverified.",
+    "next": "Validate imported normals, material channels and dimensions."
+  },
+  {
+    "capability": "assets",
+    "dimension": "runtime",
+    "date": "2026-12-05",
+    "status": "not-established",
+    "events": [
+      "native-3d"
+    ],
+    "sources": [],
+    "frontier": "Native workflows reduce setup dependencies.",
+    "local": "Time fixed references at pinned settings.",
+    "gap": "Measured peak memory and usable-asset latency unknown.",
+    "next": "Record runtime through successful engine import."
+  }
+]

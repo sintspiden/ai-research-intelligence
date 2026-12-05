@@ -1,0 +1,190 @@
+[
+  {
+    "id": "inference",
+    "title": "Local long-context inference",
+    "outcome": "Run one long request with predictable latency, memory use and answer quality.",
+    "dimensions": [
+      {
+        "id": "context",
+        "title": "Occupied context and retention"
+      },
+      {
+        "id": "speed",
+        "title": "Prefill and single-slot decode"
+      },
+      {
+        "id": "slots",
+        "title": "Multi-slot throughput and residency"
+      },
+      {
+        "id": "parity",
+        "title": "Numerical and task parity"
+      }
+    ],
+    "topic": "local"
+  },
+  {
+    "id": "delivery",
+    "title": "Agentic software delivery",
+    "outcome": "Complete a repository change that passes independent checks.",
+    "dimensions": [
+      {
+        "id": "quality",
+        "title": "Reviewable task completion"
+      },
+      {
+        "id": "recovery",
+        "title": "Task horizon and error recovery"
+      },
+      {
+        "id": "cost",
+        "title": "Time and cost to correct"
+      },
+      {
+        "id": "tools",
+        "title": "Tool and harness portability"
+      }
+    ],
+    "topic": "agentic"
+  },
+  {
+    "id": "verification",
+    "title": "Mechanically verifiable software",
+    "outcome": "Connect an explicit specification to executable checks.",
+    "dimensions": [
+      {
+        "id": "shapes",
+        "title": "Vocabulary and data shapes"
+      },
+      {
+        "id": "spec",
+        "title": "Language to executable specification"
+      },
+      {
+        "id": "checking",
+        "title": "Model checking"
+      },
+      {
+        "id": "conformance",
+        "title": "Conformance and counterexample repair"
+      }
+    ],
+    "topic": "agentic"
+  },
+  {
+    "id": "image",
+    "title": "Reference-controlled image editing",
+    "outcome": "Preserve subject identity while applying a requested change.",
+    "dimensions": [
+      {
+        "id": "identity",
+        "title": "Reference and identity fidelity"
+      },
+      {
+        "id": "edit",
+        "title": "Edit isolation and constraints"
+      },
+      {
+        "id": "format",
+        "title": "Resolution and alpha output"
+      },
+      {
+        "id": "fit",
+        "title": "16 GiB latency and memory"
+      }
+    ],
+    "topic": "generative"
+  },
+  {
+    "id": "visual-qa",
+    "title": "Image-conditioned decisions",
+    "outcome": "Answer a question from visible evidence with a checkable decision.",
+    "dimensions": [
+      {
+        "id": "typed",
+        "title": "Image-conditioned typed output"
+      },
+      {
+        "id": "rubric",
+        "title": "Editing-rubric calibration"
+      },
+      {
+        "id": "fit",
+        "title": "Peak VRAM and runtime compatibility"
+      }
+    ],
+    "topic": "generative"
+  },
+  {
+    "id": "video",
+    "title": "Coherent video production",
+    "outcome": "Carry a subject and motion through a usable shot.",
+    "dimensions": [
+      {
+        "id": "format",
+        "title": "Duration, resolution and frame rate"
+      },
+      {
+        "id": "continuity",
+        "title": "Temporal and subject continuity"
+      },
+      {
+        "id": "control",
+        "title": "Shot control and audio sync"
+      },
+      {
+        "id": "fit",
+        "title": "VRAM and PCIe cost"
+      }
+    ],
+    "topic": "generative"
+  },
+  {
+    "id": "audio",
+    "title": "Controllable song and audio production",
+    "outcome": "Produce a usable take with directed structure and sound.",
+    "dimensions": [
+      {
+        "id": "structure",
+        "title": "Section and lyric arrangement"
+      },
+      {
+        "id": "voice",
+        "title": "Vocals and repeatable control"
+      },
+      {
+        "id": "edits",
+        "title": "Partial edits and covers"
+      },
+      {
+        "id": "fit",
+        "title": "Runtime and peak memory"
+      }
+    ],
+    "topic": "generative"
+  },
+  {
+    "id": "assets",
+    "title": "Game-ready 3D assets",
+    "outcome": "Turn a reference into an asset that survives engine import.",
+    "dimensions": [
+      {
+        "id": "surface",
+        "title": "Shape, texture and reference identity"
+      },
+      {
+        "id": "topology",
+        "title": "Topology and rigging"
+      },
+      {
+        "id": "engine",
+        "title": "Engine handoff"
+      },
+      {
+        "id": "runtime",
+        "title": "Generation runtime"
+      }
+    ],
+    "topic": "generative"
+  }
+]

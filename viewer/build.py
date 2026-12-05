@@ -115,6 +115,10 @@ def render(path, raw, docs, ids, targets):
 
 
 def build(public=False):
+    import sys
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(HERE))
+    import capabilities
     paths = list(ROOT.glob("*.md"))
     for section in SECTIONS:
         paths.extend((ROOT / section).rglob("*.md"))
@@ -123,7 +127,7 @@ def build(public=False):
     if public:
         approved = json.loads((HERE / "public-sources.json").read_text())
         available = {p.relative_to(ROOT).as_posix(): p for p in paths}
-        paths = [available[name] for name in approved]
+        paths = [available[name] for name in approved if not name.startswith("database/")]
     docs = {}
     for p in paths:
         if p.resolve() != p or not p.is_file():
@@ -152,6 +156,8 @@ def build(public=False):
         articles.append(f'<article id="{ident}" {"hidden" if p != latest else ""}><small>{esc(p)}</small>{render(p, raw, docs, ids, targets)}</article>')
     if targets - ids:
         raise ValueError(f"Missing internal anchors: {targets - ids}")
+    records = capabilities.load(ROOT, approved if public else None)
+    topic_menu, capability_map = capabilities.render(records)
     css = (HERE / "reader.css").read_text()
     js = (HERE / "reader.js").read_text()
     digest = base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()
@@ -162,12 +168,13 @@ def build(public=False):
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Research intelligence</title><style>{css}</style></head><body data-latest="{key(latest)}">
-<header><b>Research intelligence</b><a href="#{key(latest)}">Latest digest</a></header>
-<main><aside><h2>Browse research</h2><label>Search<input id="query" type="search" placeholder="Search all research"></label>
+<header><b>Research intelligence</b><div><a href="#map">Capability map</a> · <a href="#changes">History</a> · <a href="#briefings">Briefing archive</a></div></header>
+<div class="layout">{topic_menu}<div class="content"><div class="map" id="database">{capability_map}</div>
+<main id="briefings" hidden><aside><h2>Briefing archive</h2><label>Search<input id="query" type="search" placeholder="Search all research"></label>
 <div class="filters"><label>Topic<select id="topic"><option value="">All topics</option>{options}</select></label>
 <label>Archive<select id="month"><option value="">All dates</option>{archives}</select></label></div>
 <p id="count" role="status"></p><nav aria-label="Research documents"><ul>{''.join(nav)}</ul></nav></aside>
-<section aria-label="Selected document">{''.join(articles)}</section></main><script>{js}</script></body></html>"""
+<section aria-label="Selected document">{''.join(articles)}</section></main></div></div><script>{js}</script></body></html>"""
     dest = ROOT / ("_pages" if public else "_site")
     if public and (dest.is_symlink() or (dest.exists() and any(p.name != "index.html" or not p.is_file() or p.is_symlink() for p in dest.iterdir()))):
         raise ValueError("Unexpected files in Pages artifact directory")

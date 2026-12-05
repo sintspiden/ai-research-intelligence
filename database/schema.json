@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "tables": ["capabilities", "sources", "events", "assessments"],
+  "assessment_key": ["capability", "dimension"]
+}

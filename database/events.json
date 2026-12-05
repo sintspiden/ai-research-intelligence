@@ -1,0 +1,412 @@
+[
+  {
+    "id": "qwen4-release",
+    "date": "2026-12-04",
+    "title": "Qwen4 weights released",
+    "kind": "release",
+    "tier": "author-reported",
+    "capability": "inference",
+    "dimensions": [
+      "context",
+      "parity"
+    ],
+    "sources": [
+      "qwen"
+    ],
+    "scope": {
+      "setting": "35B total parameters, 3B active.",
+      "limitation": "No card fit established."
+    },
+    "outcome": "Downloadable weights and architecture.",
+    "changed": "Enables independent single-card trials."
+  },
+  {
+    "id": "vulkan-short",
+    "date": "2026-12-04",
+    "title": "Vulkan short-prompt control",
+    "kind": "measurement",
+    "tier": "independent-measurement",
+    "capability": "inference",
+    "dimensions": [
+      "speed",
+      "parity"
+    ],
+    "sources": [
+      "wumbo"
+    ],
+    "scope": {
+      "setting": "One R9700, native reasoning, 239 input tokens.",
+      "limitation": "Short input; no matched long-context coding trial."
+    },
+    "outcome": "95.62 decode tokens/s.",
+    "changed": "Provides a pinned sanity control."
+  },
+  {
+    "id": "strata-four",
+    "date": "2026-12-04",
+    "title": "Four-stream experimental Strata test",
+    "kind": "measurement",
+    "tier": "author-reported",
+    "capability": "inference",
+    "dimensions": [
+      "context",
+      "slots"
+    ],
+    "sources": [
+      "strata"
+    ],
+    "scope": {
+      "setting": "Short prompts, host expert tier.",
+      "limitation": "Four filled slots were untested."
+    },
+    "outcome": "81 tok/s single; 143.2 aggregate across four. Separate 188,038-token needle passed.",
+    "changed": "Separates concurrency evidence from retrieval evidence."
+  },
+  {
+    "id": "radiance-long",
+    "date": "2026-12-04",
+    "title": "Radiance nominal 256k test",
+    "kind": "measurement",
+    "tier": "independent-measurement",
+    "capability": "inference",
+    "dimensions": [
+      "speed",
+      "context",
+      "parity"
+    ],
+    "sources": [
+      "egpu"
+    ],
+    "scope": {
+      "setting": "Tester dates the one-R9700 eGPU run December 4. Single sequence, int8 KV.",
+      "limitation": "No raw logs or 256k needle result. Comparator was a dense 27B."
+    },
+    "outcome": "222 tok/s decode and 27.8 s to first token at nominal 256k.",
+    "changed": "Makes calibrated IQ4R-V4 the first throughput trial."
+  },
+  {
+    "id": "pr-review",
+    "date": "2026-03-10",
+    "title": "Human review of SWE-bench passes",
+    "kind": "measurement",
+    "tier": "independent-measurement",
+    "capability": "delivery",
+    "dimensions": [
+      "quality",
+      "cost"
+    ],
+    "sources": [
+      "metr-pr"
+    ],
+    "scope": {
+      "setting": "METR inspected passing software patches.",
+      "limitation": "No local latency or cost benchmark."
+    },
+    "outcome": "Some passing changes were unsuitable for merge.",
+    "changed": "Adds a review criterion beyond passing tests."
+  },
+  {
+    "id": "mirrorcode",
+    "date": "2026-11-20",
+    "title": "Hosted MirrorCode result",
+    "kind": "measurement",
+    "tier": "independent-measurement",
+    "capability": "delivery",
+    "dimensions": [
+      "quality",
+      "recovery"
+    ],
+    "sources": [
+      "mirror"
+    ],
+    "scope": {
+      "setting": "Medium and large software reimplementations with a test suite.",
+      "limitation": "Hosted comparator with bounded tasks."
+    },
+    "outcome": "Opus 5.5 scored 77%.",
+    "changed": "Adds a reference for sustained implementation work."
+  },
+  {
+    "id": "bounded-local",
+    "date": "2026-12-04",
+    "title": "Pinned R9700 evaluation",
+    "kind": "measurement",
+    "tier": "independent-measurement",
+    "capability": "delivery",
+    "dimensions": [
+      "quality",
+      "tools"
+    ],
+    "sources": [
+      "wumbo"
+    ],
+    "scope": {
+      "setting": "Single-card Qwen4 evaluation.",
+      "limitation": "Long-horizon harness parity untested."
+    },
+    "outcome": "Records a reproducible local configuration for bounded tasks.",
+    "changed": "Provides a candidate for same-harness trials."
+  },
+  {
+    "id": "nl-spec",
+    "date": "2026-06-04",
+    "title": "Generated specifications evaluated with SANY and TLC",
+    "kind": "method",
+    "tier": "published-method",
+    "capability": "verification",
+    "dimensions": [
+      "spec",
+      "checking"
+    ],
+    "sources": [
+      "nl-tla"
+    ],
+    "scope": {
+      "setting": "Natural-language specification generation.",
+      "limitation": "A passing model may encode the wrong requirement."
+    },
+    "outcome": "Evaluates parsing and model checking.",
+    "changed": "Gives generation an executable evaluation."
+  },
+  {
+    "id": "spec-bench",
+    "date": "2026-07-26",
+    "title": "TLA+-Bench executable checks",
+    "kind": "method",
+    "tier": "published-method",
+    "capability": "verification",
+    "dimensions": [
+      "spec",
+      "checking",
+      "conformance"
+    ],
+    "sources": [
+      "tlabench"
+    ],
+    "scope": {
+      "setting": "Benchmark of executable specifications.",
+      "limitation": "Generated application conformance remains separate."
+    },
+    "outcome": "Uses checks grounded in runnable models.",
+    "changed": "Provides a second benchmark for specification quality."
+  },
+  {
+    "id": "qimage-native",
+    "date": "2026-09-20",
+    "title": "Qwen-Image native workflow",
+    "kind": "integration",
+    "tier": "author-reported",
+    "capability": "image",
+    "dimensions": [
+      "identity",
+      "format"
+    ],
+    "sources": [
+      "qimage"
+    ],
+    "scope": {
+      "setting": "7B model in ComfyUI.",
+      "limitation": "Input count alone does not establish identity fidelity."
+    },
+    "outcome": "Integrator describes up to ten references and native 2K RGBA.",
+    "changed": "Adds a multi-reference alpha-output candidate."
+  },
+  {
+    "id": "klein",
+    "date": "2026-10-15",
+    "title": "Klein base and distilled workflows",
+    "kind": "integration",
+    "tier": "author-reported",
+    "capability": "image",
+    "dimensions": [
+      "identity",
+      "edit",
+      "fit"
+    ],
+    "sources": [
+      "flux"
+    ],
+    "scope": {
+      "setting": "5.6B models with multi-reference and bounding-box control.",
+      "limitation": "No matched 5060 Ti quality or timing."
+    },
+    "outcome": "Combined distillation and int8 timing used a 5070.",
+    "changed": "Adds an explicit spatial constraint for edit comparisons."
+  },
+  {
+    "id": "h3-image",
+    "date": "2026-11-10",
+    "title": "H3 Image reference-edit announcement",
+    "kind": "demonstration",
+    "tier": "vendor-reported",
+    "capability": "image",
+    "dimensions": [
+      "edit",
+      "format"
+    ],
+    "sources": [
+      "h3image"
+    ],
+    "scope": {
+      "setting": "Vendor workflow.",
+      "limitation": "Local fit and headroom unspecified."
+    },
+    "outcome": "Describes native 4K and six-step reference edits.",
+    "changed": "Adds a higher-resolution comparison."
+  },
+  {
+    "id": "d3-jev",
+    "date": "2026-10-12",
+    "title": "d3-flash Jev snapshot",
+    "kind": "measurement",
+    "tier": "author-reported",
+    "capability": "visual-qa",
+    "dimensions": [
+      "typed",
+      "rubric",
+      "fit"
+    ],
+    "sources": [
+      "d3"
+    ],
+    "scope": {
+      "setting": "9B multimodal model; Jev v0.3.2.",
+      "limitation": "Jev does not measure edit acceptance or local allocator peak."
+    },
+    "outcome": "Model card reports decision benchmark results.",
+    "changed": "Provides a candidate and evaluation baseline."
+  },
+  {
+    "id": "ltx-av",
+    "date": "2026-01-06",
+    "title": "LTX-2 native audio and video",
+    "kind": "integration",
+    "tier": "author-reported",
+    "capability": "video",
+    "dimensions": [
+      "format",
+      "control"
+    ],
+    "sources": [
+      "ltx2"
+    ],
+    "scope": {
+      "setting": "ComfyUI native workflow.",
+      "limitation": "No local sync error measurement."
+    },
+    "outcome": "Audio and video can be generated together.",
+    "changed": "Adds a joint generation path."
+  },
+  {
+    "id": "h3-native",
+    "date": "2026-08-03",
+    "title": "MiniMax H3 native support",
+    "kind": "integration",
+    "tier": "author-reported",
+    "capability": "video",
+    "dimensions": [
+      "fit",
+      "continuity"
+    ],
+    "sources": [
+      "h3video"
+    ],
+    "scope": {
+      "setting": "ComfyUI integration.",
+      "limitation": "Integration alone supplies no local stability result."
+    },
+    "outcome": "Adds another image-to-video comparison.",
+    "changed": "Expands available workflows."
+  },
+  {
+    "id": "ltx-multi",
+    "date": "2026-08-12",
+    "title": "LTX-2.5 open and distilled workflows",
+    "kind": "integration",
+    "tier": "author-reported",
+    "capability": "video",
+    "dimensions": [
+      "format",
+      "continuity",
+      "control",
+      "fit"
+    ],
+    "sources": [
+      "ltx25"
+    ],
+    "scope": {
+      "setting": "Open development and distilled checkpoints.",
+      "limitation": "Hosted Fast/Pro results do not establish open-checkpoint performance."
+    },
+    "outcome": "Native multi-shot generation and a shorter distilled workflow.",
+    "changed": "Adds a practical fixed-shot experiment."
+  },
+  {
+    "id": "ace-xl",
+    "date": "2026-04-02",
+    "title": "ACE-Step XL released",
+    "kind": "release",
+    "tier": "author-reported",
+    "capability": "audio",
+    "dimensions": [
+      "fit",
+      "edits"
+    ],
+    "sources": [
+      "ace",
+      "ace-fit"
+    ],
+    "scope": {
+      "setting": "4B DiT alongside 2B.",
+      "limitation": "Capacity is not a measured quality or speed gain."
+    },
+    "outcome": "Larger checkpoint available with mitigation guidance at 16 GiB.",
+    "changed": "Creates a matched-size comparison."
+  },
+  {
+    "id": "music3-control",
+    "date": "2026-08-13",
+    "title": "Music 3 structured song workflow",
+    "kind": "integration",
+    "tier": "author-reported",
+    "capability": "audio",
+    "dimensions": [
+      "structure",
+      "voice",
+      "edits"
+    ],
+    "sources": [
+      "music3"
+    ],
+    "scope": {
+      "setting": "Native ComfyUI workflow and author demos.",
+      "limitation": "Repeatability and edit preservation unmeasured."
+    },
+    "outcome": "Structured captions and lyrics guide full songs.",
+    "changed": "Exposes controls for section-level evaluation."
+  },
+  {
+    "id": "native-3d",
+    "date": "2026-08-31",
+    "title": "TRELLIS.2 and Pixal3D native integration",
+    "kind": "integration",
+    "tier": "author-reported",
+    "capability": "assets",
+    "dimensions": [
+      "surface",
+      "topology",
+      "engine",
+      "runtime"
+    ],
+    "sources": [
+      "native-3d-workflow",
+      "trellis"
+    ],
+    "scope": {
+      "setting": "ComfyUI native workflow.",
+      "limitation": "No demonstrated game-ready topology, rigging or target-card throughput."
+    },
+    "outcome": "Reference-image generation, mesh processing and material outputs are available without custom nodes.",
+    "changed": "Simplifies a fixed-reference export trial."
+  }
+]

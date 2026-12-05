@@ -1,0 +1,169 @@
+[
+  {
+    "id": "qwen",
+    "title": "Qwen4 release",
+    "url": "https://github.com/QwenLM/qwen4"
+  },
+  {
+    "id": "wumbo",
+    "title": "WumboLabs evaluation",
+    "url": "https://wumbolabs.dev/evaluations/qwen4-35b-a3b/"
+  },
+  {
+    "id": "strata",
+    "title": "Strata contributor report",
+    "url": "https://lcz.me/topic/3510"
+  },
+  {
+    "id": "egpu",
+    "title": "Single-R9700 tester report",
+    "url": "https://www.reddit.com/r/LocalLLM/comments/1yd7nq2/qwen4_35b_compared_to_qwen38_27b_on_1xr9700_egpu/"
+  },
+  {
+    "id": "trial",
+    "title": "Pinned R9700 decision note",
+    "url": "https://github.com/sintspiden/ai-research-intelligence/blob/9306dccd93d5558a280bca956dde2eb9ee0914ba/investigations/qwen4-r9700.md"
+  },
+  {
+    "id": "metr-pr",
+    "title": "METR review of passing PRs",
+    "url": "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/"
+  },
+  {
+    "id": "mirror",
+    "title": "METR MirrorCode evaluation",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+  },
+  {
+    "id": "agentopt",
+    "title": "Microsoft AgentOpt",
+    "url": "https://microsoft.github.io/SkillOpt/agentopt/",
+    "kind": "research project",
+    "topic": "agentic"
+  },
+  {
+    "id": "nl-tla",
+    "title": "Natural-language to TLA+ study",
+    "url": "https://arxiv.org/abs/2606.05792",
+    "kind": "paper",
+    "topic": "agentic"
+  },
+  {
+    "id": "tlabench",
+    "title": "TLA+-Bench",
+    "url": "https://arxiv.org/abs/2607.23425",
+    "kind": "paper",
+    "topic": "agentic"
+  },
+  {
+    "id": "shacl",
+    "title": "W3C SHACL",
+    "url": "https://www.w3.org/TR/shacl/"
+  },
+  {
+    "id": "tla",
+    "title": "TLA+ tools",
+    "url": "https://github.com/tlaplus/tlaplus"
+  },
+  {
+    "id": "qimage",
+    "title": "Qwen-Image integration",
+    "url": "https://blog.comfy.org/p/qwen-image-21-in-comfyui-open-weight"
+  },
+  {
+    "id": "flux",
+    "title": "FLUX Klein integration",
+    "url": "https://blog.comfy.org/p/flux-3-image-klein-in-comfyui-56b"
+  },
+  {
+    "id": "h3image",
+    "title": "H3 Image announcement",
+    "url": "https://blog.comfy.org/p/minimax-h3-image-is-now-available"
+  },
+  {
+    "id": "d3",
+    "title": "d3-flash original model card",
+    "url": "https://huggingface.co/vllm-sr/d3-flash"
+  },
+  {
+    "id": "piccolo",
+    "title": "Piccolo decision model report",
+    "url": "https://github.com/agentscope-ai/Piccolo/blob/main/docs/piccolo-blog.md"
+  },
+  {
+    "id": "piccolo-matrix",
+    "title": "Piccolo model matrix",
+    "url": "https://github.com/agentscope-ai/Piccolo/blob/main/docs/MODELS.md"
+  },
+  {
+    "id": "ltx2",
+    "title": "LTX-2 integration",
+    "url": "https://blog.comfy.org/p/ltx-2-open-source-audio-video-ai"
+  },
+  {
+    "id": "h3video",
+    "title": "H3 video integration",
+    "url": "https://blog.comfy.org/p/minimax-h3-day-0-support-in-comfyui"
+  },
+  {
+    "id": "ltx25",
+    "title": "LTX-2.5 integration",
+    "url": "https://blog.comfy.org/p/ltx-25-day-0-support-in-comfyui"
+  },
+  {
+    "id": "h3-fit",
+    "title": "H3 staged Windows validation",
+    "url": "https://github.com/NoiraDEVIL/NoiraDEVILNodes/blob/main/VALIDATION.md"
+  },
+  {
+    "id": "ace",
+    "title": "ACE-Step release history",
+    "url": "https://github.com/ace-step/ACE-Step-1.5"
+  },
+  {
+    "id": "ace-fit",
+    "title": "ACE-Step GPU compatibility",
+    "url": "https://github.com/ace-step/ACE-Step-1.5/blob/main/docs/en/GPU_COMPATIBILITY.md"
+  },
+  {
+    "id": "music3",
+    "title": "MiniMax Music 3 integration",
+    "url": "https://blog.comfy.org/p/minimax-music-3-state-of-the-art"
+  },
+  {
+    "id": "hot",
+    "title": "HOT-Step-CPP model data",
+    "url": "https://github.com/scragnog/HOT-Step-CPP/blob/master/docs/user/models.md"
+  },
+  {
+    "id": "native-3d-workflow",
+    "title": "Native TRELLIS.2 and Pixal3D workflows",
+    "url": "https://blog.comfy.org/p/trellis2-and-pixal3d-are-now-native"
+  },
+  {
+    "id": "trellis",
+    "title": "TRELLIS.2 original project",
+    "url": "https://github.com/microsoft/TRELLIS.2"
+  },
+  {
+    "id": "trellis-paper",
+    "title": "TRELLIS.2 structured latents paper",
+    "url": "https://arxiv.org/abs/2512.14692",
+    "kind": "paper",
+    "topic": "generative"
+  },
+  {
+    "id": "pixal-paper",
+    "title": "Pixal3D pixel-aligned generation paper",
+    "url": "https://arxiv.org/abs/2605.10922",
+    "kind": "paper",
+    "topic": "generative"
+  },
+  {
+    "id": "freehand",
+    "title": "FreeHand author research project",
+    "url": "https://microsoft.github.io/FreeHand/",
+    "kind": "research project",
+    "topic": "agentic"
+  }
+]

@@ -27,7 +27,7 @@ From the repository root, run the following with Python 3.8 or newer.
 python3 viewer/build.py
 ```
 
-Open `_site/index.html` directly in your browser. Rebuild after pulling updates. The latest dated daily briefing opens first. Use the date archive, topic selector or full-text search to browse. Citations open only when clicked. All generated content stays in the ignored output directory.
+Open `_site/index.html` directly in your browser. Rebuild after pulling updates. The capability map opens first. Choose Briefing archive for the latest dated daily briefing. Use the date archive, topic selector or full-text search to browse. Citations open only when clicked. All generated content stays in the ignored output directory.
 
 Place Markdown in the repository root or under briefings, investigations, landscape, research or watchlists. Evidence accepts Markdown and JSON. Use YYYY-MM-DD in briefing filenames for date sorting. The reader supports headings, paragraphs, lists, tables, bold, inline code, fenced code and Markdown links. Relative research links and heading fragments are checked at build time. Images are rendered as labels and HTML as text.
 
@@ -51,3 +51,16 @@ A normal git commit runs the executable pre-commit hook. It materializes the ind
 Pushes to main and manual dispatch build the public edition with `python3 viewer/build.py --public`. The workflow uploads only `_pages/index.html`. The offline edition includes the complete research collection. The public edition includes only paths and SHA-256 digests reviewed in `viewer/public-sources.json`. Repository files themselves follow the repository's public visibility.
 
 For each public update, review the complete outgoing document and citations for public release, verify its assistant-authored provenance, then record its exact path and `sha256sum` in the manifest. Include any linked research in the same review. Run both builds, commit with the hook and follow the validated publishing procedure above. Verify the Pages workflow and live document links after publication. In Settings → Pages, the build source is GitHub Actions.
+
+## Capability database
+
+Open the generated index at the capability map. Choose a dimension for its assessed frontier, reference-hardware status, next proof and dated history. The History link combines all outcomes. Briefing archive retains document search, filters and original document links.
+
+The database lives under `database/`. Each JSON file is an array of records.
+
+- `capabilities.json` defines stable outcome IDs and dimension IDs scoped to their outcome.
+- `sources.json` maps source IDs to titles and public HTTPS URLs.
+- `events.json` records a stable ID, source-supported date, event kind, evidence tier, capability, dimensions, source IDs, scope, outcome and change. Retain older records. Append a correction with its own date and the earlier event ID in `corrects`.
+- `assessments.json` records one current assessment per capability/dimension pair. Its date is the editorial assessment date. Its event IDs support the stated frontier. Local practicality, gaps and the next proof are recorded separately. An unestablished dimension may have no evidence.
+
+Review changed database files and record their SHA-256 values in the same public source manifest used for research documents. Run both builds and commit through the staged hook. Release dates describe availability; measurement events describe results under stated conditions. Keep outcome and dimension IDs stable for bookmarked histories.
