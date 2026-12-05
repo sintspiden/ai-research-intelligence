@@ -9,6 +9,9 @@ from capabilities import date, fields, indexed, refs, require
 FILE = "database/landscapes.json"
 SECTIONS = (
     ("Ranked experiment harnesses · by use case", ("experiment-harness",)),
+    ("Choose a search policy", ("comparison-benchmark", "parallel-search", "prompt-search")),
+    ("Preserve and review experiment evidence", ("evidence-ledger",)),
+    ("Platform-specific implementations", ("platform-port",)),
     ("Generate examples", ("generator", "teacher-filter")),
     ("Verify and curate", ("curation",)),
     ("Package traces or executable tasks", ("dataset", "packaging")),

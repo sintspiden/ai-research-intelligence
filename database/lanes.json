@@ -3067,11 +3067,15 @@
     "promotion": "Confirm the selected result with independent held-out evaluation.",
     "status": "scoped-evidence",
     "assessed": "2026-12-05",
-    "state": "Fork-and-Flush improved the best ideas an agent pursued within a fixed experiment budget. Its mean min–max normalized score was 0.78, versus 0.47 for a single run and 0.54 for the best of four independent runs; it led on 12 of 13 task means. The authors report relative gains of 66% and 44% at matched total token-credit budgets. These scores measure task objectives. Wall-clock speed, scientific novelty and gains with local models remain unestablished.",
+    "state": "Start with a greedy baseline when a cheap, repeatable metric gives clear feedback. In FML-bench, greedy search nearly matched the strongest tree-search agent; widening exploration after a plateau did best among seven strategies. Fork-and-Flush separately found that fixed-budget branches and fresh chats improved normalized scores on its 13-task suite. These are different experiments. For a C# build-time trial, the practical inference is to preserve correctness checks, freeze the scorer, and rerun the winner on a separately held-out build before adopting it.",
     "sources": [
       "fork-flush",
       "shopify-autoresearch",
-      "auto-bench"
+      "auto-bench",
+      "auto-case-liquid",
+      "auto-case-scroll",
+      "auto-case-eigh",
+      "fml-bench-study"
     ],
     "history": [],
     "facets": [
@@ -3083,7 +3087,7 @@
       {
         "id": "search",
         "label": "Branching, resets and evolutionary search",
-        "state": "In the paper, four initial runs explored independently. At 33% and 66% of the budget, four fresh-context branches explored from a selected workspace, each for about 6% of the budget. Code and results persisted; chat history was cleared. The top-scoring branch continued. Across 11 ablation tasks, means were 0.45 for serial search, 0.55 for flushing alone, 0.57 for forking alone and 0.71 for both. Function-similarity embeddings suggest that runs plateaued in different regions; they cannot prove why. ShinkaEvolve instead maintains a population of scored programs and mutates candidates."
+        "state": "Fork-and-Flush improved the best ideas an agent pursued within a fixed experiment budget. Its mean min–max normalized score was 0.78, versus 0.47 for a single run and 0.54 for the best of four independent runs; it led on 12 of 13 task means. The authors report relative gains of 66% and 44% at matched total token-credit budgets. These scores measure task objectives. Wall-clock speed, scientific novelty and gains with local models remain unestablished. In the paper, four initial runs explored independently. At 33% and 66% of the budget, four fresh-context branches explored from a selected workspace, each for about 6% of the budget. Code and results persisted; chat history was cleared. The top-scoring branch continued. Across 11 ablation tasks, means were 0.45 for serial search, 0.55 for flushing alone, 0.57 for forking alone and 0.71 for both. Function-similarity embeddings suggest that runs plateaued in different regions; they cannot prove why. ShinkaEvolve instead maintains a population of scored programs and mutates candidates."
       },
       {
         "id": "state",
@@ -3099,6 +3103,16 @@
         "id": "benchmarks",
         "label": "Optimization, replication and research conduct",
         "state": "RE-Bench compares score optimization at fixed time horizons with expert baselines. PaperBench grades reproduction of reported work. ResearchGym compares end-to-end experiments with reference results; a standout run alone cannot establish reliability. The September 2026 Autoresearch-Bench tests iterative metric improvement under a time cap with held-out grading. Open-Endedness Bench grades conduct from logs. These measures answer different questions; none by itself certifies a new discovery."
+      },
+      {
+        "id": "oversight",
+        "label": "Research direction and oversight",
+        "state": "SciΠvot isolates the decision to continue a plan or accept an expert correction. Its best tested model setting with project records scored 63.5% against 73.4% for fresh researchers on selected hard cases. Cheap local improvements can coexist with poor strategic decisions. The result supplies no direct test of context resets."
+      },
+      {
+        "id": "field-reports",
+        "label": "Field reports and transfer",
+        "state": "Three first-person accounts use different endpoints. Shopify measured parse-plus-render time and allocations with regression tests. The Vesuvius team tracked overlap on a repeatedly observed scroll. A GPU MODE entrant followed a kernel leaderboard result with time to sustained training quality. The dated reports below document the measurement conditions and where the gains held up."
       }
     ]
   }

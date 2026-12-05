@@ -370,5 +370,25 @@
     "id": "auto-bench",
     "title": "Autoresearch-Bench: held-out evaluation",
     "url": "https://www.autoresearch-bench.com/"
+  },
+  {
+    "id": "auto-case-liquid",
+    "title": "Liquid: lower time and fewer allocations",
+    "url": "https://github.com/Shopify/liquid/pull/2056"
+  },
+  {
+    "id": "auto-case-scroll",
+    "title": "Vesuvius Challenge: cross-scroll ink detection",
+    "url": "https://scrollprize.substack.com/p/we-are-cooking"
+  },
+  {
+    "id": "auto-case-eigh",
+    "title": "GPU MODE: contest score versus time to training quality",
+    "url": "https://elianaive.com/posts/another-typical-autoresearch-post/"
+  },
+  {
+    "id": "fml-bench-study",
+    "title": "FML-bench controlled strategy comparison",
+    "url": "https://arxiv.org/abs/2605.17373"
   }
 ]

@@ -519,5 +519,61 @@
       "autoresearch"
     ],
     "kind": "journal article"
+  },
+  {
+    "id": "arxiv-2605-17373",
+    "date": "2026-05-17",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2605.17373",
+    "title": "FML-bench: A Controlled Study of AI Research Agent Strategies from the Perspective of Search Dynamics",
+    "url": "https://arxiv.org/abs/2605.17373",
+    "summary": "Across 18 ML tasks in 10 domains on shared infrastructure, greedy search nearly matched the strongest tree-search agent. A policy that widened exploration after progress stalled beat the other six strategies in this evaluation; it did not test Fork-and-Flush’s fixed schedule.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2610-21082",
+    "date": "2026-10-15",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.21082",
+    "title": "SciΠvot: Benchmarking Principal-Investigator Judgment at Pivotal Moments of Scientific AutoResearch Agents",
+    "url": "https://arxiv.org/abs/2610.21082",
+    "summary": "At 248 selected decisions from 26 projects in six fields, models chose between the original plan and an expert correction. With project records, four of five models scored below chance at medium effort; the best tested setting reached 63.5%, versus 73.4% for researchers new to the projects. These deliberately hard decisions do not estimate the failure rate of ordinary research.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2604-01658",
+    "date": "2026-04-02",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2604.01658",
+    "title": "CORAL: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery",
+    "url": "https://arxiv.org/abs/2604.01658",
+    "summary": "Parallel agents work on isolated branches, share persistent findings and submit candidates to a separate evaluator. Sharing knowledge across branches gives a different comparison from starting fresh conversations with Fork-and-Flush.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2507-19457",
+    "date": "2025-07-25",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2507.19457",
+    "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2507.19457",
+    "summary": "GEPA uses task traces to propose prompt revisions and retains candidates with complementary strengths on validation examples. The object being optimized is the prompt; model weights stay fixed.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
   }
 ]

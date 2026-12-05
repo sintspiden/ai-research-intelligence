@@ -665,7 +665,7 @@
     "lane_id": "autoresearch",
     "title": "Autoresearch",
     "reviewed_on": "2026-12-05",
-    "summary": "Fork-and-Flush improved the best ideas an agent pursued within a fixed experiment budget. Its mean min–max normalized score was 0.78, versus 0.47 for a single run and 0.54 for the best of four independent runs; it led on 12 of 13 task means. The authors report relative gains of 66% and 44% at matched total token-credit budgets. These scores measure task objectives. Wall-clock speed, scientific novelty and gains with local models remain unestablished.",
+    "summary": "Start with a greedy baseline when a cheap, repeatable metric gives clear feedback. In FML-bench, greedy search nearly matched the strongest tree-search agent; widening exploration after a plateau did best among seven strategies. Fork-and-Flush separately found that fixed-budget branches and fresh chats improved normalized scores on its 13-task suite. These are different experiments. For a C# build-time trial, the practical inference is to preserve correctness checks, freeze the scorer, and rerun the winner on a separately held-out build before adopting it.",
     "tools": [
       {
         "id": "karpathy",
@@ -696,6 +696,76 @@
         "scope": "Different search policy from Fork-and-Flush. A trustworthy executable evaluator is a prerequisite.",
         "source": "https://arxiv.org/abs/2509.19349",
         "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "fml",
+        "name": "FML-bench",
+        "kind": "comparison-benchmark",
+        "url": "https://github.com/qrzou/FML-bench",
+        "purpose": "Use when choosing a search policy. Its shared execution setup makes greedy, tree and adaptive strategies comparable across the same ML tasks.",
+        "scope": "Code and evaluation are public. The May 29 revision supports stagnation-triggered exploration in that suite; transfer to a local model remains open.",
+        "source": "https://arxiv.org/abs/2605.17373",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "coral",
+        "name": "CORAL",
+        "kind": "parallel-search",
+        "url": "https://github.com/Human-Agent-Society/CORAL",
+        "purpose": "Use when parallel branches should learn from each other. Agents share persistent workspace knowledge while keeping trial branches and evaluation separate.",
+        "scope": "The project documents OpenCode, Claude Code and Codex integrations. Shared knowledge changes the experiment relative to independent fresh chats.",
+        "source": "https://arxiv.org/abs/2604.01658",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "steer",
+        "name": "STEER",
+        "kind": "evidence-ledger",
+        "url": "https://github.com/xieyulai/steer",
+        "purpose": "Use when an independent rerun and human acceptance matter. Task definitions, scorer and evidence are separated from the writable experiment; the ledger supports reproduction across seeds.",
+        "scope": "The authors’ CIFAR example reports about 97.7% after roughly 20 rounds, from a 95.1% naive floor, with a public comparison around 95.85%. This is one project; the layout alone provides no hardware isolation.",
+        "source": "https://github.com/xieyulai/steer-cifar",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "digivolve",
+        "name": "Agent Digivolve Harness",
+        "kind": "evidence-ledger",
+        "url": "https://github.com/MatthewZMD/agent-digivolve-harness-loop",
+        "purpose": "Use for one scoped mutation at a time, with explicit holdouts and persistent local experiment state. A run can pause and resume.",
+        "scope": "The repository documents prompt, documentation and repo-task adapters. GPU job handoff across machines is unverified.",
+        "source": "https://github.com/MatthewZMD/agent-digivolve-harness-loop",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "thoth",
+        "name": "Thoth",
+        "kind": "evidence-ledger",
+        "url": "https://github.com/SeeleAI/Thoth",
+        "purpose": "Use to review a versioned work-item specification alongside the evidence from a run. A dashboard and validator expose the files produced by the workflow.",
+        "scope": "The project documents Claude and Codex interfaces. Retaining files on one host does not transfer a running process to another computer.",
+        "source": "https://github.com/SeeleAI/Thoth",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "gepa",
+        "name": "GEPA in DSPy",
+        "kind": "prompt-search",
+        "url": "https://dspy.ai/api/optimizers/GEPA/overview/",
+        "purpose": "Use when the variable is a prompt. GEPA reflects on execution traces and maintains a Pareto set of candidates, preserving alternatives that perform well on different examples.",
+        "scope": "A documented optimizer for a DSPy program with a task metric. It does not update weights or supply a general code experiment runner.",
+        "source": "https://arxiv.org/abs/2507.19457",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "mlx-port",
+        "name": "autoresearch-mlx",
+        "kind": "platform-port",
+        "url": "https://github.com/trevin-creator/autoresearch-mlx",
+        "purpose": "An alternative implementation of the bounded training loop for Apple silicon and MLX.",
+        "scope": "Public platform port. It adds an execution option, not a new search method or evidence of AMD/NVIDIA performance.",
+        "source": "https://github.com/trevin-creator/autoresearch-mlx",
+        "reviewed_on": "2026-12-05"
       }
     ],
     "milestones": [
@@ -717,6 +787,33 @@
         "title": "Autoresearch-Bench introduces held-out grading",
         "change": "The benchmark separates iterative optimization under a time cap from evaluation on held-out work.",
         "source": "https://www.autoresearch-bench.com/",
+        "tools": []
+      },
+      {
+        "id": "liquid",
+        "date": "2026-03-11",
+        "kind": "published-experiment",
+        "title": "Liquid: lower time and fewer allocations",
+        "change": "In an open Shopify Liquid PR, the author reports 53% lower ThemeRunner parse-plus-render time and 61% fewer allocations after roughly 120 trials and 93 commits. All 974 tests passed. Measurements used Ruby 3.4 with YJIT and best-of-three timings; the open PR does not establish a production deployment.",
+        "source": "https://github.com/Shopify/liquid/pull/2056",
+        "tools": []
+      },
+      {
+        "id": "scroll",
+        "date": "2026-03-19",
+        "kind": "published-experiment",
+        "title": "Vesuvius Challenge: cross-scroll ink detection",
+        "change": "The team reports that validation Dice nearly doubled on one target scroll after training on another. The target was observed repeatedly during selection. Generalization to a new, untouched scroll remains open.",
+        "source": "https://scrollprize.substack.com/p/we-are-cooking",
+        "tools": []
+      },
+      {
+        "id": "eigh",
+        "date": "2026-07-31",
+        "kind": "published-experiment",
+        "title": "GPU MODE: contest score versus time to training quality",
+        "change": "The entrant reports an 8.56× contest-kernel speedup over torch on B200 under loosened tolerances. A different batch and numerical edge appeared in real use. After corrective work, one Shampoo workload reached sustained loss 1.55 in about 45% of the baseline elapsed time (2.2× faster) by the author’s comparison across three paired seeds. The two figures measure different outcomes.",
+        "source": "https://elianaive.com/posts/another-typical-autoresearch-post/",
         "tools": []
       }
     ]
