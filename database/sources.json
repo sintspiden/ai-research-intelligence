@@ -430,5 +430,20 @@
     "id": "gp-order",
     "title": "Computational Aspects of Reordering Plans (JAIR, 1998)",
     "url": "https://arxiv.org/abs/1105.5441"
+  },
+  {
+    "id": "harness-harness2",
+    "title": "Harness² research implementation",
+    "url": "https://github.com/google-research/harness2"
+  },
+  {
+    "id": "harness-exo",
+    "title": "Exoharness / Exo research implementation",
+    "url": "https://github.com/exoharness/exo"
+  },
+  {
+    "id": "harness-ext",
+    "title": "ext prototype report",
+    "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/"
   }
 ]

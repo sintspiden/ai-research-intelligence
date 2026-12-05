@@ -1314,5 +1314,100 @@
         ]
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-02",
+    "title": "Self-improving and adaptive harnesses",
+    "summary": "Freehand leaves workflow choices to the model during each run. Harness² compares candidate workflows and updates the process that proposes future changes. Exo revises policy online and preserves an activation history. The ext prototype addresses a separate problem: the operator defines limits on which policy changes may take effect. The first three projects publish code. For ext, the available artifact is the authors’ prototype report.",
+    "reviewed_on": "2026-12-06",
+    "tools": [
+      {
+        "id": "freehand",
+        "name": "Freehand",
+        "url": "https://github.com/microsoft/FreeHand",
+        "kind": "research-method",
+        "source": "https://arxiv.org/abs/2612.02442",
+        "reviewed_on": "2026-12-06",
+        "purpose": "The model manages its transcript and timing through a shell interface and resource meter. No adaptation loop is prescribed.",
+        "scope": "MIT CLI, published as freehand-ai. Across 11 frontier settings the authors report an average gain of 5.1 score points and 49% lower API cost. On Terminal-Bench 4, DeepSeek V4.1 Flash scored 23.8% versus 28.9% with DeepSeek Harness. The comparison also reversed for GPT-6 Sol and Sonnet 5.5. An OpenAI-compatible route is documented. Local model performance is unmeasured, and the CLI has no built-in sandbox or approval prompts."
+      },
+      {
+        "id": "harness2",
+        "name": "Harness²",
+        "url": "https://github.com/google-research/harness2",
+        "kind": "research-method",
+        "source": "https://arxiv.org/abs/2610.14224",
+        "reviewed_on": "2026-12-06",
+        "purpose": "Propose–Probe–Compose compares candidate harness changes without ground truth. An outer loop updates the improver for future tasks while model weights stay fixed.",
+        "scope": "Public research implementation. Across four model/harness combinations the largest reported gains were 11.5 points on WorkBuddy-Bench, 4.5 on JobBench and 11.8 on LAB partial pass. These are separate maxima."
+      },
+      {
+        "id": "exo",
+        "name": "Exoharness / Exo",
+        "url": "https://github.com/exoharness/exo",
+        "kind": "research-method",
+        "source": "https://arxiv.org/abs/2611.00463",
+        "reviewed_on": "2026-12-06",
+        "purpose": "Revises harness policy and the improvement process during execution. Protected history records which revision becomes active.",
+        "scope": "Public implementation. On the Continual Learning Bench coding slice both policies resolved every issue. The authors report 14% lower model cost including learning. Activation history alone gives no correctness guarantee."
+      },
+      {
+        "id": "ext",
+        "name": "ext",
+        "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+        "kind": "research-method",
+        "source": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+        "reviewed_on": "2026-12-06",
+        "purpose": "Typed extension hooks let a policy change while operator-owned enforcement stays fixed. Z3 checks encoded rules before activation.",
+        "scope": "Prototype write-up. Authors say code is forthcoming. Across nine coding tasks with three repeats each, Opus successes rose from 14/27 to 22/27 at the reported same cost. Guarantees depend on the encoded rules, model and host contract."
+      }
+    ],
+    "milestones": [
+      {
+        "id": "freehand-report",
+        "date": "2026-12-01",
+        "kind": "published-experiment",
+        "title": "Freehand evaluation",
+        "change": "MIT CLI, published as freehand-ai. Across 11 frontier settings the authors report an average gain of 5.1 score points and 49% lower API cost. On Terminal-Bench 4, DeepSeek V4.1 Flash scored 23.8% versus 28.9% with DeepSeek Harness. The comparison also reversed for GPT-6 Sol and Sonnet 5.5. An OpenAI-compatible route is documented. Local model performance is unmeasured, and the CLI has no built-in sandbox or approval prompts.",
+        "source": "https://arxiv.org/abs/2612.02442",
+        "tools": [
+          "freehand"
+        ]
+      },
+      {
+        "id": "harness2-report",
+        "date": "2026-10-09",
+        "kind": "published-experiment",
+        "title": "Harness² evaluation",
+        "change": "Public research implementation. Across four model/harness combinations the largest reported gains were 11.5 points on WorkBuddy-Bench, 4.5 on JobBench and 11.8 on LAB partial pass. These are separate maxima.",
+        "source": "https://arxiv.org/abs/2610.14224",
+        "tools": [
+          "harness2"
+        ]
+      },
+      {
+        "id": "exo-report",
+        "date": "2026-10-30",
+        "kind": "published-experiment",
+        "title": "Exoharness / Exo evaluation",
+        "change": "Public implementation. On the Continual Learning Bench coding slice both policies resolved every issue. The authors report 14% lower model cost including learning. Activation history alone gives no correctness guarantee.",
+        "source": "https://arxiv.org/abs/2611.00463",
+        "tools": [
+          "exo"
+        ]
+      },
+      {
+        "id": "ext-report",
+        "date": "2026-12-01",
+        "kind": "published-experiment",
+        "title": "ext evaluation",
+        "change": "Prototype write-up. Authors say code is forthcoming. Across nine coding tasks with three repeats each, Opus successes rose from 14/27 to 22/27 at the reported same cost. Guarantees depend on the encoded rules, model and host contract.",
+        "source": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+        "tools": [
+          "ext"
+        ]
+      }
+    ]
   }
 ]

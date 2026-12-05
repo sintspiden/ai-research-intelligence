@@ -215,7 +215,7 @@
     "date_source": "https://arxiv.org/abs/2612.02442",
     "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
     "url": "https://arxiv.org/abs/2612.02442",
-    "summary": "Freehand gives the model a shell, memory and a usage meter. Frontier models outperformed the authors’ preset-harness comparisons, while weaker models benefited from those harnesses.",
+    "summary": "Freehand lets the model choose how to work through one shell interface. The authors report better mean scores and lower API cost across 11 frontier settings, while three Terminal-Bench 4 comparisons favored their first-party harnesses.",
     "lanes": [
       "harness-01",
       "harness-02"
@@ -801,5 +801,35 @@
       "graph-planning"
     ],
     "summary": "Converts agent execution traces into training transitions with credit assignment. Public training infrastructure. Trace attribution alone does not establish causal credit for particular graph edges."
+  },
+  {
+    "id": "arxiv-2610-14224",
+    "date": "2026-10-09",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.14224",
+    "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+    "url": "https://arxiv.org/abs/2610.14224",
+    "summary": "Propose–Probe–Compose compares candidate harness changes without ground truth. An outer loop updates the improver for future tasks while model weights stay fixed. Across four model/harness combinations the largest reported gains were 11.5 points on WorkBuddy-Bench, 4.5 on JobBench and 11.8 on LAB partial pass. These are separate maxima.",
+    "lanes": [
+      "harness-01",
+      "harness-02"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2611-00463",
+    "date": "2026-10-30",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.00463",
+    "title": "Exo: An Architecture for Self-Improving Systems at Runtime",
+    "url": "https://arxiv.org/abs/2611.00463",
+    "summary": "Revises harness policy and the improvement process during execution. Protected history records which revision becomes active. On the Continual Learning Bench coding slice both policies resolved every issue. The authors report 14% lower model cost including learning. Activation history alone gives no correctness guarantee.",
+    "lanes": [
+      "harness-01",
+      "harness-02"
+    ],
+    "kind": "preprint"
   }
 ]

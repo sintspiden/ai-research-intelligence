@@ -1219,7 +1219,9 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "harness-02"
+    ],
     "question": "Can a controlled evaluation replay a fixed workload through documented controller and state boundaries?",
     "promotion": "Replay a fixed workload through documented controller and state boundaries.",
     "status": "scoped-evidence",
@@ -1239,14 +1241,20 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "harness-01"
+    ],
     "question": "Can a controlled evaluation hold out tasks and compare adaptation against a frozen harness?",
     "promotion": "Hold out tasks and compare adaptation against a frozen harness.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "AgentOpt studies optimization of agent systems. Held-out improvements on the target local harness remain unverified.",
+    "assessed": "2026-12-06",
+    "state": "Freehand leaves workflow choices to the model during each run. Harness² compares candidate workflows and updates the process that proposes future changes. Exo revises policy online and preserves an activation history. The ext prototype addresses a separate problem: the operator defines limits on which policy changes may take effect. The first three projects publish code. For ext, the available artifact is the authors’ prototype report.",
     "sources": [
-      "agentopt"
+      "agentopt",
+      "freehand",
+      "harness-harness2",
+      "harness-exo",
+      "harness-ext"
     ],
     "history": []
   },
