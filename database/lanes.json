@@ -1465,13 +1465,19 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "harness-03",
+      "harness-07",
+      "graph-planning"
+    ],
     "question": "Can a controlled evaluation measure uninterrupted progress and safe recovery at defined checkpoints?",
     "promotion": "Measure uninterrupted progress and safe recovery at defined checkpoints.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "Choose the recovery boundary first. A checkpoint records selected state; a workflow history can reconstruct control flow; a replacement worker starts a process again. None preserves live GPU memory. Suppose a test worker submits a GPU job, then stops before saving the receipt. Look up the job by a stable operation ID before resubmitting. After cancellation, confirm that the old job has stopped and ownership has been released before handing the device to another worker. Record completed artifacts separately from temporary files. A missed heartbeat warrants a status check; it does not establish that the old process has exited.",
+    "sources": [
+      "durable-temporal"
+    ],
     "history": []
   },
   {

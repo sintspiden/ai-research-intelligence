@@ -2159,5 +2159,65 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-12",
+    "title": "Long-running autonomous tasks",
+    "reviewed_on": "2026-12-06",
+    "summary": "Choose the recovery boundary first. A checkpoint records selected state; a workflow history can reconstruct control flow; a replacement worker starts a process again. None preserves live GPU memory. Suppose a test worker submits a GPU job, then stops before saving the receipt. Look up the job by a stable operation ID before resubmitting. After cancellation, confirm that the old job has stopped and ownership has been released before handing the device to another worker. Record completed artifacts separately from temporary files. A missed heartbeat warrants a status check; it does not establish that the old process has exited.",
+    "tools": [
+      {
+        "id": "temporal",
+        "name": "Temporal",
+        "kind": "runtime",
+        "url": "https://docs.temporal.io/workflow-execution",
+        "source": "https://docs.temporal.io/workflow-execution",
+        "purpose": "The service persists workflow event history. Workers replay deterministic workflow code to reconstruct progress; external operations belong in activities with their own retry and timeout policies.",
+        "scope": "Self-hosted service or Temporal Cloud. Long activities can heartbeat progress and receive cancellation cooperatively. A retry may repeat an external call whose completion was never recorded. Carry the same operation ID across attempts.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "restate",
+        "name": "Restate",
+        "kind": "runtime",
+        "url": "https://docs.restate.dev/foundations/actions",
+        "source": "https://docs.restate.dev/foundations/actions",
+        "purpose": "The runtime journals durable operations and reuses recorded outcomes as a handler resumes. Durable timers or externally resolved promises let a workflow wait without keeping a worker occupied.",
+        "scope": "Self-hosted runtime or managed cloud. If a remote write completes before its action result reaches the journal, the action can run again. Reconcile the destination receipt or use its idempotency facility.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "dbos",
+        "name": "DBOS Transact",
+        "kind": "runtime",
+        "url": "https://docs.dbos.dev/python/tutorials/workflow-tutorial",
+        "source": "https://docs.dbos.dev/python/tutorials/workflow-tutorial",
+        "purpose": "An application library records workflow progress in a system database. Recovery re-enters the workflow and reuses recorded step results. Transactional database work has a different boundary from an external job submission.",
+        "scope": "Can run in a self-managed application with durable database storage. A completed step can be skipped during recovery; an interrupted external step still needs an application-level receipt. Preserve compatible workflow code across restarts.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "prefect",
+        "name": "Prefect flows and tasks",
+        "kind": "runtime",
+        "url": "https://docs.prefect.io/v3/concepts/flows",
+        "source": "https://docs.prefect.io/v3/concepts/flows",
+        "purpose": "Tracks flow and task runs, with configurable retries and pauses for input. Useful when an operator needs to inspect a failed engineering batch and decide whether to resume.",
+        "scope": "Self-hosted server or Prefect Cloud. Resuming across worker lifetimes depends on deployment and result persistence. Cancellation depends on the execution infrastructure; verify the external job separately.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "k8s-jobs",
+        "name": "Kubernetes Jobs",
+        "kind": "runtime",
+        "url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+        "source": "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+        "purpose": "A cluster controller creates or replaces Pods to reach the configured completion count, subject to deadlines and backoff. This fits a restartable test executable that owns its progress files.",
+        "scope": "Available in self-managed and hosted clusters. A replacement Pod may repeat work even with a single requested completion. Job suspension terminates active Pods; resumption can start new ones. Keep checkpoints and accepted outputs outside ephemeral Pod storage.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
