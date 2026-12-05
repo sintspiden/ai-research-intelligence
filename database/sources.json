@@ -405,5 +405,30 @@
     "id": "avalon-rlcr",
     "title": "Avalon-M1 technical report",
     "url": "https://arxiv.org/abs/2611.32539"
+  },
+  {
+    "id": "gp-model",
+    "title": "DecomposeR merged checkpoint",
+    "url": "https://huggingface.co/mustafaah/qwen3-8b-decomposer-v4-planner-answerer-rl-step358-merged"
+  },
+  {
+    "id": "gp-kdd",
+    "title": "REALM-Bench KDD version",
+    "url": "https://doi.org/10.1145/3770854.3785692"
+  },
+  {
+    "id": "gp-apb",
+    "title": "AutoPlanBench versions",
+    "url": "https://coli-saar.github.io/autoplanbench"
+  },
+  {
+    "id": "gp-build",
+    "title": "Build Systems à la Carte (2018)",
+    "url": "https://www.microsoft.com/en-us/research/publication/build-systems-la-carte/"
+  },
+  {
+    "id": "gp-order",
+    "title": "Computational Aspects of Reordering Plans (JAIR, 1998)",
+    "url": "https://arxiv.org/abs/1105.5441"
   }
 ]

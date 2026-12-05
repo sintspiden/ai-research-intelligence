@@ -932,5 +932,387 @@
         "tools": []
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "graph-planning",
+    "title": "Graph-based planning and task decomposition",
+    "reviewed_on": "2026-12-06",
+    "summary": "Start with Plancraft to test whether different action sequences reach the same inventory goal. Use PDDL or HDDL when the question concerns explicit preconditions, effects or hierarchical refinements. Four kinds of evidence answer different questions: similarity to an annotated graph, assignment on a supplied graph, successful execution of one candidate sequence, and correctness of every schedule allowed by a submitted partial order. The reviewed tools cover parts of this chain. None establishes a general verifier that turns an arbitrary objective into a semantically certified DAG.",
+    "tools": [
+      {
+        "id": "worfbench",
+        "name": "WorfBench",
+        "kind": "dataset",
+        "url": "https://github.com/zjunlp/WorfBench",
+        "purpose": "Generates workflow graphs from task descriptions. WorfScore compares a common induced subgraph against an annotation.",
+        "scope": "Released benchmark and scoring code. Alternative goal-reaching workflows can score poorly.",
+        "source": "https://arxiv.org/abs/2410.07869",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "decomposition",
+          "dependencies"
+        ]
+      },
+      {
+        "id": "taskbench",
+        "name": "TaskBench",
+        "kind": "dataset",
+        "url": "https://huggingface.co/datasets/microsoft/Taskbench",
+        "purpose": "Builds instructions from tool graphs and assesses generated subtasks, tools, edges and arguments.",
+        "scope": "Public dataset. Reference agreement leaves alternative valid plans unresolved.",
+        "source": "https://arxiv.org/abs/2311.18760",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "decomposition",
+          "dependencies"
+        ]
+      },
+      {
+        "id": "orchbench",
+        "name": "OrchBench",
+        "kind": "domain-suite",
+        "url": "https://arxiv.org/html/2607.25656v1",
+        "purpose": "Supplies a DAG and agent/context budgets. The planner assigns work and handoffs. A deterministic simulator measures quality, makespan and tokens.",
+        "scope": "Paper reports r=0.816 against Claude Code execution scores using 1.3% of the tokens and 10.3% of the wall time in that validation. Graph induction and semantic correctness were outside the comparison.",
+        "source": "https://arxiv.org/abs/2607.25656",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "scheduling",
+          "parallelism"
+        ]
+      },
+      {
+        "id": "realm-bench",
+        "name": "REALM-Bench",
+        "kind": "domain-suite",
+        "url": "https://github.com/genglongling/REALM-Bench",
+        "purpose": "Tests planning and replanning in scheduling scenarios with task-specific checks.",
+        "scope": "Original preprint describes 11 tasks. The later KDD publication describes 14 problems. Neither count measures inferred dependency correctness.",
+        "source": "https://arxiv.org/abs/2502.18836",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "repair",
+          "scheduling"
+        ]
+      },
+      {
+        "id": "dagent",
+        "name": "DAGent",
+        "kind": "research-method",
+        "url": "https://github.com/hanwenliu6825/DAGent",
+        "purpose": "Adds nodes in response to gathered evidence. DAGRPO trains with structural credit and graph compliance.",
+        "scope": "Code and recipe. Across three seeds, Qwen3-8B scored 49.6/53.4/65.7 Pass@1 versus 46.0/50.8/63.0 for same-budget outcome-only GRPO on BrowseComp-Plus, GAIA and xbench-DeepSearch respectively. These are end-task results.",
+        "source": "https://arxiv.org/abs/2609.39154",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "repair",
+          "credit"
+        ]
+      },
+      {
+        "id": "decomposer",
+        "name": "DecomposeR",
+        "kind": "research-method",
+        "url": "https://github.com/MustafaAH10/DecomposeR",
+        "purpose": "Produces a typed research plan with one revision and trains planner and answer stages with mixed rule and rubric rewards.",
+        "scope": "Code, adapters and merged 8B checkpoint. Authors report 41.8 vs 36.3 SFT on DRBench and 71.4 vs 63.8 on ResearchQA-Mini. The reported setup uses external web tools. Rubric points do not certify goals.",
+        "source": "https://arxiv.org/abs/2605.30824",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "decomposition",
+          "repair",
+          "credit"
+        ]
+      },
+      {
+        "id": "gap",
+        "name": "GAP",
+        "kind": "research-method",
+        "url": "https://github.com/WJQ7777/Graph-Agent-Planning",
+        "purpose": "Groups tool calls by parallel execution level and evaluates supervised and reinforcement learning on arithmetic and math tasks.",
+        "scope": "Repository lists dataset and weights as forthcoming. Parallel step counts leave actual latency open.",
+        "source": "https://arxiv.org/abs/2510.25320",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "parallelism",
+          "dependencies"
+        ]
+      },
+      {
+        "id": "plancraft",
+        "name": "Plancraft",
+        "kind": "domain-suite",
+        "url": "https://github.com/gautierdag/plancraft",
+        "purpose": "Supplies an inventory and target. Deterministic crafting actions allow different successful traces to reach the same goal.",
+        "scope": "Environment and evaluation data. Accepts actions rather than a submitted DAG. A successful trace witnesses one execution.",
+        "source": "https://arxiv.org/abs/2412.21033",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "verification",
+          "decomposition"
+        ]
+      },
+      {
+        "id": "mineexplorer",
+        "name": "MineExplorer",
+        "kind": "domain-suite",
+        "url": "https://github.com/meituan-longcat/MineExplorer",
+        "purpose": "Generates exploration tasks with rule-based milestone checks in Minecraft, including hidden prerequisites.",
+        "scope": "Generator and linked dataset. Environment progress scores have different semantics from universal plan validation.",
+        "source": "https://arxiv.org/abs/2605.30931",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "dependencies",
+          "decomposition"
+        ]
+      },
+      {
+        "id": "ipc-hierarchical-benchmarks",
+        "name": "IPC hierarchical benchmarks",
+        "kind": "dataset",
+        "url": "https://hierarchical-task.net/software/benchmarks",
+        "purpose": "Supplies HDDL domains, methods and problems for total- and partial-order refinement.",
+        "scope": "Downloadable benchmark sets. The separately listed nondeterministic FOND problems use different semantics.",
+        "source": "https://arxiv.org/abs/1911.05499",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "partial-order",
+          "recursion"
+        ]
+      },
+      {
+        "id": "panda-and-htn-plan-verifiers",
+        "name": "PANDA and HTN plan verifiers",
+        "kind": "verifier",
+        "url": "https://hierarchical-task.net/software/plan-verification",
+        "purpose": "Checks candidate hierarchical plans against legal decompositions under the selected verifier’s assumptions.",
+        "scope": "Verifier implementations. Acceptance of a primitive sequence or existence of a decomposition does not certify all linearizations of a proposed DAG.",
+        "source": "https://arxiv.org/abs/1911.05499",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "recursion",
+          "verification"
+        ]
+      },
+      {
+        "id": "autoplanbench",
+        "name": "AutoPlanBench",
+        "kind": "domain-suite",
+        "url": "https://github.com/minecraft-saar/autoplanbench",
+        "purpose": "Translates supplied classical PDDL domains and problems into language tasks and evaluates candidate action sequences against the modeled goal.",
+        "scope": "Code and data. The project page distinguishes initial benchmarks from expanded APB 2.0. Inputs to the simulator are sequences.",
+        "source": "https://arxiv.org/abs/2311.09830",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "decomposition",
+          "verification"
+        ]
+      },
+      {
+        "id": "pddlgym",
+        "name": "PDDLGym",
+        "kind": "runtime",
+        "url": "https://github.com/tomsilver/pddlgym",
+        "purpose": "Exposes PDDL states and actions through an RL environment. Deterministic domains permit reproducible state transitions.",
+        "scope": "Open code. A replay tests the chosen actions within the domain model.",
+        "source": "https://arxiv.org/abs/2002.06432",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "verification",
+          "credit"
+        ]
+      },
+      {
+        "id": "ipc-pddl-generators",
+        "name": "IPC PDDL generators",
+        "kind": "generator",
+        "url": "https://github.com/AI-Planning/pddl-generators",
+        "purpose": "Generate planning instances from domain parameters and supported seeds.",
+        "scope": "Public generator collection. Control width and depth explicitly when comparing systems.",
+        "source": "https://github.com/AI-Planning/pddl-generators",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "decomposition",
+          "scheduling"
+        ]
+      },
+      {
+        "id": "val",
+        "name": "VAL",
+        "kind": "verifier",
+        "url": "https://github.com/KCL-Planning/VAL",
+        "purpose": "Checks a candidate PDDL plan against the supplied domain and problem.",
+        "scope": "Open validator. Checking a supplied plan does not quantify over all schedules of an arbitrary partial order.",
+        "source": "https://github.com/KCL-Planning/VAL",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "verification"
+        ]
+      },
+      {
+        "id": "fast-downward",
+        "name": "Fast Downward",
+        "kind": "runtime",
+        "url": "https://www.fast-downward.org/",
+        "purpose": "Searches a supplied classical planning problem for a solution.",
+        "scope": "Open classical baseline with supported language fragments. Finding a plan witnesses existence.",
+        "source": "https://www.fast-downward.org/",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "verification",
+          "partial-order"
+        ]
+      },
+      {
+        "id": "planetarium",
+        "name": "Planetarium",
+        "kind": "domain-suite",
+        "url": "https://aclanthology.org/2025.naacl-long.560/",
+        "purpose": "Tests semantic equivalence of generated PDDL problem descriptions.",
+        "scope": "Benchmarks translation of the objective. Plan validity is a separate downstream check.",
+        "source": "https://aclanthology.org/2025.naacl-long.560/",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "decomposition",
+          "verification"
+        ]
+      },
+      {
+        "id": "planbench",
+        "name": "PlanBench",
+        "kind": "domain-suite",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/7a92bcdede88c7afd108072faf5485c8-Abstract.html",
+        "purpose": "Tests planning from language descriptions against controlled planning domains.",
+        "scope": "Published benchmark. A solved domain instance leaves graph induction quality unresolved.",
+        "source": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/7a92bcdede88c7afd108072faf5485c8-Abstract.html",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "decomposition",
+          "verification"
+        ]
+      },
+      {
+        "id": "skyframe",
+        "name": "Skyframe",
+        "kind": "runtime",
+        "url": "https://bazel.build/reference/skyframe",
+        "purpose": "Tracks declared dependencies, invalidates affected nodes and prunes changes after equivalent recomputation.",
+        "scope": "Implemented build-system precedent. Agent steps with untracked external inputs break the analogy.",
+        "source": "https://bazel.build/reference/skyframe",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "invalidation"
+        ]
+      },
+      {
+        "id": "codeplan",
+        "name": "CodePlan",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2309.12499",
+        "purpose": "Uses incremental analysis to propagate changes in repository-level coding plans.",
+        "scope": "Preprint evidence concerns code changes. General task graph repair remains a separate claim.",
+        "source": "https://arxiv.org/abs/2309.12499",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "repair",
+          "invalidation"
+        ]
+      },
+      {
+        "id": "decima",
+        "name": "Decima",
+        "kind": "research-method",
+        "url": "https://web.mit.edu/decima/",
+        "purpose": "Learns to schedule known job graphs with shared cluster resources.",
+        "scope": "Authors report at least 21% lower mean job completion time against hand-tuned policies on a 25-node Spark cluster. Dependencies were supplied.",
+        "source": "https://web.mit.edu/decima/",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "scheduling"
+        ]
+      },
+      {
+        "id": "agent-lightning",
+        "name": "Agent Lightning",
+        "kind": "trainer",
+        "url": "https://github.com/microsoft/agent-lightning",
+        "purpose": "Converts agent execution traces into training transitions with credit assignment.",
+        "scope": "Public training infrastructure. Trace attribution alone does not establish causal credit for particular graph edges.",
+        "source": "https://arxiv.org/abs/2508.03680",
+        "reviewed_on": "2026-12-06",
+        "dimensions": [
+          "credit"
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "id": "taskbench-study",
+        "date": "2023-11-30",
+        "kind": "research",
+        "title": "TaskBench study",
+        "change": "Builds instructions from tool graphs and assesses generated subtasks, tools, edges and arguments.",
+        "source": "https://arxiv.org/abs/2311.18760",
+        "tools": [
+          "taskbench"
+        ]
+      },
+      {
+        "id": "orchbench-study",
+        "date": "2026-07-28",
+        "kind": "research",
+        "title": "OrchBench study",
+        "change": "Supplies a DAG and agent/context budgets. The planner assigns work and handoffs. A deterministic simulator measures quality, makespan and tokens.",
+        "source": "https://arxiv.org/abs/2607.25656",
+        "tools": [
+          "orchbench"
+        ]
+      },
+      {
+        "id": "dagent-study",
+        "date": "2026-09-30",
+        "kind": "research",
+        "title": "DAGent study",
+        "change": "Adds nodes in response to gathered evidence. DAGRPO trains with structural credit and graph compliance.",
+        "source": "https://arxiv.org/abs/2609.39154",
+        "tools": [
+          "dagent"
+        ]
+      },
+      {
+        "id": "decomposer-study",
+        "date": "2026-05-29",
+        "kind": "research",
+        "title": "DecomposeR study",
+        "change": "Produces a typed research plan with one revision and trains planner and answer stages with mixed rule and rubric rewards.",
+        "source": "https://arxiv.org/abs/2605.30824",
+        "tools": [
+          "decomposer"
+        ]
+      },
+      {
+        "id": "plancraft-study",
+        "date": "2024-12-30",
+        "kind": "research",
+        "title": "Plancraft study",
+        "change": "Supplies an inventory and target. Deterministic crafting actions allow different successful traces to reach the same goal.",
+        "source": "https://arxiv.org/abs/2412.21033",
+        "tools": [
+          "plancraft"
+        ]
+      },
+      {
+        "id": "codeplan-study",
+        "date": "2023-09-21",
+        "kind": "research",
+        "title": "CodePlan study",
+        "change": "Uses incremental analysis to propagate changes in repository-level coding plans.",
+        "source": "https://arxiv.org/abs/2309.12499",
+        "tools": [
+          "codeplan"
+        ]
+      }
+    ]
   }
 ]

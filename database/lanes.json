@@ -1503,7 +1503,9 @@
     "related_capabilities": [
       "verification"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "graph-planning"
+    ],
     "question": "Can a controlled evaluation run a bounded model and exhibit a counterexample for an intentional transition error?",
     "promotion": "Run a bounded model and exhibit a counterexample for an intentional transition error.",
     "status": "scoped-evidence",
@@ -1712,7 +1714,8 @@
     "role": "research",
     "related_capabilities": [],
     "related_lanes": [
-      "training-03"
+      "training-03",
+      "graph-planning"
     ],
     "question": "Can a controlled evaluation verify deterministic resets, action semantics and evaluation separation?",
     "promotion": "Verify deterministic resets, action semantics and evaluation separation.",
@@ -3134,7 +3137,8 @@
       "harness-04",
       "harness-05",
       "training-01",
-      "autoresearch"
+      "autoresearch",
+      "graph-planning"
     ],
     "question": "Which coordination mechanism improves a verified outcome under matched resources?",
     "promotion": "Compare independent attempts, a single agent and a communicating team with equal token budgets and measured elapsed time.",
@@ -3161,6 +3165,87 @@
         "id": "evaluation",
         "label": "Coordination gains, cost and latency",
         "state": "On IMO-ProofBench-Advanced the authors report 23.8% for single-agent execution and 39.0% with up to eight hires. Across 12 benchmarks, average scores were similar at roughly one-third the derived latency of token-matched single-agent execution. Derived latency is a modeled comparison; actual elapsed time, coordination failures and cost on another serving stack remain open."
+      }
+    ]
+  },
+  {
+    "id": "graph-planning",
+    "section": "agentic",
+    "group": "graph-planning-track",
+    "label": "Graph-based planning and task decomposition",
+    "role": "research",
+    "origin": "owner-added",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [
+      "multi-agent-systems",
+      "training-01",
+      "formal-02"
+    ],
+    "question": "Which planning claims survive execution and schedule variation?",
+    "promotion": "Compare candidate graphs on held-out goals and all permitted schedules under explicit model assumptions.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "Start with Plancraft to test whether different action sequences reach the same inventory goal. Use PDDL or HDDL when the question concerns explicit preconditions, effects or hierarchical refinements. Four kinds of evidence answer different questions: similarity to an annotated graph, assignment on a supplied graph, successful execution of one candidate sequence, and correctness of every schedule allowed by a submitted partial order. The reviewed tools cover parts of this chain. None establishes a general verifier that turns an arbitrary objective into a semantically certified DAG.",
+    "sources": [
+      "gp-model",
+      "gp-kdd",
+      "gp-apb",
+      "gp-build",
+      "gp-order"
+    ],
+    "history": [],
+    "facets": [
+      {
+        "id": "decomposition",
+        "label": "Semantic task decomposition",
+        "state": "WorfBench and TaskBench compare predicted subtasks with reference annotations. A different decomposition can achieve the same outcome. Score the final state separately from the graph match."
+      },
+      {
+        "id": "dependencies",
+        "label": "Dependency inference",
+        "state": "TaskBench measures recovery of annotated tool edges and arguments. Include independent action pairs to count false dependencies that needlessly serialize work, alongside missing prerequisites."
+      },
+      {
+        "id": "recursion",
+        "label": "Recursive decomposition",
+        "state": "HDDL expresses alternative methods for refining compound tasks into smaller tasks. A legal refinement must respect the domain’s method constraints as well as the primitive actions. Vary depth independently of graph width."
+      },
+      {
+        "id": "partial-order",
+        "label": "Partial-order planning",
+        "state": "Independent actions can remain unordered. Deordering removes constraints from a supplied plan, while reordering can change which actions must precede others. Both require reasoning about effects that can undo earlier conditions."
+      },
+      {
+        "id": "parallelism",
+        "label": "Parallelism extraction",
+        "state": "GAP groups tool calls into parallel levels. Measure useful parallelism at controlled width and depth, then measure elapsed time under equal worker limits. Fewer levels alone do not establish a speed gain."
+      },
+      {
+        "id": "scheduling",
+        "label": "Resource-aware scheduling",
+        "state": "OrchBench supplies dependencies and budgets and scores assignments and handoffs in simulation. Decima schedules known cluster workloads. Compare makespan under identical memory, worker and communication constraints."
+      },
+      {
+        "id": "repair",
+        "label": "Dynamic DAG expansion and repair",
+        "state": "DAGent adds evidence-conditioned nodes during a run. Append-only growth leaves deletion and replacement untested. REALM-Bench offers disrupted scenarios for measuring the cost of recovering a feasible schedule."
+      },
+      {
+        "id": "invalidation",
+        "label": "Incremental invalidation",
+        "state": "Skyframe tracks dependencies and prunes propagation when recomputation yields an unchanged value. For agent plans, change one input and count both stale outputs retained and unaffected tasks unnecessarily rerun."
+      },
+      {
+        "id": "credit",
+        "label": "Graph-aware RL credit assignment",
+        "state": "DAGent compares structural and outcome-only rewards at matched training budget. Separate improvements in end-task success from graph compliance. Agent Lightning supplies trace-level credit tooling for a different comparison."
+      },
+      {
+        "id": "verification",
+        "label": "Formal plan verification",
+        "state": "Acyclicity permits a topological ordering. Existential success means some admissible execution reaches the goal. Universal validity requires every permitted schedule to preserve preconditions, side effects, resource limits and invariants and reach the goal. For example, labeling two separate cartons may commute. Omitting the edge from filling a carton to sealing it permits a second order that seals it empty, even though fill-then-seal passes. This is an illustrative counterexample."
       }
     ]
   }

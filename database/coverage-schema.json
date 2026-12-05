@@ -22,6 +22,14 @@
       "lanes": [
         "multi-agent-systems"
       ]
+    },
+    {
+      "section": "agentic",
+      "id": "graph-planning-track",
+      "label": "Graph-based planning and task decomposition",
+      "lanes": [
+        "graph-planning"
+      ]
     }
   ]
 }

@@ -605,5 +605,201 @@
       "harness-04"
     ],
     "summary": "A shared team reward jointly trains a lead and specialists under a deadline. The trained collective improved a tested math-proof score and matched average single-agent scores at lower derived latency; the latter is not measured wall-clock speed."
+  },
+  {
+    "id": "arxiv-2410-07869",
+    "date": "2024-10-10",
+    "title": "Benchmarking Agentic Workflow Generation",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2410.07869",
+    "url": "https://arxiv.org/abs/2410.07869",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Generates workflow graphs from task descriptions. WorfScore compares a common induced subgraph against an annotation. Released benchmark and scoring code. Alternative goal-reaching workflows can score poorly."
+  },
+  {
+    "id": "arxiv-2311-18760",
+    "date": "2023-11-30",
+    "title": "TaskBench: Benchmarking Large Language Models for Task Automation",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2311.18760",
+    "url": "https://arxiv.org/abs/2311.18760",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Builds instructions from tool graphs and assesses generated subtasks, tools, edges and arguments. Public dataset. Reference agreement leaves alternative valid plans unresolved."
+  },
+  {
+    "id": "arxiv-2607-25656",
+    "date": "2026-07-28",
+    "title": "OrchBench: Evaluating Multi-Agent Orchestration Plans in Isolation via Deterministic Simulation",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2607.25656",
+    "url": "https://arxiv.org/abs/2607.25656",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Supplies a DAG and agent/context budgets. The planner assigns work and handoffs. A deterministic simulator measures quality, makespan and tokens. Paper reports r=0.816 against Claude Code execution scores using 1.3% of the tokens and 10.3% of the wall time in that validation. Graph induction and semantic correctness were outside the comparison."
+  },
+  {
+    "id": "arxiv-2502-18836",
+    "date": "2025-02-26",
+    "title": "REALM-Bench: A Benchmark for Evaluating Multi-Agent Systems on Real-world, Dynamic Planning and Scheduling Tasks",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2502.18836",
+    "url": "https://arxiv.org/abs/2502.18836",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Tests planning and replanning in scheduling scenarios with task-specific checks. Original preprint describes 11 tasks. The later KDD publication describes 14 problems. Neither count measures inferred dependency correctness."
+  },
+  {
+    "id": "arxiv-2609-39154",
+    "date": "2026-09-30",
+    "title": "DAGent: Evaluate-then-Grow Planning for Deep Research Agents",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2609.39154",
+    "url": "https://arxiv.org/abs/2609.39154",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Adds nodes in response to gathered evidence. DAGRPO trains with structural credit and graph compliance. Code and recipe. Across three seeds, Qwen3-8B scored 49.6/53.4/65.7 Pass@1 versus 46.0/50.8/63.0 for same-budget outcome-only GRPO on BrowseComp-Plus, GAIA and xbench-DeepSearch respectively. These are end-task results."
+  },
+  {
+    "id": "arxiv-2605-30824",
+    "date": "2026-05-29",
+    "title": "Planner-Centric Reinforcement Learning for Deep Research with Structure-Aware Reward",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2605.30824",
+    "url": "https://arxiv.org/abs/2605.30824",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Produces a typed research plan with one revision and trains planner and answer stages with mixed rule and rubric rewards. Code, adapters and merged 8B checkpoint. Authors report 41.8 vs 36.3 SFT on DRBench and 71.4 vs 63.8 on ResearchQA-Mini. The reported setup uses external web tools. Rubric points do not certify goals."
+  },
+  {
+    "id": "arxiv-2510-25320",
+    "date": "2025-10-29",
+    "title": "GAP: Graph-Based Agent Planning with Parallel Tool Use and Reinforcement Learning",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2510.25320",
+    "url": "https://arxiv.org/abs/2510.25320",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Groups tool calls by parallel execution level and evaluates supervised and reinforcement learning on arithmetic and math tasks. Repository lists dataset and weights as forthcoming. Parallel step counts leave actual latency open."
+  },
+  {
+    "id": "arxiv-2412-21033",
+    "date": "2024-12-30",
+    "title": "Plancraft: an evaluation dataset for planning with LLM agents",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2412.21033",
+    "url": "https://arxiv.org/abs/2412.21033",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Supplies an inventory and target. Deterministic crafting actions allow different successful traces to reach the same goal. Environment and evaluation data. Accepts actions rather than a submitted DAG. A successful trace witnesses one execution."
+  },
+  {
+    "id": "arxiv-2605-30931",
+    "date": "2026-05-29",
+    "title": "MineExplorer: Evaluating Open-World Exploration of MLLM Agents in Minecraft",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2605.30931",
+    "url": "https://arxiv.org/abs/2605.30931",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Generates exploration tasks with rule-based milestone checks in Minecraft, including hidden prerequisites. Generator and linked dataset. Environment progress scores have different semantics from universal plan validation."
+  },
+  {
+    "id": "arxiv-1911-05499",
+    "date": "2019-11-13",
+    "title": "HDDL -- A Language to Describe Hierarchical Planning Problems",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/1911.05499",
+    "url": "https://arxiv.org/abs/1911.05499",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Supplies HDDL domains, methods and problems for total- and partial-order refinement. Downloadable benchmark sets. The separately listed nondeterministic FOND problems use different semantics."
+  },
+  {
+    "id": "arxiv-2311-09830",
+    "date": "2023-11-16",
+    "title": "Automating the Generation of Prompts for LLM-based Action Choice in PDDL Planning",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2311.09830",
+    "url": "https://arxiv.org/abs/2311.09830",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Translates supplied classical PDDL domains and problems into language tasks and evaluates candidate action sequences against the modeled goal. Code and data. The project page distinguishes initial benchmarks from expanded APB 2.0. Inputs to the simulator are sequences."
+  },
+  {
+    "id": "arxiv-2002-06432",
+    "date": "2020-02-15",
+    "title": "PDDLGym: Gym Environments from PDDL Problems",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2002.06432",
+    "url": "https://arxiv.org/abs/2002.06432",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Exposes PDDL states and actions through an RL environment. Deterministic domains permit reproducible state transitions. Open code. A replay tests the chosen actions within the domain model."
+  },
+  {
+    "id": "arxiv-2309-12499",
+    "date": "2023-09-21",
+    "title": "CodePlan: Repository-level Coding using LLMs and Planning",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2309.12499",
+    "url": "https://arxiv.org/abs/2309.12499",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Uses incremental analysis to propagate changes in repository-level coding plans. Preprint evidence concerns code changes. General task graph repair remains a separate claim."
+  },
+  {
+    "id": "arxiv-2508-03680",
+    "date": "2025-08-05",
+    "title": "Agent Lightning: Train ANY AI Agents with Reinforcement Learning",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2508.03680",
+    "url": "https://arxiv.org/abs/2508.03680",
+    "kind": "preprint",
+    "lanes": [
+      "graph-planning"
+    ],
+    "summary": "Converts agent execution traces into training transitions with credit assignment. Public training infrastructure. Trace attribution alone does not establish causal credit for particular graph edges."
   }
 ]
