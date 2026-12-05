@@ -1422,13 +1422,18 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "harness-11",
+      "formal-09"
+    ],
     "question": "Can a controlled evaluation verify a proposed root cause against a reproducible failing trace?",
     "promotion": "Verify a proposed root cause against a reproducible failing trace.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "Suppose a tool times out while saving a draft. Record three outcomes separately: the tool reported an error, the agent retried, and the final store contains exactly one correct draft. A timeout followed by successful recovery can pass that last check; two saved drafts fail even if the final reply sounds right. Align a passing and failing run at their first divergent event. Inspecting the saved conversation shows what happened once. Feeding a fixed response into the handler tests its behavior on that input. Asking the model again produces a fresh sample. Confirm the suspected cause with an independent check of the resulting state.",
+    "sources": [
+      "inspect-view-logs"
+    ],
     "history": []
   },
   {

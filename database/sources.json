@@ -475,5 +475,10 @@
     "id": "orch-ms-framework",
     "title": "Microsoft Agent Framework overview",
     "url": "https://learn.microsoft.com/en-us/agent-framework/overview/"
+  },
+  {
+    "id": "inspect-view-logs",
+    "title": "Inspect evaluation log viewer",
+    "url": "https://inspect.aisi.org.uk/log-viewer.html"
   }
 ]

@@ -2099,5 +2099,65 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-10",
+    "title": "Automated failure analysis",
+    "reviewed_on": "2026-12-06",
+    "summary": "Suppose a tool times out while saving a draft. Record three outcomes separately: the tool reported an error, the agent retried, and the final store contains exactly one correct draft. A timeout followed by successful recovery can pass that last check; two saved drafts fail even if the final reply sounds right. Align a passing and failing run at their first divergent event. Inspecting the saved conversation shows what happened once. Feeding a fixed response into the handler tests its behavior on that input. Asking the model again produces a fresh sample. Confirm the suspected cause with an independent check of the resulting state.",
+    "tools": [
+      {
+        "id": "inspect-view",
+        "name": "Inspect View",
+        "kind": "evidence-ledger",
+        "url": "https://inspect.aisi.org.uk/log-viewer.html",
+        "source": "https://inspect.aisi.org.uk/log-viewer.html",
+        "purpose": "Inspect a saved evaluation log by sample: examine its transcript, model and tool events, score and error details. Align the first different tool request, returned value or retry across two runs.",
+        "scope": "Local viewer for Inspect evaluation artifacts. Reading the log makes no new model call. A recorded score depends on its scorer; confirm a suspected bad write against application state.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "mock",
+        "name": "Python unittest.mock",
+        "kind": "verifier",
+        "url": "https://docs.python.org/3/library/unittest.mock.html",
+        "source": "https://docs.python.org/3/library/unittest.mock.html",
+        "purpose": "Supply a fixed response or exception at the model or tool boundary. A scripted timeout followed by success isolates how the handler retries. Recorded calls reveal whether it repeated a request.",
+        "scope": "Standard-library fixture mechanism. Fix clocks and initial state if they affect the result. A scripted response cannot establish how often a live model will choose the same action.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "pytest",
+        "name": "pytest parametrization",
+        "kind": "verifier",
+        "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+        "source": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+        "purpose": "Apply the same final-state assertion to a clean save, a recovered timeout and a duplicate-write case. Give each case an expected outcome independent of the agent reply.",
+        "scope": "Released test runner. A passing fixture covers that scenario. Keep the original failing case in the regression suite and exercise the proposed correction on a separate case.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "hypothesis",
+        "name": "Hypothesis",
+        "kind": "verifier",
+        "url": "https://hypothesis.readthedocs.io/en/latest/tutorial/replaying-failures.html",
+        "source": "https://hypothesis.readthedocs.io/en/latest/tutorial/replaying-failures.html",
+        "purpose": "Generate variations around a property such as one draft per request identifier. Shrinking can produce a smaller failing example; saved examples can be tried again on a later test run.",
+        "scope": "Use a stable explicit example for a lasting regression. Shrinking depends on the strategy and test behavior; the result need not be globally smallest. Uncontrolled external calls can make failures flaky.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "bisect",
+        "name": "Git bisect",
+        "kind": "workflow",
+        "url": "https://git-scm.com/docs/git-bisect",
+        "source": "https://git-scm.com/docs/git-bisect",
+        "purpose": "Use a repeatable pass/fail check between known good and bad revisions to narrow the first revision exhibiting the regression. Keep the input fixture and expected result fixed.",
+        "scope": "Built-in Git tool. Skipped revisions can leave several candidates. A changing provider or flaky test can misclassify revisions. Confirm causality by inspecting the change and testing a targeted correction.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
