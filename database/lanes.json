@@ -1494,13 +1494,18 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "harness-10",
+      "formal-09"
+    ],
     "question": "Can a controlled evaluation inject known defects and measure escape rate and false alarms?",
     "promotion": "Inject known defects and measure escape rate and false alarms.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "A graph can pass schema validation, enter a queue and finish while still exporting the wrong image. Give each release check an observable pass condition: validate the document, verify the consumer/provider exchange, run a known user scenario and inspect its saved artifact. For example, swap two compatible graph outputs in a fixture: the shape check should still pass, while the artifact check should fail. Bind results to the revision, fixtures and reviewed baseline. Track intermittent failures and hardware-sensitive quality measures separately from deterministic assertions; a retry that passes still counts as an intermittent failure.",
+    "sources": [
+      "pact-contract-verification"
+    ],
     "history": []
   },
   {

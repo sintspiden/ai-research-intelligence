@@ -490,5 +490,10 @@
     "id": "pr-agent-upstream",
     "title": "PR Agent upstream project",
     "url": "https://github.com/The-PR-Agent/pr-agent"
+  },
+  {
+    "id": "pact-contract-verification",
+    "title": "Pact consumer and provider verification",
+    "url": "https://docs.pact.io/getting_started/how_pact_works"
   }
 ]

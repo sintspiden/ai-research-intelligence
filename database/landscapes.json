@@ -2279,5 +2279,65 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-13",
+    "title": "Automated quality assurance",
+    "reviewed_on": "2026-12-06",
+    "summary": "A graph can pass schema validation, enter a queue and finish while still exporting the wrong image. Give each release check an observable pass condition: validate the document, verify the consumer/provider exchange, run a known user scenario and inspect its saved artifact. For example, swap two compatible graph outputs in a fixture: the shape check should still pass, while the artifact check should fail. Bind results to the revision, fixtures and reviewed baseline. Track intermittent failures and hardware-sensitive quality measures separately from deterministic assertions; a retry that passes still counts as an intermittent failure.",
+    "tools": [
+      {
+        "id": "ajv",
+        "name": "Ajv schema validation",
+        "kind": "verifier",
+        "url": "https://ajv.js.org/guide/getting-started.html",
+        "source": "https://ajv.js.org/guide/getting-started.html",
+        "purpose": "Compile a versioned JSON Schema and validate each graph document or tool response against it. A missing output field, unexpected type or disallowed value can fail before execution.",
+        "scope": "Pin the schema dialect and validator options. Two well-typed output ports can still be swapped. Use a fixture with distinguishable outputs to check the wiring.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "pact",
+        "name": "Pact consumer/provider verification",
+        "kind": "verifier",
+        "url": "https://docs.pact.io/getting_started/how_pact_works",
+        "source": "https://docs.pact.io/getting_started/how_pact_works",
+        "purpose": "A consumer test records the interactions it expects. Provider verification replays those requests against the provider in declared states and compares the responses against the contract.",
+        "scope": "Version the contract with the consumer. Verification covers the interactions and matchers specified; persistence and later side effects need their own acceptance assertions.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "playwright-assert",
+        "name": "Playwright browser assertions",
+        "kind": "verifier",
+        "url": "https://playwright.dev/docs/test-assertions",
+        "source": "https://playwright.dev/docs/test-assertions",
+        "purpose": "Exercise a user-visible flow with seeded data and assert its observable result. For a save operation, reopen the item and check the saved value. A browser trace helps inspect the actions around a mismatch.",
+        "scope": "Pin the browser and fixtures. Web assertions retry until success or timeout. A visible success message alone says little about durable state; a trace records evidence while the assertion defines acceptance.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "playwright-golden",
+        "name": "Playwright screenshot comparisons",
+        "kind": "verifier",
+        "url": "https://playwright.dev/docs/test-snapshots",
+        "source": "https://playwright.dev/docs/test-snapshots",
+        "purpose": "Compare the rendered page or component with a reviewed reference image. A pixel diff can catch a clipped label even when its text remains present in the document.",
+        "scope": "Generate and compare baselines with matched OS, fonts, browser and viewport. Freeze variable content and review baseline changes. Pixel tolerance can hide small regressions and a visual match says little about keyboard behavior.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "comfy-result",
+        "name": "ComfyUI graph execution and output check",
+        "kind": "verifier",
+        "url": "https://docs.comfy.org/development/comfyui-server/comms_routes",
+        "source": "https://docs.comfy.org/development/comfyui-server/comms_routes",
+        "purpose": "A valid submitted prompt receives a queue identifier. Follow the corresponding execution result and inspect its actual outputs. A release fixture can assert the expected image dimensions and a known region of a deterministic transform.",
+        "scope": "Queue acceptance establishes that validation passed. Completion and artifact quality need separate checks. For stochastic generation, pin model, seed and backend, then report quality variation separately from deterministic dimensions or file-format checks.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
