@@ -455,5 +455,10 @@
     "id": "memory-longmemeval",
     "title": "LongMemEval",
     "url": "https://github.com/xiaowu0162/LongMemEval"
+  },
+  {
+    "id": "opencode-compaction-v245",
+    "title": "OpenCode v2.4.5 compaction implementation",
+    "url": "https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/session/compaction.ts"
   }
 ]

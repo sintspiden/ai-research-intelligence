@@ -1909,5 +1909,65 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-06",
+    "title": "Context management and compaction",
+    "reviewed_on": "2026-12-06",
+    "summary": "Keep accepted constraints, exact identifiers and unresolved tool errors available verbatim. A summary can explain the decision while a durable reference preserves the full output for inspection. Trimming drops turns from the active input; masking replaces selected payloads; summarization rewrites history; offloading keeps an artifact elsewhere and requires a retrieval path. Leave room for the next tool result and response. A configured context limit says little about what survives a long run. Compare continuation after the same failing tool call: can the agent recover its exact error, respect a prior constraint and avoid repeating completed work? Record summarizer tokens, latency and retrieval failures separately.",
+    "tools": [
+      {
+        "id": "opencode",
+        "name": "OpenCode v2.4.5",
+        "kind": "runtime",
+        "url": "https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/session/compaction.ts",
+        "source": "https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/session/compaction.ts",
+        "purpose": "The pinned implementation can start a background summary before the automatic trigger. It keeps a recent tail verbatim and tracks where the summary ends and that tail begins.",
+        "scope": "The summary uses a model and contributes to usage even when prepared off the critical path. Input pressure can shorten tool outputs supplied to the summarizer. Exact earlier output needs a retained original.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "kind": "runtime",
+        "url": "https://code.claude.com/docs/en/how-claude-code-works",
+        "source": "https://code.claude.com/docs/en/how-claude-code-works",
+        "purpose": "An explicit /compact request can focus the summary; automatic compaction also makes room as the context fills. Older details may drop out of what the model sees.",
+        "scope": "This is Claude Code conversation management. Persistent project instructions can carry standing rules across compaction. Check a continuation against the original evidence before relying on a summarized tool failure.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "openai",
+        "name": "OpenAI Responses compaction",
+        "kind": "runtime",
+        "url": "https://developers.openai.com/api/docs/guides/compaction",
+        "source": "https://developers.openai.com/api/docs/guides/compaction",
+        "purpose": "A hosted API can compact server-side at a configured threshold or return a compacted window from a dedicated endpoint. The continuation includes an opaque encrypted compaction item.",
+        "scope": "A client can pass that item back to the service. Human review and exact quotation require separately retained evidence. A compatible chat endpoint alone does not supply this Responses API feature.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "context-editing",
+        "name": "Claude API tool-result clearing",
+        "kind": "runtime",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+        "source": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+        "purpose": "Applies a clearing policy to older tool results in the context sent to the model. Recent results can be protected while bulky older payloads are replaced with placeholders.",
+        "scope": "Hosted API feature with model and feature-version requirements. Clearing a result does not create a factual summary of it. Keep a client-side transcript or retrievable artifact when the original bytes matter.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "langchain",
+        "name": "LangChain summarization middleware",
+        "kind": "runtime",
+        "url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in",
+        "source": "https://docs.langchain.com/oss/python/langchain/middleware/built-in",
+        "purpose": "Uses a designated summary model when a trigger is met and retains a configurable recent portion of the conversation. Trigger and retention settings serve different purposes.",
+        "scope": "Released middleware; model choice determines provider dependency, cost and fidelity. Check the boundary around a tool call and its matching response, including IDs and error text, when validating a resumed run.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

@@ -1323,14 +1323,27 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "harness-02",
+      "harness-07"
+    ],
     "question": "Can a controlled evaluation check preservation of critical facts and open obligations after compaction?",
     "promotion": "Check preservation of critical facts and open obligations after compaction.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
-    "history": []
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "Keep accepted constraints, exact identifiers and unresolved tool errors available verbatim. A summary can explain the decision while a durable reference preserves the full output for inspection. Trimming drops turns from the active input; masking replaces selected payloads; summarization rewrites history; offloading keeps an artifact elsewhere and requires a retrieval path. Leave room for the next tool result and response. A configured context limit says little about what survives a long run. Compare continuation after the same failing tool call: can the agent recover its exact error, respect a prior constraint and avoid repeating completed work? Record summarizer tokens, latency and retrieval failures separately.",
+    "sources": [
+      "opencode-compaction-v245",
+      "freehand"
+    ],
+    "history": [],
+    "facets": [
+      {
+        "id": "transcript",
+        "label": "Editable transcripts and archived evidence",
+        "state": "Freehand exposes its provider-native transcript for editing and leaves automatic compaction off by default. Its existing entry in Self-improving and adaptive harnesses covers the implementation. For evidence kept outside the active conversation, the Persistent memory and retrieval comparison covers storing, finding and attributing the original record."
+      }
+    ]
   },
   {
     "id": "harness-07",
