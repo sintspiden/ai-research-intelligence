@@ -460,5 +460,20 @@
     "id": "opencode-compaction-v245",
     "title": "OpenCode v2.4.5 compaction implementation",
     "url": "https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/session/compaction.ts"
+  },
+  {
+    "id": "orch-openai-routing",
+    "title": "OpenAI SDK orchestration patterns",
+    "url": "https://openai.github.io/openai-agents-python/multi_agent/"
+  },
+  {
+    "id": "orch-openai-tracing",
+    "title": "OpenAI SDK tracing defaults",
+    "url": "https://openai.github.io/openai-agents-python/tracing/"
+  },
+  {
+    "id": "orch-ms-framework",
+    "title": "Microsoft Agent Framework overview",
+    "url": "https://learn.microsoft.com/en-us/agent-framework/overview/"
   }
 ]

@@ -1267,13 +1267,20 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "harness-07",
+      "multi-agent-systems"
+    ],
     "question": "Can a controlled evaluation test restart behavior and tool ownership across a multi-step job?",
     "promotion": "Test restart behavior and tool ownership across a multi-step job.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "Choose by who controls the next step. A release-review workflow can route a failed test back to its author in code, ask a specialist for a result and return to the caller, or hand the conversation to a new owner. Keep the approval decision in the host: bind it to the exact artifact revision and check it before publication. Test recovery by interrupting a benign job after an external write but before its checkpoint. A saved workflow state cannot tell by itself whether that write succeeded; reconcile the receipt or use an idempotency key before retrying.",
+    "sources": [
+      "orch-openai-routing",
+      "orch-openai-tracing",
+      "orch-ms-framework"
+    ],
     "history": []
   },
   {

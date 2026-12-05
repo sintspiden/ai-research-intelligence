@@ -1969,5 +1969,65 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-03",
+    "title": "Agent orchestration frameworks",
+    "reviewed_on": "2026-12-06",
+    "summary": "Choose by who controls the next step. A release-review workflow can route a failed test back to its author in code, ask a specialist for a result and return to the caller, or hand the conversation to a new owner. Keep the approval decision in the host: bind it to the exact artifact revision and check it before publication. Test recovery by interrupting a benign job after an external write but before its checkpoint. A saved workflow state cannot tell by itself whether that write succeeded; reconcile the receipt or use an idempotency key before retrying.",
+    "tools": [
+      {
+        "id": "langgraph",
+        "name": "LangGraph conditional routing",
+        "kind": "workflow",
+        "url": "https://github.com/langchain-ai/langgraph",
+        "source": "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "purpose": "Explicit nodes read and update graph state; conditional edges select the next node. An interrupt can pause execution for a host-supplied decision. Useful when test and review outcomes must follow inspectable routes.",
+        "scope": "Python release 1.2.25. Application code selects the model and durable checkpointer. Resuming can re-enter a node; design prior side effects to tolerate repetition. The related memory lane covers thread checkpoints and cross-thread storage.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "openai-agents",
+        "name": "OpenAI Agents SDK",
+        "kind": "workflow",
+        "url": "https://github.com/openai/openai-agents-python",
+        "source": "https://openai.github.io/openai-agents-python/multi_agent/",
+        "purpose": "A handoff transfers control to the receiving agent. With an agent exposed as a tool, the specialist returns a result and the calling agent remains responsible for the response.",
+        "scope": "Python v0.26.2. OpenAI is the default model provider; alternative providers need compatible model and tool semantics. Built-in tracing is enabled by default and normally exports to OpenAI. Session history or a trace alone is insufficient to settle whether an external action completed.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "ms-agent",
+        "name": "Microsoft Agent Framework",
+        "kind": "workflow",
+        "url": "https://github.com/microsoft/agent-framework",
+        "source": "https://learn.microsoft.com/en-us/agent-framework/overview/",
+        "purpose": "Graph workflows connect executors with typed messages and routing edges. A request for external input gives the host a place to pause for human review and return its decision.",
+        "scope": "Released for Python and .NET; Python release 1.26.0 was checked. Microsoft positions it as the successor to AutoGen and Semantic Kernel. Migration requires checking APIs and semantics. Provider clients, checkpoint storage and resumed workflow inputs are host choices.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "pydantic",
+        "name": "Pydantic AI",
+        "kind": "workflow",
+        "url": "https://github.com/pydantic/pydantic-ai",
+        "source": "https://ai.pydantic.dev/multi-agent-applications/",
+        "purpose": "A tool can call a delegate and return its typed result to the parent. Application code can also drive a sequence of agents, or use a typed graph when transitions must be explicit.",
+        "scope": "Release v2.79.0. Models can differ by agent, including a compatible locally served endpoint. A typed result validates structure; independent review and durable recovery require explicit application or durable-execution integration.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "crewai",
+        "name": "CrewAI Flows",
+        "kind": "workflow",
+        "url": "https://github.com/crewAIInc/crewAI",
+        "source": "https://docs.crewai.com/en/concepts/flows",
+        "purpose": "Event-driven start, listener and router methods coordinate structured or dictionary state. A flow can call a crew at one step while keeping workflow transitions in application code.",
+        "scope": "Release 1.15.50. Enabling flow persistence saves state using SQLite by default or a custom backend. Provider and endpoint configuration for the crew are separate. Restoring a state snapshot cannot undo a repeated external write.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
