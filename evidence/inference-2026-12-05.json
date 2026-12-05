@@ -1,0 +1,49 @@
+{
+  "as_of": "2026-12-05",
+  "timezone": "Asia/Tokyo",
+  "records": [
+    {
+      "model": "Qwen4-35B-A3B",
+      "gpu": "Radeon AI PRO R9700",
+      "gpu_count": 1,
+      "gpu_vram_capacity_gib": 32,
+      "evidence": "community measurement with original evaluator provenance",
+      "source": "https://wumbolabs.dev/evaluations/qwen4-35b-a3b/",
+      "quant": "UD-IQ4_XS",
+      "runtime": "llama.cpp b12969 Vulkan",
+      "commit": "74e7f44650e264c311e777cd894e24f9847dc050",
+      "configured_context": 16384,
+      "prompt_tokens": 239,
+      "completion_tokens": 1024,
+      "kv_precision": null,
+      "slots": 1,
+      "reasoning": "on, high native default",
+      "mtp": null,
+      "decode_tok_s": 95.62,
+      "prefill_tok_s": 1061.13,
+      "client_ttft_ms": 226.37,
+      "residency": "42/42 layers GPU-offloaded; n-gram table CPU-mapped",
+      "peak_vram_gib": null
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "gpu": "Radeon AI PRO R9700",
+      "gpu_count": 1,
+      "gpu_vram_capacity_gib": 32,
+      "evidence": "primary-source vendor preliminary measurement",
+      "source": "https://www.amd.com/en/blogs/2026/run-qwen4-35b-a3b-on-amd-ryzen-ai-max-agentic-and-pcs-radeon-gpus.html",
+      "quant": "Q4_K_M",
+      "runtime": "hrx-loom 0.3.0 on Ubuntu 24.04.5 LTS",
+      "configured_context": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "kv_precision": null,
+      "slots": null,
+      "reasoning": null,
+      "mtp": 3,
+      "decode_tok_s": 191,
+      "prefill_tok_s": null,
+      "peak_vram_gib": null
+    }
+  ]
+}
