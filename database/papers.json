@@ -558,7 +558,8 @@
     "url": "https://arxiv.org/abs/2604.01658",
     "summary": "Parallel agents work on isolated branches, share persistent findings and submit candidates to a separate evaluator. Sharing knowledge across branches gives a different comparison from starting fresh conversations with Fork-and-Flush.",
     "lanes": [
-      "autoresearch"
+      "autoresearch",
+      "multi-agent-systems"
     ],
     "kind": "preprint"
   },
@@ -589,5 +590,20 @@
       "formal-02"
     ],
     "kind": "journal article"
+  },
+  {
+    "id": "arxiv-2611-32539",
+    "date": "2026-11-24",
+    "title": "Avalon-M1: Reinforcement Learning from Collective Rewards",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.32539",
+    "url": "https://arxiv.org/abs/2611.32539",
+    "kind": "preprint",
+    "lanes": [
+      "multi-agent-systems",
+      "harness-04"
+    ],
+    "summary": "A shared team reward jointly trains a lead and specialists under a deadline. The trained collective improved a tested math-proof score and matched average single-agent scores at lower derived latency; the latter is not measured wall-clock speed."
   }
 ]

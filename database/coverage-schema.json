@@ -14,6 +14,14 @@
       "lanes": [
         "autoresearch"
       ]
+    },
+    {
+      "section": "agentic",
+      "id": "multi-agent-track",
+      "label": "Multi-agent systems",
+      "lanes": [
+        "multi-agent-systems"
+      ]
     }
   ]
 }

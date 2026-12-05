@@ -1277,7 +1277,9 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "multi-agent-systems"
+    ],
     "question": "Can a controlled evaluation compare specialized and single-agent completion at equal token cost?",
     "promotion": "Compare specialized and single-agent completion at equal token cost.",
     "status": "not-assessed",
@@ -3114,6 +3116,51 @@
         "id": "field-reports",
         "label": "Field reports and transfer",
         "state": "Three first-person accounts use different endpoints. Shopify measured parse-plus-render time and allocations with regression tests. The Vesuvius team tracked overlap on a repeatedly observed scroll. A GPU MODE entrant followed a kernel leaderboard result with time to sustained training quality. The dated reports below document the measurement conditions and where the gains held up."
+      }
+    ]
+  },
+  {
+    "id": "multi-agent-systems",
+    "section": "agentic",
+    "group": "multi-agent-track",
+    "label": "Multi-agent systems",
+    "role": "research",
+    "origin": "owner-added",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [
+      "harness-03",
+      "harness-04",
+      "harness-05",
+      "training-01",
+      "autoresearch"
+    ],
+    "question": "Which coordination mechanism improves a verified outcome under matched resources?",
+    "promotion": "Compare independent attempts, a single agent and a communicating team with equal token budgets and measured elapsed time.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "Two developments answer different engineering questions. Anthropic describes how to organize agents around the dependencies in a task. Avalon-M1 studies whether a team can learn to coordinate when its members share a single reward. Compare either approach with one agent and with independent attempts under a matched budget: useful parallel work must pay for communication, duplicated effort and review.",
+    "sources": [
+      "anthropic-coordination",
+      "avalon-rlcr"
+    ],
+    "history": [],
+    "facets": [
+      {
+        "id": "coordination",
+        "label": "Coordination patterns",
+        "state": "Choose by dependency. A generator and verifier suit work with an explicit acceptance test. An orchestrator can delegate separable subtasks and reconcile the outputs; direct peer communication suits cases where specialists must revise each other’s assumptions. A message bus routes work as events arrive. Shared state gives collaborators one evolving artifact and introduces questions about stale reads and conflicting writes. These are design patterns from practice, without a controlled ranking across workloads."
+      },
+      {
+        "id": "collective-rewards",
+        "label": "Collective rewards and learned roles",
+        "state": "General Reasoning trained Avalon-M1-Mini (120B) across 147 environments. A lead and up to eight specialists share a policy, workspace and message board. RLCR applies a common advantage derived from the team outcome to all participants. A deadline rewards division of labor when it improves the result in time. This establishes a joint-training baseline without estimating individual credit."
+      },
+      {
+        "id": "evaluation",
+        "label": "Coordination gains, cost and latency",
+        "state": "On IMO-ProofBench-Advanced the authors report 23.8% for single-agent execution and 39.0% with up to eight hires. Across 12 benchmarks, average scores were similar at roughly one-third the derived latency of token-matched single-agent execution. Derived latency is a modeled comparison; actual elapsed time, coordination failures and cost on another serving stack remain open."
       }
     ]
   }

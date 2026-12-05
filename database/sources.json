@@ -395,5 +395,15 @@
     "id": "warpspec-bench-method",
     "title": "WarpSpec benchmark methodology",
     "url": "https://github.com/praveenperera/warpspec/blob/master/docs/benchmarks.md"
+  },
+  {
+    "id": "anthropic-coordination",
+    "title": "Anthropic’s five coordination patterns",
+    "url": "https://claude.com/resources/articles/multi-agent-coordination-patterns"
+  },
+  {
+    "id": "avalon-rlcr",
+    "title": "Avalon-M1 technical report",
+    "url": "https://arxiv.org/abs/2611.32539"
   }
 ]

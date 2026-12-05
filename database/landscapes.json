@@ -902,5 +902,35 @@
         "tools": []
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "multi-agent-systems",
+    "title": "Multi-agent systems",
+    "reviewed_on": "2026-12-06",
+    "summary": "Two developments answer different engineering questions. Anthropic describes how to organize agents around the dependencies in a task. Avalon-M1 studies whether a team can learn to coordinate when its members share a single reward. Compare either approach with one agent and with independent attempts under a matched budget: useful parallel work must pay for communication, duplicated effort and review.",
+    "tools": [
+      {
+        "id": "avalon-m1",
+        "name": "Avalon-M1 / RLCR",
+        "kind": "research-method",
+        "url": "https://www.gr.inc/releases/avalon-m1",
+        "purpose": "Studies how organizations of agents learn a division of labor and peer review using a shared advantage signal.",
+        "scope": "Research model and training recipe. The reported experiments use a shared 120B policy; no target-hardware fit or general team advantage has been established.",
+        "source": "https://arxiv.org/abs/2611.32539",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "anthropic-patterns",
+        "date": "2026-04-10",
+        "kind": "distribution",
+        "title": "Anthropic publishes a guide to five coordination patterns",
+        "change": "The guide connects task dependencies to verifier loops, delegated subtasks, teams, event routing and shared state. It provides design guidance rather than comparative benchmark scores.",
+        "source": "https://claude.com/resources/articles/multi-agent-coordination-patterns",
+        "tools": []
+      }
+    ]
   }
 ]
