@@ -1,11 +1,11 @@
 {
-  "briefings/daily/2026-12-05.md": "9765f984419f5c18e0de37112dbc865b5c7bac9ebbbfdc6e1b882209a7711c64",
+  "briefings/daily/2026-12-05.md": "dc69fa6903280008e1e1a985f3d08301ba6501efcd3b79947024fccba319ba9c",
   "evidence/inference-2026-12-05.json": "ea338ac63d718e699673715cd72c891d1417a3e9e1b0f0cb26e3a95321bb9088",
-  "investigations/qwen4-r9700.md": "66ce903a020880586e67d97fe9ab19b47cc462e9ffddcfe5d8d2200c42a0f2f3",
+  "investigations/qwen4-r9700.md": "5909252ec288682c7af140837a0fe6f9ba013f591c0985b9e05e820cbe7a2f73",
   "landscape/generative-ai.md": "5c80c7fe3a2331227ab09e48567b5565160ac36d60caa84317e6b9e072328048",
-  "landscape/inference-engines.md": "3c39529b0d94fb4f59d09eeb3f17c5c6c25c1045047d08ac0c246780f3577c70",
-  "landscape/models.md": "8197a0040dd57b3210c7fe955bdf736fc42a52e3c091cad1beacc85e2069744a",
-  "landscape/performance-frontier.md": "c3c67be0780ca440c2f44449a4be3feb83bca2c3eedae470e7c25ab0ef20fe77",
+  "landscape/inference-engines.md": "813a6112b042305dd97ef6187fa6175da3ecebf0c6e89431694072d3f6c0e36f",
+  "landscape/models.md": "9b9fba8b56b35b8e4b600af42e754ab16680cf225288dc2ef90f0a9df0e75c69",
+  "landscape/performance-frontier.md": "393cc2dda4c14eb230e84f51da6c0ee5c319d69551e8e0f8889ab9c534c7917f",
   "research/agentic-engineering/verification-baseline.md": "aa5765ed3babdf09f8cd282896d8073499d41eef56347b19ff5af373a4de1987",
   "watchlists/active.md": "425eec5e946f446cfc5f700167797b7453f14724a70b11813a8d0f96b0c2108b"
 }

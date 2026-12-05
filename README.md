@@ -5,7 +5,7 @@ Initial baseline: 2026-12-05 (Asia/Tokyo). Purpose: improve practical local AI c
 - [Hardware and PCIe constraints](hardware.md)
 - [Inference performance frontier](landscape/performance-frontier.md), [models](landscape/models.md), and [inference engines](landscape/inference-engines.md)
 - [Local generative AI workflows](landscape/generative-ai.md)
-- [Qwen4 on one R9700: evidence and first-pass memory budget](investigations/qwen4-r9700.md)
+- [Qwen4 on one R9700: Radiance trial and acceptance criteria](investigations/qwen4-r9700.md)
 - [Mechanically verified software-factory baseline](research/agentic-engineering/verification-baseline.md)
 - [Watchlist and promotion criteria](watchlists/active.md)
 - [Briefing formats and editorial rules](briefings/README.md)
@@ -13,7 +13,7 @@ Initial baseline: 2026-12-05 (Asia/Tokyo). Purpose: improve practical local AI c
 
 ## The first decision
 
-Keep Qwen3.8-Flash-Next as the operational reference. Compare Qwen4-35B-A3B UD-IQ4_XS on upstream llama.cpp Vulkan at matched reasoning, fidelity, vision, and context. The 95.62 tok/s short-context measurement is encouraging, but there is not yet a comparable 256k Q8 result here. Keep hrx-loom as a separate speed investigation, not an automatic replacement.
+Test Radiance 2.5.0 with stock calibrated Qwen4 IQ4R-V4 first for single-R9700 throughput. Keep Flash-Next as the quality control and fallback until a matched long-context trial passes the decision criteria.
 
 ## One-way publication
 
