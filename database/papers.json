@@ -234,7 +234,8 @@
     "lanes": [
       "harness-09",
       "training-04",
-      "training-08"
+      "training-08",
+      "training-03"
     ],
     "kind": "preprint"
   },
@@ -250,6 +251,146 @@
     "lanes": [
       "harness-08",
       "harness-02"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2212-10560",
+    "date": "2022-12-20",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2212.10560",
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "url": "https://arxiv.org/abs/2212.10560",
+    "summary": "The model bootstrapped instruction, input and output triples from seed tasks. Filtering invalid or near-duplicate examples improved the training pool, while correctness still depended on the generator and filters.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2404-01413",
+    "date": "2024-04-01",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2404.01413",
+    "title": "Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data",
+    "url": "https://arxiv.org/abs/2404.01413",
+    "summary": "In the authors’ recursive training experiments, retaining the original real examples alongside generated data avoided collapse seen when each generation replaced the previous data. The experiment establishes no universal mixing ratio.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2406-18518",
+    "date": "2024-06-26",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2406.18518",
+    "title": "APIGen: Automated Pipeline for Generating Verifiable and Diverse Function-Calling Datasets",
+    "url": "https://arxiv.org/abs/2406.18518",
+    "summary": "APIGen released 60,000 function-calling examples after checking format, executing calls and judging semantics. A successful call can still produce the wrong business outcome, and model judgments can err.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2503-02951",
+    "date": "2025-03-04",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2503.02951",
+    "title": "KodCode: A Diverse, Challenging, and Verifiable Synthetic Dataset for Coding",
+    "url": "https://arxiv.org/abs/2503.02951",
+    "summary": "About 447,000 coding problems pair prompts and solutions with tests. These triples make examples inspectable; a solution passing generated tests can still violate an unstated requirement.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2504-21798",
+    "date": "2025-04-30",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2504.21798",
+    "title": "SWE-smith: Scaling Data for Software Engineering Agents",
+    "url": "https://arxiv.org/abs/2504.21798",
+    "summary": "SWE-smith creates repair tasks by introducing changes that break existing Python repository tests. The authors’ 32B agent resolved 40.2% of SWE-bench Verified tasks at pass@1; this measures their setup and language.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2506-04178",
+    "date": "2025-06-04",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2506.04178",
+    "title": "OpenThoughts: Data Recipes for Reasoning Models",
+    "url": "https://arxiv.org/abs/2506.04178",
+    "summary": "The team varied data-generation and selection recipes for reasoning in math and code and measured the trained students. Their reasoning-benchmark results answer a different question from repository repair or interactive tool use.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2606-24855",
+    "date": "2026-06-23",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2606.24855",
+    "title": "OpenThoughts-Agent: Data Recipes for Agentic Models",
+    "url": "https://arxiv.org/abs/2606.24855",
+    "summary": "Over 100 ablations informed a 100K-example mix of sourced and generated data. Fine-tuned Qwen3-32B averaged 44.8% across seven agent benchmarks versus 40.9% for Nemotron-Terminal-32B; this does not isolate a synthetic-only effect.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2608-02287",
+    "date": "2026-08-03",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2608.02287",
+    "title": "SKT: Skill-Use Training at Scale via Verified Synthetic Data Generation",
+    "url": "https://arxiv.org/abs/2608.02287",
+    "summary": "The October 7 revision reports 4,000 task packages and 27,164 verified traces from 2,000 public skills. SkillEval uses disjoint skills but shares the construction pipeline, limiting conclusions about transfer to independently authored tasks.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2609-17699",
+    "date": "2026-09-15",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2609.17699",
+    "title": "NeMo Data Designer: An Extensible Framework for Multimodal Synthetic Data Generation",
+    "url": "https://arxiv.org/abs/2609.17699",
+    "summary": "The authors describe how typed columns, samplers, generators and validation stages compose into a data recipe. Their case studies demonstrate the design without establishing general superiority on held-out tasks.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2610-37648",
+    "date": "2026-10-27",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.37648",
+    "title": "Scaling Laws for Tool-Use Agents via Controllable Environment Synthesis",
+    "url": "https://arxiv.org/abs/2610.37648",
+    "summary": "SynthAPI varies tools, tasks and database states across 458,752 tasks and 849 trained models. At larger budgets in the tested settings, diversifying tools and states helped more than adding task variants alone.",
+    "lanes": [
+      "training-03"
     ],
     "kind": "preprint"
   }

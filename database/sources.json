@@ -340,5 +340,20 @@
     "id": "gltf",
     "title": "three.js GLTFLoader",
     "url": "https://threejs.org/docs/pages/GLTFLoader.html"
+  },
+  {
+    "id": "sdg-original",
+    "title": "NVIDIA’s 340B release and dated clarification",
+    "url": "https://blogs.nvidia.com/blog/nemotron-4-synthetic-data-generation-llm-training/"
+  },
+  {
+    "id": "sdg-roadmap",
+    "title": "NVIDIA’s December roadmap",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+  },
+  {
+    "id": "sdg-agent",
+    "title": "OpenThoughts-Agent study",
+    "url": "https://arxiv.org/abs/2606.24855"
   }
 ]

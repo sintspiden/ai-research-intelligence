@@ -1708,7 +1708,9 @@
     "label": "Reinforcement learning environments",
     "role": "research",
     "related_capabilities": [],
-    "related_lanes": [],
+    "related_lanes": [
+      "training-03"
+    ],
     "question": "Can a controlled evaluation verify deterministic resets, action semantics and evaluation separation?",
     "promotion": "Verify deterministic resets, action semantics and evaluation separation.",
     "status": "scoped-evidence",
@@ -1745,13 +1747,19 @@
     "label": "Synthetic training data",
     "role": "research",
     "related_capabilities": [],
-    "related_lanes": [],
+    "related_lanes": [
+      "training-01"
+    ],
     "question": "Can a controlled evaluation measure held-out improvement after decontamination and matched data volume?",
     "promotion": "Measure held-out improvement after decontamination and matched data volume.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "For structured supervised examples, Data Designer makes schemas and checks explicit; Distilabel gives finer control over a multi-stage pipeline. For engineering tasks, start from trusted tests or replayable state transitions. A toy .NET inventory API can check stock conservation and idempotency with xUnit and expose a plausible but wrong call. Hold out whole repositories or scenario families before generating variants. Record the seed, teacher, verifier and license; sample disagreements where judgment is unavoidable. Export fixed traces for supervised fine-tuning or package executable tasks for RL. Compare verified outcomes on the held-out student tasks. Training cost and local GPU fit remain unmeasured.",
+    "sources": [
+      "sdg-original",
+      "sdg-roadmap",
+      "sdg-agent"
+    ],
     "history": []
   },
   {

@@ -495,5 +495,169 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "training-03",
+    "title": "Synthetic training data",
+    "reviewed_on": "2026-12-05",
+    "summary": "For structured supervised examples, Data Designer makes schemas and checks explicit; Distilabel gives finer control over a multi-stage pipeline. For engineering tasks, start from trusted tests or replayable state transitions. A toy .NET inventory API can check stock conservation and idempotency with xUnit and expose a plausible but wrong call. Hold out whole repositories or scenario families before generating variants. Record the seed, teacher, verifier and license; sample disagreements where judgment is unavoidable. Export fixed traces for supervised fine-tuning or package executable tasks for RL. Compare verified outcomes on the held-out student tasks. Training cost and local GPU fit remain unmeasured.",
+    "tools": [
+      {
+        "id": "nemo-data-designer",
+        "name": "NeMo Data Designer",
+        "kind": "generator",
+        "url": "https://github.com/NVIDIA-NeMo/DataDesigner",
+        "purpose": "Defines seeded columns, sampler distributions, model-generated fields and batched previews. Python, SQL, custom checks and model judges support different validation needs.",
+        "scope": "Custom OpenAI-compatible endpoints are documented. Hosted defaults, optional telemetry and model compatibility need review before choosing a loopback-only setup. No Radiance or Basalt fit was measured.",
+        "source": "https://docs.nvidia.com/nemo/datadesigner/v1.1.0/concepts/models/custom-model-settings",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "distilabel",
+        "name": "Distilabel",
+        "kind": "generator",
+        "url": "https://github.com/argilla-io/distilabel",
+        "purpose": "Builds composable Python pipelines for generation, feedback, validation and export.",
+        "scope": "Suitable when stages and backend choice need explicit control. A vLLM-backed generator and a judge have distinct failure modes.",
+        "source": "https://distilabel.argilla.io/latest/",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "aisheets",
+        "name": "Hugging Face AI Sheets",
+        "kind": "generator",
+        "url": "https://github.com/huggingface/aisheets",
+        "purpose": "Spreadsheet-style, no-code successor to Argilla’s Synthetic Data Generator for constructing and inspecting rows.",
+        "scope": "A local interface can still use remote inference. Correctness depends on independent checks.",
+        "source": "https://github.com/huggingface/aisheets",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "usersim",
+        "name": "NeMo UserSim",
+        "kind": "generator",
+        "url": "https://github.com/NVIDIA-NeMo/UserSim",
+        "purpose": "Simulates interacting users, then scores and selects transcripts.",
+        "scope": "Hosted NVIDIA inference is the default; custom endpoints are documented. Simulated transcripts do not establish real-user behavior.",
+        "source": "https://github.com/NVIDIA-NeMo/UserSim",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "nemotron-340b",
+        "name": "Nemotron-4 340B Instruct and Reward",
+        "kind": "teacher-filter",
+        "url": "https://blogs.nvidia.com/blog/nemotron-4-synthetic-data-generation-llm-training/",
+        "purpose": "Historic teacher-and-filter pipeline: Instruct produces examples and Reward ranks candidate responses.",
+        "scope": "340B-scale infrastructure. Published in 2024; the separate Super roadmap describes a different model.",
+        "source": "https://blogs.nvidia.com/blog/nemotron-4-synthetic-data-generation-llm-training/",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "curator",
+        "name": "NeMo Curator",
+        "kind": "curation",
+        "url": "https://github.com/NVIDIA-NeMo/Curator",
+        "purpose": "Filters text collections with exact, MinHash and semantic deduplication.",
+        "scope": "Similarity filters catch overlap under chosen thresholds. Split repository or scenario families before generation to address deeper leakage.",
+        "source": "https://docs.nvidia.com/nemo/curator/curate-text/process-data/deduplication",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "apigen",
+        "name": "APIGen",
+        "kind": "curation",
+        "url": "https://apigen-pipeline.github.io/",
+        "purpose": "Generates tool calls, checks their format, executes them and evaluates their meaning.",
+        "scope": "Execution catches invalid calls. For a toy inventory API, asserting the resulting stock and reservation state gives a stronger oracle than a plausibility score.",
+        "source": "https://arxiv.org/abs/2406.18518",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "nemotron-recipes",
+        "name": "Nemotron tool-call SFT recipes",
+        "kind": "packaging",
+        "url": "https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/sdg/index.md",
+        "purpose": "Declarative recipes illustrate how to generate and package supervised tool-call examples.",
+        "scope": "Examples default to hosted services. The recipe describes data production; weight training is separate.",
+        "source": "https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/sdg/index.md",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "nemotron-sft",
+        "name": "Nemotron-SFT-Agentic-v2",
+        "kind": "dataset",
+        "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Agentic-v2",
+        "purpose": "Existing supervised agentic data for inspecting trace structure and provenance.",
+        "scope": "Check the terms and source of each subset before reuse.",
+        "source": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Agentic-v2",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "kodcode",
+        "name": "KodCode",
+        "kind": "dataset",
+        "url": "https://github.com/KodCode-AI/kodcode",
+        "purpose": "Pairs self-contained coding prompts with candidate solutions and executable tests.",
+        "scope": "Inspect test strength before treating a passing solution as correct. The artifact does not capture a full repository lifecycle.",
+        "source": "https://arxiv.org/abs/2503.02951",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "swe-smith",
+        "name": "SWE-smith",
+        "kind": "packaging",
+        "url": "https://github.com/SWE-bench/SWE-smith",
+        "purpose": "Packages repository-level Python repair tasks around failures in existing test suites.",
+        "scope": "Useful when repository behavior is the target. Its published results supply no ready-made C# pipeline.",
+        "source": "https://arxiv.org/abs/2504.21798",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "openthoughts-agent",
+        "name": "OpenThoughts-Agent",
+        "kind": "packaging",
+        "url": "https://github.com/open-thoughts/OpenThoughts-Agent",
+        "purpose": "Turns trusted tests into executable Harbor tasks and collects agent traces alongside sourced examples.",
+        "scope": "Generation documentation includes C# sources. The reported student benchmark does not establish .NET gains or affordable local training.",
+        "source": "https://github.com/open-thoughts/OpenThoughts-Agent/blob/main/docs/DATASET_GENERATION.md",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "nemotron-340b-release",
+        "date": "2024-06-14",
+        "kind": "release",
+        "title": "NVIDIA releases Nemotron-4 340B for synthetic data",
+        "change": "The Instruct and Reward models provide generation and ranking stages for a large-scale pipeline.",
+        "source": "https://blogs.nvidia.com/blog/nemotron-4-synthetic-data-generation-llm-training/",
+        "tools": [
+          "nemotron-340b"
+        ]
+      },
+      {
+        "id": "nemotron-super-roadmap",
+        "date": "2026-12-01",
+        "kind": "roadmap",
+        "title": "NVIDIA outlines a separate Nemotron 4 Super roadmap",
+        "change": "NVIDIA expects Super in early 2027. This announcement supplies neither downloadable Super weights nor a new benchmark for the 340B pipeline.",
+        "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+        "tools": [
+          "nemotron-340b"
+        ]
+      },
+      {
+        "id": "nemotron-editor-note",
+        "date": "2026-12-04",
+        "kind": "correction",
+        "title": "NVIDIA clarifies the identity of the 2024 model",
+        "change": "The editor’s note distinguishes the original 340B release from the planned Super model.",
+        "source": "https://blogs.nvidia.com/blog/nemotron-4-synthetic-data-generation-llm-training/",
+        "tools": [
+          "nemotron-340b"
+        ]
+      }
+    ]
   }
 ]

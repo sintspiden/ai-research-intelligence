@@ -8,13 +8,16 @@ from capabilities import date, fields, indexed, refs, require
 
 FILE = "database/landscapes.json"
 SECTIONS = (
+    ("Generate examples", ("generator", "teacher-filter")),
+    ("Verify and curate", ("curation",)),
+    ("Package traces or executable tasks", ("dataset", "packaging")),
     ("Find tasksets", ("catalog", "directory")),
     ("Run and score", ("runtime", "interface", "domain-suite", "verifier", "workflow")),
     ("Train", ("trainer",)),
     ("Create environments and methods", ("research-method",)),
 )
 KINDS = {kind for _, kinds in SECTIONS for kind in kinds}
-EVENT_TYPES = {"research","release","distribution","published-experiment","interface","integration","regression","correction"}
+EVENT_TYPES = {"research","release","distribution","published-experiment","interface","integration","regression","correction","roadmap"}
 
 
 def safe_url(value):
