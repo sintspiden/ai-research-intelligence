@@ -2042,8 +2042,8 @@
     "question": "Can a controlled evaluation inspect mask seams, unmasked-region stability and plausible extended context?",
     "promotion": "Inspect mask seams, unmasked-region stability and plausible extended context.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "The workflow supports masked generation. Inspect outside-mask drift and boundary seams separately.",
+    "assessed": "2026-12-06",
+    "state": "For a small repair, crop around the mask with enough surrounding image to match lighting and texture. The crop controls what the model sees. The final composite controls which source pixels survive: blend the generated patch into the original with a mask whose value is exactly zero throughout the protected area. Feathering trades a softer seam for edits within the blend band. For outpainting, expand the canvas, mark the new area for generation and retain an overlap for the boundary. Compare seam quality and pixel differences outside the blend separately. Record the processed crop or canvas size when assessing memory; no reviewed result here establishes 16 GiB performance.",
     "sources": [
       "inpaint"
     ],

@@ -1699,5 +1699,75 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "image-08",
+    "title": "Inpainting and outpainting",
+    "reviewed_on": "2026-12-06",
+    "summary": "For a small repair, crop around the mask with enough surrounding image to match lighting and texture. The crop controls what the model sees. The final composite controls which source pixels survive: blend the generated patch into the original with a mask whose value is exactly zero throughout the protected area. Feathering trades a softer seam for edits within the blend band. For outpainting, expand the canvas, mark the new area for generation and retain an overlap for the boundary. Compare seam quality and pixel differences outside the blend separately. Record the processed crop or canvas size when assessing memory; no reviewed result here establishes 16 GiB performance.",
+    "tools": [
+      {
+        "id": "comfy-mask",
+        "name": "ComfyUI masked workflow",
+        "kind": "workflow",
+        "url": "https://docs.comfy.org/tutorials/basic/inpaint",
+        "source": "https://docs.comfy.org/tutorials/basic/inpaint",
+        "purpose": "The mask editor and inpainting encoder turn an image and selection into a conditioned sampling workflow. Preview the mask after loading or converting alpha so the intended region is selected.",
+        "scope": "Local graph runner requires a compatible checkpoint. The decoded image can drift outside the selection. Composite into the original if those pixels must remain identical.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "diffusers",
+        "name": "Diffusers AutoPipelineForInpainting",
+        "kind": "runtime",
+        "url": "https://huggingface.co/docs/diffusers/using-diffusers/inpaint",
+        "source": "https://huggingface.co/docs/diffusers/using-diffusers/inpaint",
+        "purpose": "Selects a compatible pipeline for the checkpoint. Its image-mask convention uses white for repainting and black for retaining content. Mask padding can crop around a small edit with surrounding context.",
+        "scope": "Local Python runner. Weights, access terms and memory requirements depend on the checkpoint. An original-image overlay preserves protected pixels. A tight crop can lose context even when the overlay is exact.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "sd-inpaint",
+        "name": "Stable Diffusion Inpainting",
+        "kind": "generator",
+        "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "source": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting",
+        "purpose": "Dedicated latent inpainting checkpoint trained at 512 × 512 with extra channels for mask and masked-image conditioning. A small crop at this scale is a practical baseline for a local comparison.",
+        "scope": "Downloadable checkpoint under CreativeML OpenRAIL-M. Training resolution is neither a measured memory peak nor a guarantee of detail over an enlarged canvas.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "flux-fill",
+        "name": "FLUX.1 Fill [dev]",
+        "kind": "generator",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev",
+        "source": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev",
+        "purpose": "Dedicated 12-billion-parameter fill model for replacing a selected region or extending an image into a newly masked area. Compare continuity across the original canvas edge.",
+        "scope": "Black Forest Labs offers gated weights under the FLUX dev non-commercial license. Access requires accepting terms and sharing account information with the publisher. Local execution requires compatible software and sufficient memory; hosted API availability establishes neither.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "krita",
+        "name": "Krita AI Diffusion",
+        "kind": "workflow",
+        "url": "https://github.com/Acly/krita-ai-diffusion",
+        "source": "https://github.com/Acly/krita-ai-diffusion",
+        "purpose": "Interactive painting workflow for selecting and regenerating a region, inspecting the boundary on canvas and iterating with layers. Extending the canvas provides space for an outpaint.",
+        "scope": "Installable Krita plugin with a local ComfyUI backend and optional cloud generation. Model choice, backend and working resolution determine local requirements.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "brushnet",
+        "name": "BrushNet",
+        "kind": "generator",
+        "url": "https://github.com/TencentARC/BrushNet",
+        "source": "https://github.com/TencentARC/BrushNet",
+        "purpose": "Adds a separate conditioning branch for the masked source image to a compatible diffusion model. Useful for comparing masked-image guidance with a dedicated fill checkpoint.",
+        "scope": "Author implementation and linked checkpoints require a compatible base model. Evaluate background preservation on the final composite and check the terms of both base and adapter.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
