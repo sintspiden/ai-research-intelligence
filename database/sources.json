@@ -390,5 +390,10 @@
     "id": "fml-bench-study",
     "title": "FML-bench controlled strategy comparison",
     "url": "https://arxiv.org/abs/2605.17373"
+  },
+  {
+    "id": "warpspec-bench-method",
+    "title": "WarpSpec benchmark methodology",
+    "url": "https://github.com/praveenperera/warpspec/blob/master/docs/benchmarks.md"
   }
 ]

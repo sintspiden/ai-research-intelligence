@@ -63,7 +63,7 @@ def load(root, approved, records):
         date(p["date"])
         refs(p["lanes"],lanes,"paper topic")
         arxiv = p["kind"]=="preprint" and p["date_basis"]=="arXiv v1 submission" and p["url"].startswith("https://arxiv.org/abs/")
-        journal = p["kind"]=="journal article" and p["date_basis"]=="journal publication" and p["url"].startswith("https://www.nature.com/articles/")
+        journal = p["kind"]=="journal article" and p["date_basis"]=="journal publication" and p["url"].startswith(("https://www.nature.com/articles/", "https://www.frontiersin.org/journals/high-performance-computing/articles/"))
         require((arxiv or journal) and p["date_precision"]=="day" and p["url"]==p["date_source"], "Invalid paper provenance")
     return sections, lanes, sorted(papers.values(),key=lambda p: (-int(p["date"].replace("-","")),p["id"]))
 

@@ -361,20 +361,105 @@
     "lane_id": "formal-02",
     "title": "TLA+ model checking",
     "reviewed_on": "2026-12-05",
-    "summary": "TLC explores the reachable states of a specified finite model rather than arbitrary states of a generated program.",
+    "summary": "Keep TLC as the reference for finite TLA+ models. WarpSpec is a promising second checker for supported invariant checks: on the author’s PaxosCommit configuration, an RTX 5090 searched the same state space about 20.5 times faster than WarpSpec’s compiled 24-thread CPU backend. That comparison measures search time. For a local decision, run the same specification, configuration, constants and properties; record the backend actually selected, cold and warm wall time, counts and verdicts. An intentionally broken variant should produce a replayable counterexample. Retain every required liveness check. Agreement on model behavior leaves implementation conformance as a separate check.",
     "tools": [
       {
         "id": "tlc",
         "name": "TLC",
         "kind": "verifier",
         "url": "https://github.com/tlaplus/tlaplus",
-        "purpose": "TLA+ tools include an explicit-state model checker for invariants and temporal properties.",
-        "scope": "A passing model does not establish implementation refinement.",
-        "source": "https://github.com/tlaplus/tlaplus",
+        "purpose": "Mature explicit-state reference for exploring reachable states and checking safety and liveness.",
+        "scope": "Pin the spec, configuration and property set. Compare verdicts and counterexamples as well as state counts.",
+        "source": "https://www.docs.tlapl.us/using%3Atlc%3Astart",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "warpspec",
+        "name": "WarpSpec",
+        "kind": "verifier",
+        "url": "https://github.com/praveenperera/warpspec",
+        "purpose": "Early-alpha explicit-state checker. It compiles a .tla specification and .cfg into a compact finite representation and explores it with parallel breadth-first search. Tagged v0.2 adds in-process Cranelift CPU JIT and direct PTX on supported NVIDIA configurations; supported cases need only the driver. Some features use NVRTC. Apple silicon uses a separate Metal backend.",
+        "scope": "Finite bounds, state shape, and space for the frontier and visited set constrain fit. NVIDIA liveness properties and certain unsupported configurations fall back to CPU or are refused when GPU is forced. Metal and CPU support some liveness checks. TLC-style CLI, JSON and fallback diagnostics help verify the selected backend. Universal TLC equivalence, Radeon support and RTX 5060 Ti performance are unestablished.",
+        "source": "https://github.com/praveenperera/warpspec/releases/tag/v0.2.0",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "apalache",
+        "name": "Apalache",
+        "kind": "verifier",
+        "url": "https://apalache-mc.org/",
+        "purpose": "Symbolic SMT-based checking for bounded paths and inductiveness under finite parameters.",
+        "scope": "Useful for bounded safety and inductive invariants. Its symbolic queries answer a different question from enumerating and counting reachable states.",
+        "source": "https://apalache-mc.org/",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "everystate",
+        "name": "Everystate",
+        "kind": "verifier",
+        "url": "https://github.com/mattzcarey/everystate",
+        "purpose": "Native CPU explicit-state checking offers another comparison for supported finite models.",
+        "scope": "In-memory exploration and documented compatibility limits constrain applicable models. Confirm feature coverage and memory needs for the exact configuration.",
+        "source": "https://github.com/mattzcarey/everystate",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "gpuexplore",
+        "name": "GPUexplore",
+        "kind": "verifier",
+        "url": "https://github.com/ajwijs/GPUexplore",
+        "purpose": "Research predecessor for GPU-accelerated explicit-state exploration of SLCO models.",
+        "scope": "Relevant to state storage and multi-GPU exploration. Its SLCO input requires a different modeling path from a TLA+ spec and TLC configuration.",
+        "source": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2024.1285349/full",
         "reviewed_on": "2026-12-05"
       }
     ],
-    "milestones": []
+    "milestones": [
+      {
+        "id": "paxos-benchmark",
+        "date": "2026-12-01",
+        "kind": "published-experiment",
+        "title": "Author benchmark: PaxosCommit on an RTX 5090",
+        "change": "With RM=3 and three acceptors, the runs matched distinct/generated state counts and depth, including 1,357,590,081 distinct states. The older compiled backends took 3.65 s GPU versus 74.9 s CPU (24 threads), search medians excluding compilation, allocation and module loading. TLC dev revision c058b21 took 4 h 40 min total on 24 workers with the default disk fingerprint set. Comparing these timing scopes cannot establish a 4,600× end-to-end gain. The author also tested selected cases on L40S.",
+        "source": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/",
+        "tools": [
+          "warpspec"
+        ]
+      },
+      {
+        "id": "two-core-benchmark",
+        "date": "2026-12-02",
+        "kind": "published-experiment",
+        "title": "Independent CPU check: EWD998 on two vCPUs",
+        "change": "WarpSpec v0.1.0 and TLC agreed on 1,520,618 distinct states, 11,238,019 generated and depth 59 for N=3 safety. WarpSpec wall time was 2.78 s warm and 59.9 s cold with the older rustc runner; TLC took 70 s. This independently checks the CPU case, leaving GPU replication and v0.2 cold-start cost open.",
+        "source": "https://www.solosoft.dev/post/warpspec-tla-model-checking-two-cores/",
+        "tools": [
+          "warpspec"
+        ]
+      },
+      {
+        "id": "warp-v020",
+        "date": "2026-12-04",
+        "kind": "release",
+        "title": "v0.2.0 introduces Cranelift, direct PTX and Metal",
+        "change": "Tag a896e72 changes the compilation path and reports backend fallback. Some earlier EWD998 and LamportMutex constraint configurations now route to CPU by default or refuse a forced GPU check. The launch article’s rustc/cuda-oxide requirements describe the older path.",
+        "source": "https://github.com/praveenperera/warpspec/releases/tag/v0.2.0",
+        "tools": [
+          "warpspec"
+        ]
+      },
+      {
+        "id": "warp-v021",
+        "date": "2026-12-04",
+        "kind": "release",
+        "title": "v0.2.1 fixes binary packaging",
+        "change": "Tag 4d25887 moves platform-specific npm packages into the WarpSpec scope. This is a distribution fix; the release reports no new checker performance measurement.",
+        "source": "https://github.com/praveenperera/warpspec/releases/tag/v0.2.1",
+        "tools": [
+          "warpspec"
+        ]
+      }
+    ]
   },
   {
     "schema_version": 1,

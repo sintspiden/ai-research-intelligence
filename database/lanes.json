@@ -1506,10 +1506,11 @@
     "promotion": "Run a bounded model and exhibit a counterexample for an intentional transition error.",
     "status": "scoped-evidence",
     "assessed": "2026-12-05",
-    "state": "SANY and TLC provide executable checks for generated specifications, within the declared model and bounds.",
+    "state": "Keep TLC as the reference for finite TLA+ models. WarpSpec is a promising second checker for supported invariant checks: on the author’s PaxosCommit configuration, an RTX 5090 searched the same state space about 20.5 times faster than WarpSpec’s compiled 24-thread CPU backend. That comparison measures search time. For a local decision, run the same specification, configuration, constants and properties; record the backend actually selected, cold and warm wall time, counts and verdicts. An intentionally broken variant should produce a replayable counterexample. Retain every required liveness check. Agreement on model behavior leaves implementation conformance as a separate check.",
     "sources": [
       "nl-tla",
-      "tlabench"
+      "tlabench",
+      "warpspec-bench-method"
     ],
     "history": [
       "nl-spec",
