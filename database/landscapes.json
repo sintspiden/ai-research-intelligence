@@ -1479,5 +1479,75 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "assets-01",
+    "title": "Image-to-3D generation",
+    "reviewed_on": "2026-12-06",
+    "summary": "For a first textured-mesh comparison on a 16 GiB NVIDIA card, Stable Fast 3D has the clearest low-memory starting point. Compare it with TripoSG for shape alone, or SPAR3D when the unseen side needs a correction. Use the same foreground image and inspect the exported mesh from the back as well as the front: silhouette, holes, UV seams and material response answer different questions. A Gaussian splat can render convincing views without providing editable faces or UVs. None of the reviewed memory figures verifies fit on the target card, animation topology or successful engine import.",
+    "tools": [
+      {
+        "id": "sf3d",
+        "name": "Stable Fast 3D",
+        "kind": "generator",
+        "url": "https://github.com/Stability-AI/stable-fast-3d",
+        "source": "https://github.com/Stability-AI/stable-fast-3d",
+        "purpose": "Generates a UV-unwrapped, textured GLB from one image. A useful baseline for checking whether a mesh and its materials survive export.",
+        "scope": "Official code and linked weights. The project reports about 6 GB VRAM at single-image defaults. Extra image paths are batch inputs, not additional views constraining the same object.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "triposg",
+        "name": "TripoSG",
+        "kind": "generator",
+        "url": "https://github.com/VAST-AI-Research/TripoSG",
+        "source": "https://github.com/VAST-AI-Research/TripoSG",
+        "purpose": "Generates object geometry from an image with a rectified-flow model. Compare silhouettes and fine geometry before material quality.",
+        "scope": "Official code and weights. Upstream specifies a CUDA GPU with at least 8 GB VRAM. That requirement concerns shape generation and establishes no budget for a separate texture pipeline.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "hunyuan",
+        "name": "Hunyuan3D 2.1",
+        "kind": "generator",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+        "source": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+        "purpose": "Separates shape generation from PBR texture synthesis. An existing shape can enter the texturing stage independently.",
+        "scope": "Official code and weights. Upstream lists 10 GB VRAM for shape, 21 GB for texture and 29 GB for the combined pipeline. A 16 GiB card is a candidate for shape alone under those figures. Low-memory mode is documented without a qualifying peak here.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "trellis2",
+        "name": "TRELLIS.2",
+        "kind": "generator",
+        "url": "https://github.com/microsoft/TRELLIS.2",
+        "source": "https://github.com/microsoft/TRELLIS.2",
+        "purpose": "Reconstructs geometry and material fields from an image using sparse O-Voxels, then exports a PBR-ready GLB. The project also supports texturing an existing shape.",
+        "scope": "Microsoft’s reference code requires an NVIDIA GPU with at least 24 GB memory and names A100 and H100 as verified. The reference path exceeds the 16 GiB target.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "trellis-cpp",
+        "name": "trellis.cpp",
+        "kind": "runtime",
+        "url": "https://github.com/pwilkin/trellis.cpp",
+        "source": "https://github.com/pwilkin/trellis.cpp",
+        "purpose": "Independent C++/GGML port exporting UV-textured GLB. Its multiview mode combines references with specified view angles, giving a separate test of backside reconstruction.",
+        "scope": "Port maintained by pwilkin. The project publishes Vulkan, ROCm and CUDA binaries and shows 1024-resolution output on a Radeon 8060S. This does not establish discrete R9700 or 5060 Ti peak memory, throughput or parity with Microsoft’s pipeline.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "spar3d",
+        "name": "Stable Point Aware 3D",
+        "kind": "generator",
+        "url": "https://github.com/Stability-AI/stable-point-aware-3d",
+        "source": "https://github.com/Stability-AI/stable-point-aware-3d",
+        "purpose": "Conditions mesh reconstruction on an editable point cloud. Adjusting points can change backside geometry that the reference photograph leaves ambiguous. The final deliverable is a mesh.",
+        "scope": "Official code and linked weights. Its low-VRAM section reports 10.5 GB by default and roughly 7 GB in a slower mode. A separate usage paragraph says about 6 GB at default settings. The documentation leaves that discrepancy unresolved.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

@@ -2638,8 +2638,8 @@
     "question": "Can a controlled evaluation compare generated silhouettes and held-out views against a fixed reference?",
     "promotion": "Compare generated silhouettes and held-out views against a fixed reference.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "Native TRELLIS.2 and Pixal3D workflows generate assets from reference images. Held-out view fidelity needs evaluation.",
+    "assessed": "2026-12-06",
+    "state": "For a first textured-mesh comparison on a 16 GiB NVIDIA card, Stable Fast 3D has the clearest low-memory starting point. Compare it with TripoSG for shape alone, or SPAR3D when the unseen side needs a correction. Use the same foreground image and inspect the exported mesh from the back as well as the front: silhouette, holes, UV seams and material response answer different questions. A Gaussian splat can render convincing views without providing editable faces or UVs. None of the reviewed memory figures verifies fit on the target card, animation topology or successful engine import.",
     "sources": [
       "trellis",
       "native-3d-workflow"
