@@ -1444,8 +1444,8 @@
     "question": "Can a controlled evaluation reconstruct a failed action from timestamped call, state and outcome records?",
     "promotion": "Reconstruct a failed action from timestamped call, state and outcome records.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "Standardized GenAI attributes can describe execution traces. Root-cause diagnosis requires evidence beyond instrumentation.",
+    "assessed": "2026-12-06",
+    "state": "To explain a slow turn, time the model request and record when each tool was enqueued, started and finished. In a common clock domain, start minus enqueue is queue wait; finish minus start is execution. Across hosts, use synchronized clocks or worker-reported durations. Attach parallel tool calls to the same turn and link their completions to the join. Compare the critical path with elapsed time: summing overlapping spans double-counts work. Start with operation names, status and durations. Make content capture an explicit opt-in, redact before export and use opaque references for retained artifacts. A trace describes what happened; judging correctness needs a separate verifier.",
     "sources": [
       "otel"
     ],

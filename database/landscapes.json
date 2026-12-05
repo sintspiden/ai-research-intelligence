@@ -2029,5 +2029,75 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-11",
+    "title": "Observability and agent execution tracing",
+    "reviewed_on": "2026-12-06",
+    "summary": "To explain a slow turn, time the model request and record when each tool was enqueued, started and finished. In a common clock domain, start minus enqueue is queue wait; finish minus start is execution. Across hosts, use synchronized clocks or worker-reported durations. Attach parallel tool calls to the same turn and link their completions to the join. Compare the critical path with elapsed time: summing overlapping spans double-counts work. Start with operation names, status and durations. Make content capture an explicit opt-in, redact before export and use opaque references for retained artifacts. A trace describes what happened; judging correctness needs a separate verifier.",
+    "tools": [
+      {
+        "id": "otel-genai",
+        "name": "OpenTelemetry GenAI conventions",
+        "kind": "interface",
+        "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/366c18d5cae0644756042093a0b14061bfa47788/docs/gen-ai/gen-ai-agent-spans.md",
+        "source": "https://github.com/open-telemetry/semantic-conventions-genai/blob/366c18d5cae0644756042093a0b14061bfa47788/docs/gen-ai/gen-ai-agent-spans.md",
+        "purpose": "Defines a vocabulary for agent and tool spans. Use a common trace for the turn and distinguish the model requesting a tool from the worker actually running it.",
+        "scope": "The agent conventions at this pinned revision are marked Development. Record the schema revision. Arguments, results and message bodies may contain sensitive content and can be omitted. A schema alone produces no timing data.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "openinference",
+        "name": "OpenInference",
+        "kind": "interface",
+        "url": "https://github.com/Arize-ai/openinference",
+        "source": "https://github.com/Arize-ai/openinference",
+        "purpose": "Instruments supported clients and frameworks, including OpenAI SDK calls, to produce OpenTelemetry spans. A compatible local route can expose client-observed duration and any token counts returned by that endpoint.",
+        "scope": "Client duration includes transport and waiting. It cannot isolate server queue time, prefill or decode without server-side measurements. Missing usage must remain unknown; distinguish a price-based estimate from measured cost.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "collector",
+        "name": "OpenTelemetry Collector",
+        "kind": "runtime",
+        "url": "https://opentelemetry.io/docs/collector/",
+        "source": "https://opentelemetry.io/docs/collector/",
+        "purpose": "Receives spans, processes them and exports them to a configured destination. A local pipeline can filter attributes and route metadata to a local inspection backend.",
+        "scope": "Choose receiver, processor and exporter components explicitly. Redact at the source when raw values must never leave the process. A collector does not supply a historical trace UI or infer missing worker events.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "phoenix",
+        "name": "Arize Phoenix",
+        "kind": "runtime",
+        "url": "https://arize.com/docs/phoenix/self-hosting",
+        "source": "https://arize.com/docs/phoenix/self-hosting",
+        "purpose": "A self-hosted backend and UI for inspecting model and tool spans. Follow a request tree to see which parallel tool completion delayed the next model call.",
+        "scope": "Point the exporter to the intended instance and configure persistent storage for retention. A local UI does not change the model destination, and missing worker spans will still leave gaps in the timeline.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "langfuse",
+        "name": "Langfuse",
+        "kind": "runtime",
+        "url": "https://langfuse.com/self-hosting",
+        "source": "https://langfuse.com/self-hosting",
+        "purpose": "Stores and displays traces with nested observations, usage and latency. Compare elapsed parent time with child generations and tool runs to locate unexplained intervals.",
+        "scope": "Self-hosted deployment and managed cloud are separate destinations. Cost displays depend on available usage and pricing inputs. An unexplained interval needs queue or scheduler evidence before assigning a cause.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "mlflow",
+        "name": "MLflow Tracing",
+        "kind": "runtime",
+        "url": "https://mlflow.org/docs/latest/genai/tracing/",
+        "source": "https://mlflow.org/docs/latest/genai/tracing/",
+        "purpose": "Collects automatically or manually instrumented spans in a tracking backend with a trace UI. Custom worker spans can expose queue boundaries that model-client instrumentation misses.",
+        "scope": "Open-source tracking can run locally; select the tracking destination and storage explicitly. Trace visibility depends on context propagation across workers. Evaluation scores require an additional scorer or labeled outcome.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
