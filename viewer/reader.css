@@ -27,25 +27,29 @@ th { background:#e1eae1 }
 pre { background:#e9ede6; padding:1rem }
 @media(max-width:720px) { main { display:flex; flex-direction:column; gap:1.5rem; padding:1rem } nav { max-height:10rem } article { width:100% } }
 [hidden] { display:none !important }
-.map { max-width:78rem; margin:auto; padding:clamp(1rem,4vw,3rem) }
+.map { padding:clamp(1rem,2.5vw,3rem); min-width:0 }
 .map h1 { margin:0 0 .6em }
 .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem }
 .card { border:1px solid #cbd5ca; padding:1rem 1.2rem; background:#fffef9 }
 .card h2 { margin:0; font-size:1.35rem }
 .card ul { padding-left:1.2rem }
-.map article,#changes { margin:3rem 0; border-top:2px solid #376157; padding-top:1rem }
+.map article { max-width:none; margin:0 }
+.map article > p, .map article section > p, .map article dl, .milestones { max-width:78ch }
+.map article > h2 { font-size:clamp(1.7rem,2.4vw,2.6rem); margin:.4em 0 }
+.map article > section { margin-top:1.8rem }
+.map article h3 { font-size:1.3rem; margin:1rem 0 .6rem }
 .map article section { padding:.65rem 0; border-top:1px solid #cdd5cc }
 .map h4 { margin:.8rem 0 .25rem }
 .map dt { font-weight:650 }
 .map dd { margin:0 0 .6rem }
 @media(max-width:720px) { header { align-items:flex-start; flex-direction:column } }
-.layout { display:grid; grid-template-columns:minmax(13rem,18rem) minmax(0,1fr); max-width:110rem; margin:auto }
+.layout { display:grid; grid-template-columns:clamp(17rem,20vw,23rem) minmax(0,1fr); margin:0 }
 .topic-menu { position:sticky; top:0; align-self:start; max-height:100vh; overflow:auto; background:#e8eee6; padding:1.2rem }
 .topic-menu nav { max-height:none; overflow:visible }
 .topic-menu a { display:block; padding:.17rem 0; font-size:.93rem }
 .topic-menu h3 { margin:1.1rem 0 .25rem }
 .topic-menu button { display:none }
-.map > section { margin:2.5rem 0 }
+.map > section { margin:.75rem 0 2rem }
 .content { min-width:0 }
 @media(max-width:720px) {
  .layout { display:block }
@@ -73,3 +77,22 @@ pre { background:#e9ede6; padding:1rem }
 
 .tool-table th small { display:block; font-weight:normal; }
 .milestones p { margin: .35rem 0 .85rem; }
+
+.topic-tree summary small { display:inline; white-space:nowrap; margin-left:.3rem; font-weight:400 }
+.topic-tree .leaf a[aria-current=location] { background:#d3e2d7; border-radius:.25rem; padding-left:.5rem }
+.tool-table { width:100%; table-layout:fixed; font-size:1rem; line-height:1.55 }
+.tool-table thead th:first-child { width:20% }
+.tool-table thead th:nth-child(2) { width:39% }
+.tool-table th,.tool-table td { padding:clamp(.65rem,1.2vw,1.35rem); overflow-wrap:break-word }
+.tool-table tbody th { background:#edf1e8 }
+.tool-table th small { margin-top:.4rem }
+@media(max-width:1000px) {
+ .tool-table,.tool-table tbody,.tool-table tr,.tool-table td,.tool-table tbody th { display:block; width:100% }
+ .tool-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+ .tool-table tbody tr { margin:.8rem 0; padding:.85rem 1rem; border:1px solid #ccd6cd; border-radius:.35rem; background:#fffef9 }
+ .tool-table tbody th,.tool-table td { border:0; padding:0; background:transparent }
+ .tool-table tbody th { font-size:1.12rem }
+ .tool-table th small { display:inline; margin-left:.5rem }
+ .tool-table td { margin-top:.8rem }
+ .tool-table td::before { content:attr(data-label); display:block; font-weight:650; font-size:.85rem; color:#435751 }
+}
