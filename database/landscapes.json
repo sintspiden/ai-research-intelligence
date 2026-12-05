@@ -1549,5 +1549,85 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "runtimes-08",
+    "title": "KV cache compression and memory management",
+    "reviewed_on": "2026-12-06",
+    "summary": "Choose by bottleneck. For one long prompt limited by resident memory, compare cache precision at fixed weights and attention architecture. For several active requests, measure how tightly blocks pack. For repeated prompts, measure saved prefill. CPU or storage tiers trade recomputation for transfer and miss latency. At a 256k target, record actual occupied input tokens and reserve output space. Compare one filled stream and simultaneous filled streams separately. Report peak GPU and host memory in GiB, cold and warm time to first token, decode rate, repeat-run stability and task correctness. Reserve headroom for weights, recurrent or index state, draft models and runtime buffers.",
+    "tools": [
+      {
+        "id": "llama-kv",
+        "name": "llama.cpp K/V cache types",
+        "kind": "runtime",
+        "url": "https://github.com/ggml-org/llama.cpp/blob/v1.1.1/tools/server/README.md",
+        "source": "https://github.com/ggml-org/llama.cpp/blob/v1.1.1/tools/server/README.md",
+        "purpose": "Version 1.1.1 exposes separate key and value types, both defaulting to f16, plus separate draft-cache settings. Hold the weight file fixed and change one cache type at a time.",
+        "scope": "q8_0 and FP8 have different representations. Block metadata and backend-supported kernels affect the actual allocation and performance. A listed type alone establishes neither stable decoding nor retained accuracy.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "vllm-fp8",
+        "name": "vLLM FP8 KV cache",
+        "kind": "runtime",
+        "url": "https://github.com/vllm-project/vllm/blob/v0.34.0/docs/features/quantization/quantized_kvcache.md",
+        "source": "https://github.com/vllm-project/vllm/blob/v0.34.0/docs/features/quantization/quantized_kvcache.md",
+        "purpose": "Stores attention keys and values at lower precision to increase token capacity. Version 0.34.0 documents per-tensor and per-head scales.",
+        "scope": "The per-head path requires the Flash Attention backend and llm-compressor calibration. Flash Attention 3 can perform attention in FP8 as well. Record scales and backend before comparing accuracy or latency.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "pagedattention",
+        "name": "PagedAttention",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2309.06180",
+        "source": "https://arxiv.org/abs/2309.06180",
+        "purpose": "Allocates KV in blocks that need not be contiguous and can share blocks across sequences. This reduces wasted reservations when sequence lengths differ.",
+        "scope": "Original serving study. Paging leaves the numerical precision of each stored value unchanged. Gains from better batching do not predict single-stream decode or guarantee that several full-length requests fit.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "vllm-prefix",
+        "name": "vLLM automatic prefix caching",
+        "kind": "runtime",
+        "url": "https://github.com/vllm-project/vllm/blob/v0.34.0/docs/features/automatic_prefix_caching.md",
+        "source": "https://github.com/vllm-project/vllm/blob/v0.34.0/docs/features/automatic_prefix_caching.md",
+        "purpose": "A later request can reuse cached KV for a matching prefix and skip its prefill computation. Compare a cold request with an identical warm prefix and a distinct-prefix control.",
+        "scope": "Version 0.34.0 attributes the benefit to prefill. Generating new tokens still requires decode, and unrelated prefixes offer no reusable work.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "hicache",
+        "name": "SGLang HiCache",
+        "kind": "runtime",
+        "url": "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/hicache_best_practices.mdx",
+        "source": "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/hicache_best_practices.mdx",
+        "purpose": "Extends prefix reuse across GPU memory, instance-local host memory and optional third-tier storage. A cache hit may still require a transfer.",
+        "scope": "In v1.0.0 only the third tier can be shared across instances. The page_first layout requires kernel I/O and switches to layer_first with direct I/O. Measure hit tier, bytes moved and tail latency.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "lmcache",
+        "name": "LMCache",
+        "kind": "runtime",
+        "url": "https://github.com/LMCache/LMCache",
+        "source": "https://github.com/LMCache/LMCache",
+        "purpose": "A separate cache layer persists or moves reusable KV through CPU memory, local storage or optional remote storage for compatible serving engines.",
+        "scope": "Released integration software. Storage backend, connector and transfer path determine whether fetching cached blocks beats recomputing them. An off-device cache is not evidence that active attention runs entirely off-device.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "kivi",
+        "name": "KIVI",
+        "kind": "research-method",
+        "url": "https://github.com/jy-yuan/KIVI",
+        "source": "https://github.com/jy-yuan/KIVI",
+        "purpose": "The authors release a research implementation of asymmetric 2-bit cache quantization: keys grouped per channel and values per token. A recent residual window remains at higher precision.",
+        "scope": "Treat its evaluated models and kernels as the scope of the result. Nominal bit width excludes scales and residual storage. Check long-context retrieval and task success before choosing it over a higher-precision baseline.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

@@ -156,8 +156,8 @@
     "question": "Can a controlled evaluation compare occupied-cache bytes and retrieval accuracy at equal token count?",
     "promotion": "Compare occupied-cache bytes and retrieval accuracy at equal token count.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "HiCache adds KV storage tiers. Packed device KV and tier misses need separate memory and latency measurements.",
+    "assessed": "2026-12-06",
+    "state": "Choose by bottleneck. For one long prompt limited by resident memory, compare cache precision at fixed weights and attention architecture. For several active requests, measure how tightly blocks pack. For repeated prompts, measure saved prefill. CPU or storage tiers trade recomputation for transfer and miss latency. At a 256k target, record actual occupied input tokens and reserve output space. Compare one filled stream and simultaneous filled streams separately. Report peak GPU and host memory in GiB, cold and warm time to first token, decode rate, repeat-run stability and task correctness. Reserve headroom for weights, recurrent or index state, draft models and runtime buffers.",
     "sources": [
       "hicache",
       "trial"
