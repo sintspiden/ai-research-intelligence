@@ -118,7 +118,7 @@ def render(data, records, landscapes):
                 for p in papers:
                     if k in p["lanes"]:
                         chronology.append((p["date"],p["id"],link("papers-"+k,p["date"]+" · "+p["kind"].capitalize()+": "+p["title"])))
-                citations=' · '.join(f'<a rel="noreferrer" href="{esc(sources[i]["url"])}">{esc(sources[i]["title"])}</a>' for i in l["sources"])
+                citations=''.join(f'<a rel="noreferrer" href="{esc(sources[i]["url"])}">{esc(sources[i]["title"])}</a>' for i in l["sources"])
                 related=[link("lane-"+i,lanes[i]["label"]) for i in l["related_lanes"]]+[link("cap-"+i,caps[i]["title"]) for i in l["related_capabilities"]]
                 facets=''
                 for f in l.get("facets",[]):
@@ -129,16 +129,16 @@ def render(data, records, landscapes):
                     entry, tools, developments = have_tools
                     landscape = entry["summary"]
                     tool_view = landscape_map.tools_html(k, entry, tools)
-                    local_nav = link("tools-"+k, "Tools & ecosystems") + " · " + link("history-"+k, "Progress history") + " · " + lp
+                    local_nav = link("tools-"+k, "Tools & ecosystems") + link("history-"+k, "Progress history") + lp
                 else:
                     landscape = l["state"] or "This topic has not been mapped yet."
                     tool_view = '<p>No reviewed tool landscape for this topic yet.</p>'
                     developments = {}
-                    local_nav = link("history-"+k, "Progress history") + " · " + lp
-                pages.append(f'<article id="{target}"><p>{link("map",title)} / {link(grp,label)}</p><h2>{esc(l["label"])}</h2>'
+                    local_nav = link("history-"+k, "Progress history") + lp
+                pages.append(f'<article class="lane-page" id="{target}"><p class="breadcrumbs">{link("map",title)} / {link(grp,label)}</p><h2>{esc(l["label"])}</h2>'
                              f'<small>{esc("Owner-added scope · research" if l.get("origin")=="owner-added" else l["role"])} · {esc(l["status"].replace("-"," "))} {esc(l["assessed"] or "")}</small>'
-                             f'<p>{local_nav}</p><h3>Current landscape</h3><p>{esc(landscape)}</p>'
-                             + (f'<p>{citations}</p>' if citations else '') + facets + tool_view
+                             f'<div class="section-links" aria-label="Topic sections">{local_nav}</div><div class="lane-overview"><div><h3>Current landscape</h3><p>{esc(landscape)}</p></div>'
+                             + (f'<aside class="source-list"><h4>Sources</h4>{citations}</aside>' if citations else '') + '</div>' + facets + tool_view
                              + f'<section id="history-{k}"><h3>Progress history</h3>'
                              + landscape_map.milestones_html(developments, chronology) + '</section>'
                              +('<p>Related · '+' · '.join(related)+'</p>' if related else '')+'</article>')

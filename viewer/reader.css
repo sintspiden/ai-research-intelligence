@@ -25,7 +25,7 @@ table { border-collapse:collapse; font-size:.9rem }
 td,th { padding:.55rem; vertical-align:top; border-bottom:1px solid #ccd6cd; text-align:left }
 th { background:#e1eae1 }
 pre { background:#e9ede6; padding:1rem }
-@media(max-width:720px) { main { display:flex; flex-direction:column; gap:1.5rem; padding:1rem } nav { max-height:10rem } article { width:100% } }
+@media(max-width:960px) { main { display:flex; flex-direction:column; gap:1.5rem; padding:1rem } nav { max-height:10rem } article { width:100% } }
 [hidden] { display:none !important }
 .map { padding:clamp(1rem,2.5vw,3rem); min-width:0 }
 .map h1 { margin:0 0 .6em }
@@ -42,7 +42,7 @@ pre { background:#e9ede6; padding:1rem }
 .map h4 { margin:.8rem 0 .25rem }
 .map dt { font-weight:650 }
 .map dd { margin:0 0 .6rem }
-@media(max-width:720px) { header { align-items:flex-start; flex-direction:column } }
+@media(max-width:960px) { header { align-items:flex-start; flex-direction:column } }
 .layout { display:grid; grid-template-columns:clamp(17rem,20vw,23rem) minmax(0,1fr); margin:0 }
 .topic-menu { position:sticky; top:0; align-self:start; max-height:100vh; overflow:auto; background:#e8eee6; padding:1.2rem }
 .topic-menu nav { max-height:none; overflow:visible }
@@ -51,7 +51,7 @@ pre { background:#e9ede6; padding:1rem }
 .topic-menu button { display:none }
 .map > section { margin:.75rem 0 2rem }
 .content { min-width:0 }
-@media(max-width:720px) {
+@media(max-width:960px) {
  .layout { display:block }
  .topic-menu { z-index:1; padding:.5rem 1rem }
  .topic-menu button { display:block; font:inherit; padding:.3rem .85rem }
@@ -73,7 +73,7 @@ pre { background:#e9ede6; padding:1rem }
 .papers th:first-child { width:7rem }
 .papers th:nth-child(2) { width:33% }
 .papers td { overflow-wrap:anywhere }
-@media(max-width:720px) { .papers th:first-child { width:5.3rem } .papers td,.papers th { padding:.35rem .2rem } }
+@media(max-width:960px) { .papers th:first-child { width:5.3rem } .papers td,.papers th { padding:.35rem .2rem } }
 
 .tool-table th small { display:block; font-weight:normal; }
 .milestones p { margin: .35rem 0 .85rem; }
@@ -95,4 +95,39 @@ pre { background:#e9ede6; padding:1rem }
  .tool-table th small { display:inline; margin-left:.5rem }
  .tool-table td { margin-top:.8rem }
  .tool-table td::before { content:attr(data-label); display:block; font-weight:650; font-size:.85rem; color:#435751 }
+}
+
+header { padding:.85rem clamp(1rem,3vw,3rem) }
+header div,.section-links { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem }
+header div a { padding:.3rem .5rem; text-decoration:none; border-bottom:1px solid #77918a }
+.layout { grid-template-columns:clamp(17rem,18vw,21rem) minmax(0,1fr) }
+.topic-menu { border-right:1px solid #d1dcd3 }
+.topic-tree details details { margin-block:.35rem }
+.topic-tree .leaf a { font-weight:450; padding:.45rem .5rem }
+.topic-tree .leaf a[aria-current=location] { font-weight:700; border-left:3px solid #267365 }
+.content { background:#fcfbf7 }
+.map { padding:clamp(1.2rem,3vw,3.5rem) }
+.lane-page .breadcrumbs { margin:0 0 1rem; font-size:.9rem }
+.lane-page > h2 { letter-spacing:-.025em }
+.section-links { margin:1.35rem 0 1.7rem; gap:.55rem }
+.section-links a { padding:.38rem .85rem; border:1px solid #c4d4c9; border-radius:.4rem; background:white; text-decoration:none }
+.section-links a:hover,.section-links a:focus-visible { background:#e6eee8 }
+.lane-overview { display:grid; grid-template-columns:minmax(0,72ch) minmax(12rem,24rem); align-items:start; gap:clamp(1.5rem,3vw,4rem); padding:1.5rem 0 1.8rem; border-top:1px solid #bbcabe }
+.lane-overview h3,.lane-overview h4 { margin-top:0 !important }
+.lane-overview p { margin:0 }
+.source-list { border-left:3px solid #b7cabc; padding:.2rem 1rem }
+.source-list a { display:block; line-height:1.4; margin:.65rem 0 }
+.map .lane-page > section { margin-top:1rem; padding-top:1.35rem }
+.tool-table tbody tr:nth-child(even) { background:#f3f5ef }
+.tool-table tbody th { background:transparent }
+.tool-table thead th { color:#26483e }
+@media(max-width:1100px) {
+ .lane-overview { grid-template-columns:1fr; gap:1rem }
+ .lane-overview p { max-width:74ch }
+}
+@media(max-width:960px) {
+ header { gap:.3rem }
+ header div { gap:.15rem .55rem }
+ header div a { padding:.15rem 0; font-size:.88rem }
+ .topic-menu { border-bottom:1px solid #c6d3c9 }
 }
