@@ -1769,5 +1769,75 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "video-01",
+    "title": "Open-weight video generation models",
+    "reviewed_on": "2026-12-06",
+    "summary": "For a first local visual comparison, Wan2.2 TI2V-5B lets the same checkpoint start from text or an image. Choose LTX-2.5 when synchronized audio belongs in the result, and a first/last-frame workflow when both endpoints must be constrained. Compare motion, identity and endpoint adherence separately. Record the exact weights, dimensions, frame count, playback rate, sampling steps, backend, precision and offload policy. Peak memory must include encoders and decoding. The reviewed examples do not establish matched speed, quality or memory on a 16 GiB card.",
+    "tools": [
+      {
+        "id": "wan-ti2v",
+        "name": "Wan2.2 TI2V-5B",
+        "kind": "generator",
+        "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "source": "https://docs.comfy.org/tutorials/video/wan/wan2_2",
+        "purpose": "One 5B checkpoint accepts either text alone or text with a starting image. A useful baseline for measuring how much a reference improves identity across a clip.",
+        "scope": "Apache 2.0 weights. The native ComfyUI template and the author runtime are separate implementations. Compare the exact precision and offload settings even when both load the same model.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "wan-i2v",
+        "name": "Wan2.2 I2V-A14B",
+        "kind": "generator",
+        "url": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B",
+        "source": "https://docs.comfy.org/tutorials/video/wan/wan2_2",
+        "purpose": "The larger image-conditioned variant uses different experts at high and low noise. A14B describes active parameters; both expert artifacts matter to storage and placement.",
+        "scope": "Apache 2.0 weights. ComfyUI documents separate workflows for image-to-video and first/last-frame conditioning. Two endpoint images constrain the transition but leave the intervening motion open.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "ltx25",
+        "name": "LTX-2.5",
+        "kind": "generator",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5",
+        "source": "https://blog.comfy.org/p/ltx-25-day-0-support-in-comfyui",
+        "purpose": "Generates synchronized audio and video and supports multi-shot workflows. Compare dev and distilled open checkpoints separately when judging motion, audio timing and sampling cost.",
+        "scope": "Gated downloads under the LTX-2.x Community License. The publisher lists BF16 and lower-precision artifacts. Hosted Fast/Pro settings do not describe the local ComfyUI workflow.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "hunyuan15",
+        "name": "HunyuanVideo 1.5",
+        "kind": "generator",
+        "url": "https://huggingface.co/tencent/HunyuanVideo-1.5",
+        "source": "https://huggingface.co/tencent/HunyuanVideo-1.5",
+        "purpose": "An 8.3B family with separate text- and image-conditioned paths. Tencent’s 480p image-to-video step-distilled checkpoint recommends 8 or 12 sampling steps.",
+        "scope": "Tencent Hunyuan Community terms apply. Step distillation changes the model; super-resolution is a separate stage. An upscale or a third-party low-memory configuration needs its own timing and quality comparison.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "mochi",
+        "name": "Mochi 1 preview",
+        "kind": "generator",
+        "url": "https://huggingface.co/genmo/mochi-1-preview",
+        "source": "https://huggingface.co/genmo/mochi-1-preview",
+        "purpose": "Text-to-video baseline for evaluating motion and prompt adherence without supplying a reference image. The model card includes Diffusers examples with different frame counts.",
+        "scope": "Apache 2.0 weights. Keep the preview checkpoint, frame count and sampler fixed when comparing runtime optimizations. Those examples do not establish reference-image control.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "cogvideo",
+        "name": "CogVideoX-2B",
+        "kind": "generator",
+        "url": "https://huggingface.co/zai-org/CogVideoX-2b",
+        "source": "https://huggingface.co/zai-org/CogVideoX-2b",
+        "purpose": "Compact text-to-video baseline. Its Diffusers example uses 49 frames and 50 sampling steps, and the card specifies 8 fps. Useful for checking a workflow before scaling clip length.",
+        "scope": "Apache 2.0 applies to this 2B checkpoint. Other CogVideoX sizes and image-conditioned variants require their own license and capability checks. A smaller denoiser alone does not qualify peak memory.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

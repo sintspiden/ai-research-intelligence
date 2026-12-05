@@ -2177,8 +2177,8 @@
     "question": "Can a controlled evaluation verify the downloadable checkpoint and reproduce its shortest supported clip?",
     "promotion": "Verify the downloadable checkpoint and reproduce its shortest supported clip.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "Open LTX-2.5 and Wan checkpoints offer local evaluation paths; hosted tiers have different configurations.",
+    "assessed": "2026-12-06",
+    "state": "For a first local visual comparison, Wan2.2 TI2V-5B lets the same checkpoint start from text or an image. Choose LTX-2.5 when synchronized audio belongs in the result, and a first/last-frame workflow when both endpoints must be constrained. Compare motion, identity and endpoint adherence separately. Record the exact weights, dimensions, frame count, playback rate, sampling steps, backend, precision and offload policy. Peak memory must include encoders and decoding. The reviewed examples do not establish matched speed, quality or memory on a 16 GiB card.",
     "sources": [
       "ltx25",
       "wan"
