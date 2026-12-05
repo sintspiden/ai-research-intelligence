@@ -249,8 +249,8 @@
     "question": "Can a controlled evaluation compare split execution to independent placement with identical workload and transfer traces?",
     "promotion": "Compare split execution to independent placement with identical workload and transfer traces.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "Runtime partition support and PCI topology constrain split inference. No matched mixed-vendor win is established.",
+    "assessed": "2026-12-06",
+    "state": "Start with independent placement: keep the latency-sensitive model on one supported device and route a separate workload to another. This avoids moving intermediate activations between vendors. For a model that exceeds one card’s memory, layer splitting is a capacity candidate. The sources reviewed do not demonstrate a stable AMD–NVIDIA split at occupied 256k context or a decode advantage over one card. On a PCIe Gen3 ×4 path, compare the same model, quantization and actual prompt length. Record cold prefill, single-stream decode, host transfers per generated token, memory peaks and correctness separately from aggregate throughput.",
     "sources": [
       "p2p",
       "multi-gpu"

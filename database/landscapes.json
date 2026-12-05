@@ -1409,5 +1409,75 @@
         ]
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "runtimes-12",
+    "title": "Heterogeneous AMD and NVIDIA inference",
+    "reviewed_on": "2026-12-06",
+    "summary": "Start with independent placement: keep the latency-sensitive model on one supported device and route a separate workload to another. This avoids moving intermediate activations between vendors. For a model that exceeds one card’s memory, layer splitting is a capacity candidate. The sources reviewed do not demonstrate a stable AMD–NVIDIA split at occupied 256k context or a decode advantage over one card. On a PCIe Gen3 ×4 path, compare the same model, quantization and actual prompt length. Record cold prefill, single-stream decode, host transfers per generated token, memory peaks and correctness separately from aggregate throughput.",
+    "tools": [
+      {
+        "id": "llama-layer",
+        "name": "llama.cpp multi-GPU placement",
+        "kind": "runtime",
+        "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md",
+        "source": "https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md",
+        "purpose": "Places contiguous layers and their KV cache on chosen devices. This is the first split to compare when capacity is the constraint.",
+        "scope": "Upstream implementation. Tensor splitting is experimental and upstream highlights multi-NVIDIA CUDA performance. Enumeration of an AMD and an NVIDIA device does not establish that a particular graph executes across them or that transfers stay on-device.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "vllm-replicas",
+        "name": "vLLM independent replicas",
+        "kind": "runtime",
+        "url": "https://docs.vllm.ai/en/latest/serving/data_parallel_deployment/",
+        "source": "https://docs.vllm.ai/en/latest/serving/data_parallel_deployment/",
+        "purpose": "Routes whole requests to model replicas. Separate compatible runtime instances are a baseline when two independent requests can use different cards.",
+        "scope": "Documented serving architecture. Each instance must fit its own weights, KV and buffers, with device-specific backend support. This gives aggregate capacity for requests without pooling VRAM for a single prompt. The mixed-card configuration remains unmeasured.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "vulkan-peer",
+        "name": "Vulkan device-group peer-memory query",
+        "kind": "interface",
+        "url": "https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceGroupPeerMemoryFeatures.html",
+        "source": "https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceGroupPeerMemoryFeatures.html",
+        "purpose": "Reports allowed peer-memory operations for a heap and directed pair of devices within a logical device group.",
+        "scope": "Standard API exposed through supporting drivers. Two Vulkan adapters may be in separate groups. A capability bit gives neither realized bandwidth nor evidence the inference runtime used that path.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "amd-smi",
+        "name": "AMD SMI",
+        "kind": "interface",
+        "url": "https://rocm.docs.amd.com/projects/amdsmi/en/latest/how-to/amdsmi-cli-tool.html",
+        "source": "https://rocm.docs.amd.com/projects/amdsmi/en/latest/how-to/amdsmi-cli-tool.html",
+        "purpose": "Observes AMD-side device inventory, link and memory telemetry during placement comparisons.",
+        "scope": "Official ROCm management utility. Available fields depend on device, driver and OS. Pair with NVIDIA-side observations and runtime traces before attributing host transfers to a particular operation.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "nvidia-smi",
+        "name": "NVIDIA System Management Interface",
+        "kind": "interface",
+        "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+        "source": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+        "purpose": "Identifies NVIDIA devices and exposes supported PCIe, topology and memory information. Use it to distinguish negotiated link state from the slot’s advertised capability.",
+        "scope": "Driver utility. Field support varies between products. Link state and GPU utilization alone cannot identify who copied a tensor or quantify mixed-vendor decode traffic.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "nvbandwidth",
+        "name": "NVIDIA nvbandwidth",
+        "kind": "domain-suite",
+        "url": "https://github.com/NVIDIA/nvbandwidth",
+        "source": "https://github.com/NVIDIA/nvbandwidth",
+        "purpose": "Benchmarks supported CUDA memory-copy paths, including host/device transfers. Direction and transfer size matter on a narrow PCIe link.",
+        "scope": "Public NVIDIA benchmark. Host-to-NVIDIA measurements characterize one leg of a possible staged transfer. They do not measure the Radeon leg, application-level handoff latency or useful tokens per second.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
