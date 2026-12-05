@@ -1312,13 +1312,18 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "harness-10",
+      "formal-07"
+    ],
     "question": "Can a controlled evaluation measure defects caught and false rejections by an independent reviewer?",
     "promotion": "Measure defects caught and false rejections by an independent reviewer.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "Use a model review to nominate a specific contract violation, then check it independently. Suppose a patch changes how an empty invoice is totaled. Ask the reviewer to identify the affected path and expected result; use a separately authored fixture to check the returned value. To compare self-review with a second model, give both the same anonymized revisions, prompt, context and budget. Hide author identity, planted defect labels and expected answers. Include known-clean changes. Report confirmed defects found, false alarms on clean revisions and reviewer agreement separately. Two reviewers can agree on the same mistaken assumption.",
+    "sources": [
+      "pr-agent-upstream"
+    ],
     "history": []
   },
   {

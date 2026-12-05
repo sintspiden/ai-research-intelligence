@@ -485,5 +485,10 @@
     "id": "durable-temporal",
     "title": "Temporal workflow execution and history",
     "url": "https://docs.temporal.io/workflow-execution"
+  },
+  {
+    "id": "pr-agent-upstream",
+    "title": "PR Agent upstream project",
+    "url": "https://github.com/The-PR-Agent/pr-agent"
   }
 ]

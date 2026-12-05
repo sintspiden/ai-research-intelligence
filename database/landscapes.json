@@ -2219,5 +2219,65 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-05",
+    "title": "Cross-model review and verification",
+    "reviewed_on": "2026-12-06",
+    "summary": "Use a model review to nominate a specific contract violation, then check it independently. Suppose a patch changes how an empty invoice is totaled. Ask the reviewer to identify the affected path and expected result; use a separately authored fixture to check the returned value. To compare self-review with a second model, give both the same anonymized revisions, prompt, context and budget. Hide author identity, planted defect labels and expected answers. Include known-clean changes. Report confirmed defects found, false alarms on clean revisions and reviewer agreement separately. Two reviewers can agree on the same mistaken assumption.",
+    "tools": [
+      {
+        "id": "coderabbit",
+        "name": "CodeRabbit CLI",
+        "kind": "workflow",
+        "url": "https://docs.coderabbit.ai/cli",
+        "source": "https://docs.coderabbit.ai/cli",
+        "purpose": "Reviews working-tree changes before a pull request and returns findings to the developer. Useful for identifying candidate issues while a change is still being edited.",
+        "scope": "The terminal client uses CodeRabbit’s review service; source context can leave the machine. Treat each suggestion as a claim to check. Record the service configuration and mark undisclosed reviewer models as unknown.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "pr-agent",
+        "name": "PR Agent",
+        "kind": "workflow",
+        "url": "https://github.com/The-PR-Agent/pr-agent",
+        "source": "https://github.com/The-PR-Agent/pr-agent",
+        "purpose": "The open-source reviewer prepares review feedback from pull-request context using a configured model provider. The host can select a reviewer separately from the author model.",
+        "scope": "The project formerly under qodo-ai now resides at The-PR-Agent. Qodo’s hosted product is separate. Running the reviewer locally still sends model inputs to the configured endpoint; record the actual provider and context supplied.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "inspect-scorer",
+        "name": "Inspect AI model-graded scorer",
+        "kind": "verifier",
+        "url": "https://inspect.aisi.org.uk/scorers.html",
+        "source": "https://inspect.aisi.org.uk/scorers.html",
+        "purpose": "Applies a grading model to a sample answer using a scoring prompt and reference information. Use a fixed, labeled set to check whether a reviewer correctly explains a known behavior change.",
+        "scope": "The scorer can use a separately selected model. Its explanation and grade are judgments; retain the independent label and inspect false positives. Hosting depends on the selected grader endpoint.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "promptfoo-rubric",
+        "name": "Promptfoo LLM rubric",
+        "kind": "verifier",
+        "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/llm-rubric/",
+        "source": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/llm-rubric/",
+        "purpose": "Runs a repeatable rubric assertion against candidate responses. Holding the reviews fixed while varying the grading provider isolates disagreement in the grading stage.",
+        "scope": "Local evaluation tooling can call a remote grader. Record rubric, provider, model and pass threshold. A changed verdict identifies a case for adjudication; it does not establish which answer is correct.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "mypy",
+        "name": "mypy",
+        "kind": "verifier",
+        "url": "https://mypy.readthedocs.io/en/stable/getting_started.html",
+        "source": "https://mypy.readthedocs.io/en/stable/getting_started.html",
+        "purpose": "Checks a Python patch against declared types. For example, it can independently test a reviewer’s claim that a typed function can return None where its contract requires an integer.",
+        "scope": "Local static checker. Pin the checker, configuration and stubs. Untyped boundaries and Any limit coverage; an incorrect numeric total can still type-check. Use a behavioral fixture for that claim.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
