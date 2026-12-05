@@ -64,3 +64,9 @@ The database lives under `database/`. Each JSON file is an array of records.
 - `assessments.json` records one current assessment per capability/dimension pair. Its date is the editorial assessment date. Its event IDs support the stated frontier. Local practicality, gaps and the next proof are recorded separately. An unestablished dimension may have no evidence.
 
 Review changed database files and record their SHA-256 values in the same public source manifest used for research documents. Run both builds and commit through the staged hook. Release dates describe availability; measurement events describe results under stated conditions. Keep outcome and dimension IDs stable for bookmarked histories.
+
+## Topic tree and paper index
+
+Use the left menu to expand a section and then a group. Search narrows the tree while keeping matching topics under their original parents. Each of the 149 topic paths has a permanent lane ID, a research question and an evidence threshold. Coverage and backlog groups the unassessed questions. A dated publication or documented method can support a lane without establishing a production-ready configuration.
+
+The Research Papers view lists original preprints by first submission date, with their titles and short summaries. Branches collect papers from their descendants once. For a passive consumer, see the database directory and its read-only examples.

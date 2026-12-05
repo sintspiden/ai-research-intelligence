@@ -1,0 +1,247 @@
+[
+  {
+    "id": "local",
+    "label": "A. Local inference performance",
+    "groups": [
+      {
+        "id": "runtimes",
+        "label": "Research areas",
+        "items": [
+          "Inference engines and emerging inference runtimes.",
+          "Upstream commits, pull requests and experimental development branches.",
+          "GPU kernels and architecture-specific optimizations.",
+          "ROCm, HIP, Vulkan, CUDA and Triton.",
+          "Speculative decoding, MTP, draft models and other acceleration techniques.",
+          "Quantization methods and quality-to-size improvements.",
+          "Quantized inference kernels.",
+          "KV cache compression and memory management.",
+          "Long-context inference and efficient attention.",
+          "Prefix caching and context reuse.",
+          "Continuous batching and concurrent inference streams.",
+          "Heterogeneous AMD and NVIDIA inference.",
+          "Tensor, pipeline and expert parallelism.",
+          "CPU, iGPU, RAM and NVMe offloading.",
+          "Mixture-of-experts architectures.",
+          "Engrams, conditional memory, recurrent architectures and looped transformers.",
+          "Efficient multimodal inference.",
+          "Real-world performance reports on relevant hardware."
+        ]
+      },
+      {
+        "id": "hardware",
+        "label": "Hardware-specific analysis",
+        "items": [
+          "PCIe bandwidth and latency.",
+          "Transfer volume per generated token.",
+          "Host-mediated GPU transfers.",
+          "Expert placement and caching.",
+          "Communication and computation overlap.",
+          "Prefill versus decode communication requirements.",
+          "Independent model placement.",
+          "Concurrent workloads.",
+          "Architecture-specific kernel support.",
+          "Driver and runtime compatibility."
+        ]
+      },
+      {
+        "id": "preferences",
+        "label": "Model and inference preferences",
+        "items": [
+          "Prefer open-weight models.",
+          "Prefer uncensored models and fine-tunes where available.",
+          "Prefer 256k context lengths where practical.",
+          "Approximately 131k context is the target minimum for general agentic engineering workloads.",
+          "Prefer Q8 KV cache where practical.",
+          "Account for MTP heads, vision encoders, multimodal projectors, runtime buffers and other memory overheads when calculating VRAM requirements.",
+          "Prefer upstream implementations and experimental upstream branches over obscure third-party forks.",
+          "Prioritize stability and reliability.",
+          "Avoid unnecessary host-memory offloading when full GPU residency is achievable."
+        ]
+      },
+      {
+        "id": "frontier",
+        "label": "Living performance frontier",
+        "items": [
+          "Model intelligence.",
+          "Agentic engineering capability.",
+          "Decode speed.",
+          "Prefill speed.",
+          "Long-context performance.",
+          "Concurrent inference throughput.",
+          "Quantization fidelity.",
+          "Context capacity.",
+          "VRAM and RAM consumption.",
+          "Multimodal capability.",
+          "Stability."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "agentic",
+    "label": "B. Agentic engineering",
+    "groups": [
+      {
+        "id": "models",
+        "label": "Model capability",
+        "items": [
+          "Open-weight language models.",
+          "Vision-language models.",
+          "Coding and agentic benchmarks.",
+          "Tool calling and structured outputs.",
+          "Long-horizon reasoning.",
+          "Instruction following.",
+          "Context utilization.",
+          "Uncensored fine-tunes.",
+          "Architectural innovations.",
+          "Reinforcement learning and post-training improvements.",
+          "Distillation and efficient model adaptation."
+        ]
+      },
+      {
+        "id": "harness",
+        "label": "Harness engineering",
+        "items": [
+          "Agent harness architecture.",
+          "Self-improving and adaptive harnesses.",
+          "Agent orchestration frameworks.",
+          "Multi-agent collaboration and specialization.",
+          "Cross-model review and verification.",
+          "Context management and compaction.",
+          "Persistent memory and retrieval.",
+          "Skill discovery and optimization.",
+          "Tool and environment optimization.",
+          "Automated failure analysis.",
+          "Observability and agent execution tracing.",
+          "Long-running autonomous tasks.",
+          "Automated quality assurance.",
+          "Agentic software factory architectures."
+        ]
+      },
+      {
+        "id": "formal",
+        "label": "Mechanical verification and formal methods",
+        "items": [
+          "Lean and theorem proving.",
+          "TLA+ and model checking.",
+          "Machine-readable ontologies.",
+          "Autoformalization.",
+          "Natural-language-to-formal-specification translation.",
+          "Formal-specification-to-code generation.",
+          "Automated invariant verification.",
+          "Simulation-based verification.",
+          "Property-based testing.",
+          "Mechanically verifiable agentic engineering environments.",
+          "Reinforcement learning with verifiable rewards."
+        ]
+      },
+      {
+        "id": "training",
+        "label": "Training and adaptation",
+        "items": [
+          "Reinforcement learning environments.",
+          "Verifiable reward functions.",
+          "Synthetic training data.",
+          "Automated curriculum generation.",
+          "Distillation.",
+          "LoRA and parameter-efficient training.",
+          "Continual learning.",
+          "Efficient post-training.",
+          "Self-play and automated capability improvement."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "generative",
+    "label": "C. Generative AI",
+    "groups": [
+      {
+        "id": "image",
+        "label": "Image generation and editing",
+        "items": [
+          "New image generation and editing models.",
+          "Photorealism and aesthetic quality.",
+          "Identity preservation.",
+          "Image consistency.",
+          "Fine-grained controllability.",
+          "Instruction-based image editing.",
+          "Pose and composition control.",
+          "Inpainting and outpainting.",
+          "LoRA training and fine-tuning.",
+          "Vision-language models for captioning and evaluation.",
+          "Automated image quality assessment.",
+          "Quantization and inference acceleration.",
+          "ComfyUI integrations and workflows."
+        ]
+      },
+      {
+        "id": "video",
+        "label": "Video generation and editing",
+        "items": [
+          "Open-weight video generation models.",
+          "Image-to-video and text-to-video.",
+          "Video editing.",
+          "Temporal consistency.",
+          "Identity and character consistency.",
+          "Motion and camera control.",
+          "Long-duration generation.",
+          "Resolution and frame-rate improvements.",
+          "Video LoRA training.",
+          "Inference acceleration.",
+          "Memory-efficient video generation.",
+          "ComfyUI integrations."
+        ]
+      },
+      {
+        "id": "audio",
+        "label": "Music and audio generation",
+        "items": [
+          "Open-weight music generation models.",
+          "Song composition and arrangement.",
+          "Instrumental and vocal generation.",
+          "Controllable music generation.",
+          "Audio and music editing.",
+          "Audio continuation.",
+          "Instrument and vocal separation.",
+          "Audio understanding.",
+          "Music model fine-tuning.",
+          "Long-duration musical coherence.",
+          "Local inference engines and acceleration techniques."
+        ]
+      },
+      {
+        "id": "assets",
+        "label": "3D and interactive content",
+        "items": [
+          "Image-to-3D generation.",
+          "Mesh and texture generation.",
+          "Gaussian splatting.",
+          "Retopology.",
+          "Rigging and animation.",
+          "Hair generation.",
+          "Character identity preservation.",
+          "Automated game asset generation.",
+          "Integration with Godot, three.js and agentic game development workflows."
+        ]
+      },
+      {
+        "id": "feasibility",
+        "label": "Practical feasibility",
+        "items": [
+          "Model and license availability.",
+          "Required VRAM and RAM.",
+          "Whether quantized versions exist.",
+          "Whether the model can run on the RTX 5060 Ti, R9700 or Quadro RTX 4000.",
+          "AMD and NVIDIA compatibility.",
+          "Generation quality.",
+          "Generation time.",
+          "Resolution, duration and other practical limitations.",
+          "Training and fine-tuning feasibility.",
+          "ComfyUI support.",
+          "Whether the technology can be incorporated into automated workflows."
+        ]
+      }
+    ]
+  }
+]

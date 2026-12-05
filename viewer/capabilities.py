@@ -98,7 +98,8 @@ def load(root, approved):
     return caps, sources, events, assessments
 
 
-def render(records):
+def render(records, coverage):
+    topic_tree, lane_pages, coverage_counts = coverage
     caps, sources, events, assessments = records
     def link(target, title):
         return f'<a href="#{target}">{e(title)}</a>'
@@ -144,9 +145,6 @@ def render(records):
             [("delivery","cost"),("inference","parity")] if topic == "agentic" else
             [(c["id"],d["id"]) for c in members for d in c["dimensions"] if d["id"] in ("fit","runtime")])
         sections_by_name["Inference"] = [link(f"dim-{cid}-{dim}", caps[cid]["title"]+" · "+next(d["title"] for d in caps[cid]["dimensions"] if d["id"]==dim)) for cid,dim in performance]
-        papers = [s for s in sources.values() if s.get("topic")==topic and s.get("kind") in ("paper","research project")]
-        if papers:
-            sections_by_name["Research Papers"] = [f'<a href="{e(s["url"])}" rel="noreferrer">{e(s["title"])}</a> · {e(s["kind"])}' for s in papers]
         menu.append(f'<h3>{e(title)}</h3>')
         for label, items in sections_by_name.items():
             target = topic+"-"+label.lower().replace(" ","-")
@@ -155,6 +153,7 @@ def render(records):
         if topic=="generative":
             menu.extend(link("cap-"+c["id"],c["title"]) for c in members)
     dataset = "https://github.com/sintspiden/ai-research-intelligence/tree/main/database"
-    sidenav = '<aside class="topic-menu"><button aria-expanded="false" aria-controls="topics">Browse topics</button><nav id="topics" aria-label="Research topics">'+link("map","Capability map")+"".join(menu)+link("changes","Development history")+link("briefings","Briefing archive")+f'<a href="{dataset}" rel="noreferrer">Dataset and format</a></nav></aside>'
+    sidenav = '<aside class="topic-menu"><button aria-expanded="false" aria-controls="topics">Browse topics</button><nav id="topics" aria-label="Research topics">'+link("map","Capability map")+link("coverage","Coverage and backlog")+'<label for="topic-search">Find a topic</label><input type="search" id="topic-search" placeholder="Search research topics"><output id="topic-matches" aria-live="polite"></output><div class="topic-tree">'+topic_tree+'</div>'+link("changes","Development history")+link("briefings","Briefing archive")+f'<a href="{dataset}" rel="noreferrer">Dataset and format</a></nav></aside>'
     page = '<h1 id="map">Capability map</h1><div class="cards">'+"".join(cards)+'</div>'+"".join(indexes)+'<section id="changes"><h2>Development history</h2><ul>'+log+'</ul></section>'+"".join(sections)
-    return sidenav, page
+    page = page.replace('<div class="cards">', '<div class="cards"><div class="coverage-intro"><p>'+coverage_counts+'</p>'+link("coverage","Explore coverage and backlog")+'<h2>Outcome summaries</h2></div>',1)
+    return sidenav, page + lane_pages

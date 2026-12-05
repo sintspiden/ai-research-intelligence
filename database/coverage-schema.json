@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "extends": "database/schema.json v1",
+  "tables": [
+    "crosswalk",
+    "lanes",
+    "papers"
+  ]
+}

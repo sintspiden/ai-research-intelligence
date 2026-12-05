@@ -119,6 +119,7 @@ def build(public=False):
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(HERE))
     import capabilities
+    import coverage as topic_coverage
     paths = list(ROOT.glob("*.md"))
     for section in SECTIONS:
         paths.extend((ROOT / section).rglob("*.md"))
@@ -157,7 +158,8 @@ def build(public=False):
     if targets - ids:
         raise ValueError(f"Missing internal anchors: {targets - ids}")
     records = capabilities.load(ROOT, approved if public else None)
-    topic_menu, capability_map = capabilities.render(records)
+    coverage_data = topic_coverage.load(ROOT, approved if public else None, records)
+    topic_menu, capability_map = capabilities.render(records, topic_coverage.render(coverage_data, records))
     css = (HERE / "reader.css").read_text()
     js = (HERE / "reader.js").read_text()
     digest = base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()

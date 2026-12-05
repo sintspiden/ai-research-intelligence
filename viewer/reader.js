@@ -24,7 +24,8 @@ function selectDocument(scroll) {
   byId("database").hidden = archive;
   byId("briefings").hidden = !archive;
   for (const a of document.querySelectorAll("#topics a[href^='#']")) {
-    const active = a.hash === "#" + target.id || (archive && a.hash === "#briefings");
+    const active = a.hash === "#" + target.id || (archive && a.hash === "#briefings")
+      || (target.id.startsWith("papers-") && a.hash === "#lane-" + target.id.slice(7));
     a.setAttribute("aria-current", active ? "location" : "false");
   }
   if (!archive) {
@@ -59,3 +60,43 @@ toggle.addEventListener("click", () => showMenu(!menu.classList.contains("open")
 menu.querySelector("nav").addEventListener("click", event => {
   if (event.target.closest("a")) showMenu(false);
 });
+
+const topicSearch = byId("topic-search");
+const branches = Array.from(document.querySelectorAll(".topic-tree details"));
+const leaves = Array.from(document.querySelectorAll(".topic-tree .leaf"));
+let savedExpansion = null;
+function revealSelected() {
+  const selected = document.querySelector('.topic-tree a[aria-current="location"]');
+  if (!selected) return;
+  let branch = selected.closest("details");
+  while (branch) {
+    branch.open = true;
+    branch = branch.parentElement.closest("details");
+  }
+}
+function searchTopics() {
+  const q = topicSearch.value.trim().toLowerCase();
+  if (q && !savedExpansion) savedExpansion = branches.map(b => b.open);
+  let hits = 0;
+  for (const leaf of leaves) {
+    const group = leaf.closest("[data-group]");
+    const section = leaf.closest("[data-section]");
+    const text = [leaf.textContent, group.firstElementChild.textContent, section.firstElementChild.textContent].join(" ").toLowerCase();
+    leaf.hidden = !q.split(/\s+/).every(word => text.includes(word));
+    if (!leaf.hidden) hits++;
+  }
+  for (const [i,b] of branches.entries()) {
+    b.hidden = Boolean(q) && !b.querySelector(".leaf:not([hidden])");
+    if (q) b.open = !b.hidden;
+    else if (savedExpansion) b.open = savedExpansion[i];
+  }
+  if (!q) { savedExpansion = null; revealSelected(); }
+  byId("topic-matches").textContent = q ? hits+" matching entries" : "";
+}
+topicSearch.addEventListener("input",searchTopics);
+window.addEventListener("hashchange", () => {
+  topicSearch.value="";
+  searchTopics();
+  revealSelected();
+});
+revealSelected();

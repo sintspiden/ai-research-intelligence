@@ -1,0 +1,3044 @@
+[
+  {
+    "id": "runtimes-01",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Inference engines and emerging inference runtimes",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare a pinned runtime release with the incumbent on the same prompt and quant?",
+    "promotion": "Compare a pinned runtime release with the incumbent on the same prompt and quant.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The Vulkan test supplies a short-input control; the Strata release gives a Radeon comparison path.",
+    "sources": [
+      "wumbo",
+      "strata-release"
+    ],
+    "history": [
+      "vulkan-short"
+    ]
+  },
+  {
+    "id": "runtimes-02",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Upstream commits, pull requests and experimental development branches",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation reproduce a change at its exact revision and identify whether it has landed upstream?",
+    "promotion": "Reproduce a change at its exact revision and identify whether it has landed upstream.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "An experimental Strata build reported four-stream results. Released support needs its own benchmark.",
+    "sources": [
+      "strata",
+      "strata-release"
+    ],
+    "history": [
+      "strata-four"
+    ]
+  },
+  {
+    "id": "runtimes-03",
+    "section": "local",
+    "group": "runtimes",
+    "label": "GPU kernels and architecture-specific optimizations",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation profile the operator before and after dispatch on the same GPU architecture?",
+    "promotion": "Profile the operator before and after dispatch on the same GPU architecture.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "runtimes-04",
+    "section": "local",
+    "group": "runtimes",
+    "label": "ROCm, HIP, Vulkan, CUDA and Triton",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation run a reference operator on each claimed backend and record version-specific failures?",
+    "promotion": "Run a reference operator on each claimed backend and record version-specific failures.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Backend support varies by feature and build options. A successful build establishes neither parity nor throughput.",
+    "sources": [
+      "matrix",
+      "buildopts"
+    ],
+    "history": []
+  },
+  {
+    "id": "runtimes-05",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Speculative decoding, MTP, draft models and other acceleration techniques",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare depth zero with enabled drafting?",
+    "promotion": "Compare depth zero with enabled drafting; count accepted tokens and total latency.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The calibrated Radiance trial compares draft depths 0, 2 and 3. Draft acceptance and end-to-end latency determine the useful depth.",
+    "sources": [
+      "specdecode",
+      "trial"
+    ],
+    "history": []
+  },
+  {
+    "id": "runtimes-06",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Quantization methods and quality-to-size improvements",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure held-out divergence and task success at equal artifact size?",
+    "promotion": "Measure held-out divergence and task success at equal artifact size.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "runtimes-07",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Quantized inference kernels",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation confirm that the packed operator actually dispatches and improves end-to-end decode?",
+    "promotion": "Confirm that the packed operator actually dispatches and improves end-to-end decode.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "TensorRT-LLM documents hardware-dependent quantized paths. An available representation alone does not establish kernel dispatch or fidelity.",
+    "sources": [
+      "trt-quant"
+    ],
+    "history": []
+  },
+  {
+    "id": "runtimes-08",
+    "section": "local",
+    "group": "runtimes",
+    "label": "KV cache compression and memory management",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare occupied-cache bytes and retrieval accuracy at equal token count?",
+    "promotion": "Compare occupied-cache bytes and retrieval accuracy at equal token count.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "HiCache adds KV storage tiers. Packed device KV and tier misses need separate memory and latency measurements.",
+    "sources": [
+      "hicache",
+      "trial"
+    ],
+    "history": []
+  },
+  {
+    "id": "runtimes-09",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Long-context inference and efficient attention",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation count occupied tokens and recover two needles at different depths?",
+    "promotion": "Count occupied tokens and recover two needles at different depths.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The R9700 tester reports 222 tok/s at nominal 256k. A separate Strata setup passed a 188,038-token needle.",
+    "sources": [
+      "egpu",
+      "strata"
+    ],
+    "history": [
+      "radiance-long",
+      "strata-four"
+    ]
+  },
+  {
+    "id": "runtimes-10",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Prefix caching and context reuse",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation separate cold prefill from replay with a verified cache hit and altered suffix?",
+    "promotion": "Separate cold prefill from replay with a verified cache hit and altered suffix.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Automatic prefix caching can reuse shared-prefix KV during prefill. Decode savings have not been demonstrated by this mechanism.",
+    "sources": [
+      "prefix"
+    ],
+    "history": []
+  },
+  {
+    "id": "runtimes-11",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Continuous batching and concurrent inference streams",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation sweep occupied slots and publish per-stream latency alongside aggregate throughput?",
+    "promotion": "Sweep occupied slots and publish per-stream latency alongside aggregate throughput.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Four short requests reached 143.2 aggregate tok/s; occupied four-slot performance remains open.",
+    "sources": [
+      "strata"
+    ],
+    "history": [
+      "strata-four"
+    ]
+  },
+  {
+    "id": "runtimes-12",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Heterogeneous AMD and NVIDIA inference",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "hardware-02",
+      "hardware-03",
+      "hardware-05",
+      "hardware-06",
+      "hardware-07"
+    ],
+    "question": "Can a controlled evaluation compare split execution to independent placement with identical workload and transfer traces?",
+    "promotion": "Compare split execution to independent placement with identical workload and transfer traces.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Runtime partition support and PCI topology constrain split inference. No matched mixed-vendor win is established.",
+    "sources": [
+      "p2p",
+      "multi-gpu"
+    ],
+    "history": []
+  },
+  {
+    "id": "runtimes-13",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Tensor, pipeline and expert parallelism",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation attribute communication and compute time separately for each partition strategy?",
+    "promotion": "Attribute communication and compute time separately for each partition strategy.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The guides document partition strategies; useful routing and communication costs depend on the actual device topology.",
+    "sources": [
+      "expert",
+      "multi-gpu"
+    ],
+    "history": []
+  },
+  {
+    "id": "runtimes-14",
+    "section": "local",
+    "group": "runtimes",
+    "label": "CPU, iGPU, RAM and NVMe offloading",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure cold page faults and warm transfers with each offload tier isolated?",
+    "promotion": "Measure cold page faults and warm transfers with each offload tier isolated.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "runtimes-15",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Mixture-of-experts architectures",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation record active experts, routing distribution and expert residency during decode?",
+    "promotion": "Record active experts, routing distribution and expert residency during decode.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Qwen4 provides a downloadable 35B model with 3B active parameters. Active size alone does not establish residency.",
+    "sources": [
+      "qwen"
+    ],
+    "history": [
+      "qwen4-release"
+    ]
+  },
+  {
+    "id": "runtimes-16",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Engrams, conditional memory, recurrent architectures and looped transformers",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "runtimes-15",
+      "models-09"
+    ],
+    "question": "Can a controlled evaluation ablate the memory or recurrence mechanism at fixed compute and test retention?",
+    "promotion": "Ablate the memory or recurrence mechanism at fixed compute and test retention.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Engram documents conditional table lookup and a serving integration. Recurrence and loop depth require independent evidence.",
+    "sources": [
+      "engram",
+      "engram-runtime"
+    ],
+    "history": [],
+    "facets": [
+      {
+        "id": "engram",
+        "label": "Engrams and conditional memory",
+        "state": "Engram documents conditional table lookup and a serving integration. Recurrence and loop depth require independent evidence."
+      },
+      {
+        "id": "hybrid",
+        "label": "Recurrent and looped hybrid architectures",
+        "state": "Not assessed. Isolate recurrent state size, loop count and task accuracy in a matched trial."
+      }
+    ]
+  },
+  {
+    "id": "runtimes-17",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Efficient multimodal inference",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure encoder plus decoder latency and image-conditioned correctness at the same input size?",
+    "promotion": "Measure encoder plus decoder latency and image-conditioned correctness at the same input size.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "runtimes-18",
+    "section": "local",
+    "group": "runtimes",
+    "label": "Real-world performance reports on relevant hardware",
+    "role": "research",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation require identified hardware, runtime revision, actual workload and a reproducible timing scope?",
+    "promotion": "Require identified hardware, runtime revision, actual workload and a reproducible timing scope.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "A single-card tester reports nominal long-context timings; WumboLabs supplies a separate 239-token Vulkan control.",
+    "sources": [
+      "egpu",
+      "wumbo"
+    ],
+    "history": [
+      "radiance-long",
+      "vulkan-short"
+    ]
+  },
+  {
+    "id": "hardware-01",
+    "section": "local",
+    "group": "hardware",
+    "label": "PCIe bandwidth and latency",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure sustained payload bandwidth and small-transfer latency in both directions?",
+    "promotion": "Measure sustained payload bandwidth and small-transfer latency in both directions.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The Linux guide makes topology relevant to peer routing. Link specifications alone cannot predict transfer latency.",
+    "sources": [
+      "p2p"
+    ],
+    "history": []
+  },
+  {
+    "id": "hardware-02",
+    "section": "local",
+    "group": "hardware",
+    "label": "Transfer volume per generated token",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation divide observed host and device transfer bytes by completed decode tokens?",
+    "promotion": "Divide observed host and device transfer bytes by completed decode tokens.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "hardware-03",
+    "section": "local",
+    "group": "hardware",
+    "label": "Host-mediated GPU transfers",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation trace device-to-host and host-to-device copies separately with synchronized endpoints?",
+    "promotion": "Trace device-to-host and host-to-device copies separately with synchronized endpoints.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Direct peer DMA has topology and driver requirements. The actual host-staged path and its cost still require tracing.",
+    "sources": [
+      "p2p"
+    ],
+    "history": []
+  },
+  {
+    "id": "hardware-04",
+    "section": "local",
+    "group": "hardware",
+    "label": "Expert placement and caching",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation report cache hit rate, cold loads and which experts remained GPU-resident?",
+    "promotion": "Report cache hit rate, cold loads and which experts remained GPU-resident.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The experimental test used a host expert tier. It does not establish cache hit rate or full device residency.",
+    "sources": [
+      "strata"
+    ],
+    "history": [
+      "strata-four"
+    ]
+  },
+  {
+    "id": "hardware-05",
+    "section": "local",
+    "group": "hardware",
+    "label": "Communication and computation overlap",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation use a timeline to quantify copy time hidden behind compute?",
+    "promotion": "Use a timeline to quantify copy time hidden behind compute.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "hardware-06",
+    "section": "local",
+    "group": "hardware",
+    "label": "Prefill versus decode communication requirements",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure bytes and stalls separately during prompt ingestion and token generation?",
+    "promotion": "Measure bytes and stalls separately during prompt ingestion and token generation.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "hardware-07",
+    "section": "local",
+    "group": "hardware",
+    "label": "Independent model placement",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare independent per-GPU services with a split model on the same task mix?",
+    "promotion": "Compare independent per-GPU services with a split model on the same task mix.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "hardware-08",
+    "section": "local",
+    "group": "hardware",
+    "label": "Concurrent workloads",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure tail latency while generation and inference compete for host resources?",
+    "promotion": "Measure tail latency while generation and inference compete for host resources.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "hardware-09",
+    "section": "local",
+    "group": "hardware",
+    "label": "Architecture-specific kernel support",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation verify dispatch and numerical agreement on the named architecture?",
+    "promotion": "Verify dispatch and numerical agreement on the named architecture.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Backend feature tables and NVIDIA quantization docs qualify support by architecture and format. Profile actual dispatch.",
+    "sources": [
+      "matrix",
+      "trt-quant"
+    ],
+    "history": []
+  },
+  {
+    "id": "hardware-10",
+    "section": "local",
+    "group": "hardware",
+    "label": "Driver and runtime compatibility",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation reproduce a working driver/runtime pair and record regression boundaries?",
+    "promotion": "Reproduce a working driver/runtime pair and record regression boundaries.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Build and feature documentation narrow the candidate combinations; repeatability requires a pinned driver/runtime test.",
+    "sources": [
+      "buildopts",
+      "matrix"
+    ],
+    "history": []
+  },
+  {
+    "id": "preferences-01",
+    "section": "local",
+    "group": "preferences",
+    "label": "Prefer open-weight models",
+    "role": "constraint",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "models-01"
+    ],
+    "question": "Does the candidate meet this preference: Prefer open-weight models?",
+    "promotion": "Verify downloadable weights and permitted use for the exact revision.",
+    "status": "criterion",
+    "assessed": null,
+    "state": "Verify downloadable weights and permitted use for the exact revision.",
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "preferences-02",
+    "section": "local",
+    "group": "preferences",
+    "label": "Prefer uncensored models and fine-tunes where available",
+    "role": "constraint",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "models-08"
+    ],
+    "question": "Does the candidate meet this preference: Prefer uncensored models and fine-tunes where available?",
+    "promotion": "Document the fine-tune provenance and compare task fidelity at matched settings.",
+    "status": "criterion",
+    "assessed": null,
+    "state": "Document the fine-tune provenance and compare task fidelity at matched settings.",
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "preferences-03",
+    "section": "local",
+    "group": "preferences",
+    "label": "Prefer 256k context lengths where practical",
+    "role": "constraint",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "frontier-05",
+      "frontier-08"
+    ],
+    "question": "Does the candidate meet this preference: Prefer 256k context lengths where practical?",
+    "promotion": "Reserve output space and validate useful retrieval near 256k occupied input.",
+    "status": "criterion",
+    "assessed": null,
+    "state": "Reserve output space and validate useful retrieval near 256k occupied input.",
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "preferences-04",
+    "section": "local",
+    "group": "preferences",
+    "label": "Approximately 131k context is the target minimum for general agentic engineering workloads",
+    "role": "constraint",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "models-07"
+    ],
+    "question": "Does the candidate meet this preference: Approximately 131k context is the target minimum for general agentic engineering workloads?",
+    "promotion": "Test an agent task beyond 131k actual tokens with room for tool output.",
+    "status": "criterion",
+    "assessed": null,
+    "state": "Test an agent task beyond 131k actual tokens with room for tool output.",
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "preferences-05",
+    "section": "local",
+    "group": "preferences",
+    "label": "Prefer Q8 KV cache where practical",
+    "role": "constraint",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "runtimes-08"
+    ],
+    "question": "Does the candidate meet this preference: Prefer Q8 KV cache where practical?",
+    "promotion": "Verify K and V encodings, memory use and parity against a higher-precision cache.",
+    "status": "criterion",
+    "assessed": null,
+    "state": "Verify K and V encodings, memory use and parity against a higher-precision cache.",
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "preferences-06",
+    "section": "local",
+    "group": "preferences",
+    "label": "Account for MTP heads, vision encoders, multimodal projectors, runtime buffers and other memory overheads when calculating VRAM requirements",
+    "role": "constraint",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "frontier-09"
+    ],
+    "question": "Does the candidate meet this preference: Account for MTP heads, vision encoders, multimodal projectors, runtime buffers and other memory overheads when calculating VRAM requirements?",
+    "promotion": "Reconcile peak allocation against separately identified draft, vision, cache and buffer costs.",
+    "status": "criterion",
+    "assessed": null,
+    "state": "Reconcile peak allocation against separately identified draft, vision, cache and buffer costs.",
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "preferences-07",
+    "section": "local",
+    "group": "preferences",
+    "label": "Prefer upstream implementations and experimental upstream branches over obscure third-party forks",
+    "role": "constraint",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "runtimes-02"
+    ],
+    "question": "Does the candidate meet this preference: Prefer upstream implementations and experimental upstream branches over obscure third-party forks?",
+    "promotion": "Trace the tested change to an upstream revision and reproduce its build.",
+    "status": "criterion",
+    "assessed": null,
+    "state": "Trace the tested change to an upstream revision and reproduce its build.",
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "preferences-08",
+    "section": "local",
+    "group": "preferences",
+    "label": "Prioritize stability and reliability",
+    "role": "constraint",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "frontier-11"
+    ],
+    "question": "Does the candidate meet this preference: Prioritize stability and reliability?",
+    "promotion": "Repeat the target workload and log crashes, stalls and incorrect outputs.",
+    "status": "criterion",
+    "assessed": null,
+    "state": "Repeat the target workload and log crashes, stalls and incorrect outputs.",
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "preferences-09",
+    "section": "local",
+    "group": "preferences",
+    "label": "Avoid unnecessary host-memory offloading when full GPU residency is achievable",
+    "role": "constraint",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [
+      "hardware-04"
+    ],
+    "question": "Does the candidate meet this preference: Avoid unnecessary host-memory offloading when full GPU residency is achievable?",
+    "promotion": "Verify resident weights and compare latency before enabling host tiers.",
+    "status": "criterion",
+    "assessed": null,
+    "state": "Verify resident weights and compare latency before enabling host tiers.",
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "frontier-01",
+    "section": "local",
+    "group": "frontier",
+    "label": "Model intelligence",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare verified answer quality across matched tasks and reasoning budgets?",
+    "promotion": "Compare verified answer quality across matched tasks and reasoning budgets.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "frontier-02",
+    "section": "local",
+    "group": "frontier",
+    "label": "Agentic engineering capability",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation evaluate whole changes through compile, test and human-readable review?",
+    "promotion": "Evaluate whole changes through compile, test and human-readable review.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "frontier-03",
+    "section": "local",
+    "group": "frontier",
+    "label": "Decode speed",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure single-stream output tokens per second at a stated occupied context?",
+    "promotion": "Measure single-stream output tokens per second at a stated occupied context.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "One sequence reached 222 tok/s at nominal 256k on a single R9700; settings and logs are incomplete.",
+    "sources": [
+      "egpu"
+    ],
+    "history": [
+      "radiance-long"
+    ]
+  },
+  {
+    "id": "frontier-04",
+    "section": "local",
+    "group": "frontier",
+    "label": "Prefill speed",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure actual input tokens per second and distinguish cached input from cold ingestion?",
+    "promotion": "Measure actual input tokens per second and distinguish cached input from cold ingestion.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "WumboLabs reports 1,061.13 prefill tok/s on 239 input tokens. This is a short-input measurement.",
+    "sources": [
+      "wumbo"
+    ],
+    "history": [
+      "vulkan-short"
+    ]
+  },
+  {
+    "id": "frontier-05",
+    "section": "local",
+    "group": "frontier",
+    "label": "Long-context performance",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure latency and retrieval at several actual prompt lengths?",
+    "promotion": "Measure latency and retrieval at several actual prompt lengths.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The tester reports 27.8 seconds to first token at nominal 256k; the 256k needle was unreported.",
+    "sources": [
+      "egpu"
+    ],
+    "history": [
+      "radiance-long"
+    ]
+  },
+  {
+    "id": "frontier-06",
+    "section": "local",
+    "group": "frontier",
+    "label": "Concurrent inference throughput",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation report aggregate tokens per second alongside slot count and per-slot occupancy?",
+    "promotion": "Report aggregate tokens per second alongside slot count and per-slot occupancy.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Four short streams delivered 143.2 aggregate tok/s. Occupied-slot behavior remains open.",
+    "sources": [
+      "strata"
+    ],
+    "history": [
+      "strata-four"
+    ]
+  },
+  {
+    "id": "frontier-07",
+    "section": "local",
+    "group": "frontier",
+    "label": "Quantization fidelity",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare divergence and representative failures against the original checkpoint?",
+    "promotion": "Compare divergence and representative failures against the original checkpoint.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "frontier-08",
+    "section": "local",
+    "group": "frontier",
+    "label": "Context capacity",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation find the largest usable input plus output reserve with correct retrieval?",
+    "promotion": "Find the largest usable input plus output reserve with correct retrieval.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The nominal 500k case had a passing needle; raw token logs and usable output budget are unavailable.",
+    "sources": [
+      "egpu"
+    ],
+    "history": [
+      "radiance-long"
+    ]
+  },
+  {
+    "id": "frontier-09",
+    "section": "local",
+    "group": "frontier",
+    "label": "VRAM and RAM consumption",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure both allocator peak and host resident memory at the target workload?",
+    "promotion": "Measure both allocator peak and host resident memory at the target workload.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "frontier-10",
+    "section": "local",
+    "group": "frontier",
+    "label": "Multimodal capability",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation verify decisions change when only the image evidence changes?",
+    "promotion": "Verify decisions change when only the image evidence changes.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "frontier-11",
+    "section": "local",
+    "group": "frontier",
+    "label": "Stability",
+    "role": "evaluation-axis",
+    "related_capabilities": [
+      "inference"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation report failure frequency over repeated long sessions at a pinned configuration?",
+    "promotion": "Report failure frequency over repeated long sessions at a pinned configuration.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "models-01",
+    "section": "agentic",
+    "group": "models",
+    "label": "Open-weight language models",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation identify the accessible model revision and compare representative tasks against the incumbent?",
+    "promotion": "Identify the accessible model revision and compare representative tasks against the incumbent.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The released Qwen4 weights permit direct evaluation. Coding and task parity with the incumbent remain unverified.",
+    "sources": [
+      "qwen"
+    ],
+    "history": [
+      "qwen4-release"
+    ]
+  },
+  {
+    "id": "models-02",
+    "section": "agentic",
+    "group": "models",
+    "label": "Vision-language models",
+    "role": "research",
+    "related_capabilities": [
+      "delivery",
+      "visual-qa"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation evaluate a full visual checkpoint with counterfactual images and fixed text?",
+    "promotion": "Evaluate a full visual checkpoint with counterfactual images and fixed text.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Full VL checkpoints can consume images. Piccolo's text-only GGUF path cannot establish visual capability.",
+    "sources": [
+      "piccolo-matrix",
+      "d3"
+    ],
+    "history": [
+      "d3-jev"
+    ]
+  },
+  {
+    "id": "models-03",
+    "section": "agentic",
+    "group": "models",
+    "label": "Coding and agentic benchmarks",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation independently review test-passing patches for correctness and merge readiness?",
+    "promotion": "Independently review test-passing patches for correctness and merge readiness.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "METR found test-passing changes that reviewers would reject. Hosted MirrorCode supplies a separate bounded comparator.",
+    "sources": [
+      "metr-pr",
+      "mirror"
+    ],
+    "history": [
+      "pr-review",
+      "mirrorcode"
+    ]
+  },
+  {
+    "id": "models-04",
+    "section": "agentic",
+    "group": "models",
+    "label": "Tool calling and structured outputs",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation score schema validity and correct side effects under malformed tool responses?",
+    "promotion": "Score schema validity and correct side effects under malformed tool responses.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "models-05",
+    "section": "agentic",
+    "group": "models",
+    "label": "Long-horizon reasoning",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation track completion and recovery as the number of dependent steps grows?",
+    "promotion": "Track completion and recovery as the number of dependent steps grows.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "MirrorCode reports 77% for a hosted model on bounded reimplementation tasks; local long-horizon recovery is open.",
+    "sources": [
+      "mirror"
+    ],
+    "history": [
+      "mirrorcode"
+    ]
+  },
+  {
+    "id": "models-06",
+    "section": "agentic",
+    "group": "models",
+    "label": "Instruction following",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation check explicit constraints independently across paraphrased requests?",
+    "promotion": "Check explicit constraints independently across paraphrased requests.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "models-07",
+    "section": "agentic",
+    "group": "models",
+    "label": "Context utilization",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation place relevant facts at controlled positions and measure their use in final changes?",
+    "promotion": "Place relevant facts at controlled positions and measure their use in final changes.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "models-08",
+    "section": "agentic",
+    "group": "models",
+    "label": "Uncensored fine-tunes",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare matched task utility and regressions against the base checkpoint?",
+    "promotion": "Compare matched task utility and regressions against the base checkpoint.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "models-09",
+    "section": "agentic",
+    "group": "models",
+    "label": "Architectural innovations",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation isolate which architectural change affects quality at a fixed compute budget?",
+    "promotion": "Isolate which architectural change affects quality at a fixed compute budget.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "models-10",
+    "section": "agentic",
+    "group": "models",
+    "label": "Reinforcement learning and post-training improvements",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare pre/post checkpoints with identical inference and evaluation settings?",
+    "promotion": "Compare pre/post checkpoints with identical inference and evaluation settings.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "models-11",
+    "section": "agentic",
+    "group": "models",
+    "label": "Distillation and efficient model adaptation",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [
+      "training-05",
+      "training-06"
+    ],
+    "question": "Can a controlled evaluation measure retained teacher behavior and serving savings on held-out tasks?",
+    "promotion": "Measure retained teacher behavior and serving savings on held-out tasks.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "harness-01",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Agent harness architecture",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation replay a fixed workload through documented controller and state boundaries?",
+    "promotion": "Replay a fixed workload through documented controller and state boundaries.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "FreeHand studies how harness value depends on model capability; transfer to a local controller needs a matched trial.",
+    "sources": [
+      "freehand"
+    ],
+    "history": []
+  },
+  {
+    "id": "harness-02",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Self-improving and adaptive harnesses",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation hold out tasks and compare adaptation against a frozen harness?",
+    "promotion": "Hold out tasks and compare adaptation against a frozen harness.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "AgentOpt studies optimization of agent systems. Held-out improvements on the target local harness remain unverified.",
+    "sources": [
+      "agentopt"
+    ],
+    "history": []
+  },
+  {
+    "id": "harness-03",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Agent orchestration frameworks",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation test restart behavior and tool ownership across a multi-step job?",
+    "promotion": "Test restart behavior and tool ownership across a multi-step job.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "harness-04",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Multi-agent collaboration and specialization",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare specialized and single-agent completion at equal token cost?",
+    "promotion": "Compare specialized and single-agent completion at equal token cost.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "harness-05",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Cross-model review and verification",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure defects caught and false rejections by an independent reviewer?",
+    "promotion": "Measure defects caught and false rejections by an independent reviewer.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "harness-06",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Context management and compaction",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation check preservation of critical facts and open obligations after compaction?",
+    "promotion": "Check preservation of critical facts and open obligations after compaction.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "harness-07",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Persistent memory and retrieval",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation test selective recall across sessions and stale-memory suppression?",
+    "promotion": "Test selective recall across sessions and stale-memory suppression.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "harness-08",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Skill discovery and optimization",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation evaluate a discovered skill on unseen tasks against a no-skill baseline?",
+    "promotion": "Evaluate a discovered skill on unseen tasks against a no-skill baseline.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "SkillOpt optimizes skill text with frozen model weights and held-out validation. Generalization to new tools needs testing.",
+    "sources": [
+      "skillopt"
+    ],
+    "history": []
+  },
+  {
+    "id": "harness-09",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Tool and environment optimization",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation isolate tool-interface changes from model and task-set changes?",
+    "promotion": "Isolate tool-interface changes from model and task-set changes.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "EnvOpt changes elements of the training environment and verifier setup. Downstream software correctness needs independent checks.",
+    "sources": [
+      "envopt"
+    ],
+    "history": []
+  },
+  {
+    "id": "harness-10",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Automated failure analysis",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation verify a proposed root cause against a reproducible failing trace?",
+    "promotion": "Verify a proposed root cause against a reproducible failing trace.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "harness-11",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Observability and agent execution tracing",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation reconstruct a failed action from timestamped call, state and outcome records?",
+    "promotion": "Reconstruct a failed action from timestamped call, state and outcome records.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Standardized GenAI attributes can describe execution traces. Root-cause diagnosis requires evidence beyond instrumentation.",
+    "sources": [
+      "otel"
+    ],
+    "history": []
+  },
+  {
+    "id": "harness-12",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Long-running autonomous tasks",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure uninterrupted progress and safe recovery at defined checkpoints?",
+    "promotion": "Measure uninterrupted progress and safe recovery at defined checkpoints.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "harness-13",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Automated quality assurance",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation inject known defects and measure escape rate and false alarms?",
+    "promotion": "Inject known defects and measure escape rate and false alarms.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "harness-14",
+    "section": "agentic",
+    "group": "harness",
+    "label": "Agentic software factory architectures",
+    "role": "research",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation trace one requirement through implementation, independent verification and release gates?",
+    "promotion": "Trace one requirement through implementation, independent verification and release gates.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "formal-01",
+    "section": "agentic",
+    "group": "formal",
+    "label": "Lean and theorem proving",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation have a pinned Lean kernel check the stated theorem and inspect assumptions?",
+    "promotion": "Have a pinned Lean kernel check the stated theorem and inspect assumptions.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Lean supplies kernel-checked proofs for formal statements. The relationship between a theorem and the intended requirement still needs review.",
+    "sources": [
+      "lean"
+    ],
+    "history": []
+  },
+  {
+    "id": "formal-02",
+    "section": "agentic",
+    "group": "formal",
+    "label": "TLA+ and model checking",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation run a bounded model and exhibit a counterexample for an intentional transition error?",
+    "promotion": "Run a bounded model and exhibit a counterexample for an intentional transition error.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "SANY and TLC provide executable checks for generated specifications, within the declared model and bounds.",
+    "sources": [
+      "nl-tla",
+      "tlabench"
+    ],
+    "history": [
+      "nl-spec",
+      "spec-bench"
+    ]
+  },
+  {
+    "id": "formal-03",
+    "section": "agentic",
+    "group": "formal",
+    "label": "Machine-readable ontologies",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation validate well-formed domain examples and reject incompatible vocabulary uses?",
+    "promotion": "Validate well-formed domain examples and reject incompatible vocabulary uses.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "SHACL validates graph shapes. A valid vocabulary instance does not establish temporal invariants.",
+    "sources": [
+      "shacl"
+    ],
+    "history": []
+  },
+  {
+    "id": "formal-04",
+    "section": "agentic",
+    "group": "formal",
+    "label": "Autoformalization",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare the generated formal statement with the intended semantics before proof checking?",
+    "promotion": "Compare the generated formal statement with the intended semantics before proof checking.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The study tests generated TLA+ specifications semantically, exposing the gap between compiling and specifying the intended behavior.",
+    "sources": [
+      "nl-tla"
+    ],
+    "history": [
+      "nl-spec"
+    ]
+  },
+  {
+    "id": "formal-05",
+    "section": "agentic",
+    "group": "formal",
+    "label": "Natural-language-to-formal-specification translation",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation translate a held-out requirement and reject a deliberately weakened executable specification?",
+    "promotion": "Translate a held-out requirement and reject a deliberately weakened executable specification.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Two studies evaluate natural-language specifications with executable checks; implementation conformance remains separate.",
+    "sources": [
+      "nl-tla",
+      "tlabench"
+    ],
+    "history": [
+      "nl-spec",
+      "spec-bench"
+    ]
+  },
+  {
+    "id": "formal-06",
+    "section": "agentic",
+    "group": "formal",
+    "label": "Formal-specification-to-code generation",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation check generated implementation traces independently against the source specification?",
+    "promotion": "Check generated implementation traces independently against the source specification.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "formal-07",
+    "section": "agentic",
+    "group": "formal",
+    "label": "Automated invariant verification",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation seed a conservation violation and require a counterexample without rejecting the valid model?",
+    "promotion": "Seed a conservation violation and require a counterexample without rejecting the valid model.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "TLC can check invariants of a bounded model. Detecting an injected conservation violation remains the proposed domain test.",
+    "sources": [
+      "nl-tla",
+      "tla"
+    ],
+    "history": [
+      "nl-spec"
+    ]
+  },
+  {
+    "id": "formal-08",
+    "section": "agentic",
+    "group": "formal",
+    "label": "Simulation-based verification",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation reproduce a scenario that violates the modeled requirement with fixed simulation inputs?",
+    "promotion": "Reproduce a scenario that violates the modeled requirement with fixed simulation inputs.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "formal-09",
+    "section": "agentic",
+    "group": "formal",
+    "label": "Property-based testing",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation generate failing inputs for a known defect and shrink one to a replayable counterexample?",
+    "promotion": "Generate failing inputs for a known defect and shrink one to a replayable counterexample.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "FsCheck stateful testing exercises executable operation sequences against a model. Passing generated cases gives bounded evidence.",
+    "sources": [
+      "fscheck"
+    ],
+    "history": []
+  },
+  {
+    "id": "formal-10",
+    "section": "agentic",
+    "group": "formal",
+    "label": "Mechanically verifiable agentic engineering environments",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation demonstrate independent checking of both the specification and the produced change?",
+    "promotion": "Demonstrate independent checking of both the specification and the produced change.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "formal-11",
+    "section": "agentic",
+    "group": "formal",
+    "label": "Reinforcement learning with verifiable rewards",
+    "role": "research",
+    "related_capabilities": [
+      "verification"
+    ],
+    "related_lanes": [
+      "training-02"
+    ],
+    "question": "Can a controlled evaluation evaluate reward exploitation and held-out verifier success after training?",
+    "promotion": "Evaluate reward exploitation and held-out verifier success after training.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "verl provides infrastructure for verifier-backed RL; robustness of a particular reward is a separate test.",
+    "sources": [
+      "verl"
+    ],
+    "history": []
+  },
+  {
+    "id": "training-01",
+    "section": "agentic",
+    "group": "training",
+    "label": "Reinforcement learning environments",
+    "role": "research",
+    "related_capabilities": [],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation verify deterministic resets, action semantics and evaluation separation?",
+    "promotion": "Verify deterministic resets, action semantics and evaluation separation.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The frameworks support rollout and environment construction. A reproducible local training envelope has not been established.",
+    "sources": [
+      "verl",
+      "envopt"
+    ],
+    "history": []
+  },
+  {
+    "id": "training-02",
+    "section": "agentic",
+    "group": "training",
+    "label": "Verifiable reward functions",
+    "role": "research",
+    "related_capabilities": [],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation challenge the reward with invalid solutions that satisfy superficial checks?",
+    "promotion": "Challenge the reward with invalid solutions that satisfy superficial checks.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "A verifier can drive the reward signal. Its resistance to shortcuts and agreement with independent correctness checks remain open.",
+    "sources": [
+      "verl"
+    ],
+    "history": []
+  },
+  {
+    "id": "training-03",
+    "section": "agentic",
+    "group": "training",
+    "label": "Synthetic training data",
+    "role": "research",
+    "related_capabilities": [],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure held-out improvement after decontamination and matched data volume?",
+    "promotion": "Measure held-out improvement after decontamination and matched data volume.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "training-04",
+    "section": "agentic",
+    "group": "training",
+    "label": "Automated curriculum generation",
+    "role": "research",
+    "related_capabilities": [],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare adaptive ordering with a fixed curriculum under equal training compute?",
+    "promotion": "Compare adaptive ordering with a fixed curriculum under equal training compute.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "EnvOpt constructs new training environments from observed failures. A matched comparison against a fixed curriculum on local tasks is open.",
+    "sources": [
+      "envopt"
+    ],
+    "history": []
+  },
+  {
+    "id": "training-05",
+    "section": "agentic",
+    "group": "training",
+    "label": "Distillation",
+    "role": "research",
+    "related_capabilities": [],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure student quality and inference cost against its teacher and untrained baseline?",
+    "promotion": "Measure student quality and inference cost against its teacher and untrained baseline.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "training-06",
+    "section": "agentic",
+    "group": "training",
+    "label": "LoRA and parameter-efficient training",
+    "role": "research",
+    "related_capabilities": [],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation report trainable parameters, peak training memory and held-out quality?",
+    "promotion": "Report trainable parameters, peak training memory and held-out quality.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "PEFT documents low-rank adapter training. Exact training peak and held-out performance depend on workload.",
+    "sources": [
+      "peft"
+    ],
+    "history": []
+  },
+  {
+    "id": "training-07",
+    "section": "agentic",
+    "group": "training",
+    "label": "Continual learning",
+    "role": "research",
+    "related_capabilities": [],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure forgetting on old tasks after learning the new distribution?",
+    "promotion": "Measure forgetting on old tasks after learning the new distribution.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "training-08",
+    "section": "agentic",
+    "group": "training",
+    "label": "Efficient post-training",
+    "role": "research",
+    "related_capabilities": [],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare quality gain per unit of training compute at fixed evaluation settings?",
+    "promotion": "Compare quality gain per unit of training compute at fixed evaluation settings.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "EnvOpt reports post-training improvements across three tool-use benchmarks. Quality gain per compute unit on the intended hardware is unmeasured.",
+    "sources": [
+      "envopt"
+    ],
+    "history": []
+  },
+  {
+    "id": "training-09",
+    "section": "agentic",
+    "group": "training",
+    "label": "Self-play and automated capability improvement",
+    "role": "research",
+    "related_capabilities": [],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation test gains against independent opponents or held-out tasks to detect self-play overfitting?",
+    "promotion": "Test gains against independent opponents or held-out tasks to detect self-play overfitting.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "image-01",
+    "section": "generative",
+    "group": "image",
+    "label": "New image generation and editing models",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation pin released checkpoints and compare a fixed generation and editing set?",
+    "promotion": "Pin released checkpoints and compare a fixed generation and editing set.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Reviewed integrations offer distinct multi-reference, spatial-control and high-resolution candidates.",
+    "sources": [
+      "qimage",
+      "flux",
+      "h3image"
+    ],
+    "history": [
+      "qimage-native",
+      "klein",
+      "h3-image"
+    ]
+  },
+  {
+    "id": "image-02",
+    "section": "generative",
+    "group": "image",
+    "label": "Photorealism and aesthetic quality",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation blind-rate photographic artifacts and aesthetic preference separately?",
+    "promotion": "Blind-rate photographic artifacts and aesthetic preference separately.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "image-03",
+    "section": "generative",
+    "group": "image",
+    "label": "Identity preservation",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure subject retention across edits, views and independent seeds?",
+    "promotion": "Measure subject retention across edits, views and independent seeds.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Reference conditioning is available. Input support does not quantify identity retention across edits.",
+    "sources": [
+      "ipadapter",
+      "qimage"
+    ],
+    "history": [
+      "qimage-native"
+    ]
+  },
+  {
+    "id": "image-04",
+    "section": "generative",
+    "group": "image",
+    "label": "Image consistency",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation score unwanted drift across a sequence of related image requests?",
+    "promotion": "Score unwanted drift across a sequence of related image requests.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "image-05",
+    "section": "generative",
+    "group": "image",
+    "label": "Fine-grained controllability",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation perturb one attribute and measure collateral changes outside its target?",
+    "promotion": "Perturb one attribute and measure collateral changes outside its target.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Klein accepts bounding-box and multi-reference controls. Attribute isolation needs a matched edit test.",
+    "sources": [
+      "flux"
+    ],
+    "history": [
+      "klein"
+    ]
+  },
+  {
+    "id": "image-06",
+    "section": "generative",
+    "group": "image",
+    "label": "Instruction-based image editing",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation score requested edit success separately from preservation of untouched regions?",
+    "promotion": "Score requested edit success separately from preservation of untouched regions.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "H3 describes six-step reference edits; unchanged-region fidelity has no matched local result.",
+    "sources": [
+      "h3image"
+    ],
+    "history": [
+      "h3-image"
+    ]
+  },
+  {
+    "id": "image-07",
+    "section": "generative",
+    "group": "image",
+    "label": "Pose and composition control",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare requested keypoints or boxes with produced subject layout?",
+    "promotion": "Compare requested keypoints or boxes with produced subject layout.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "ControlNet examples demonstrate pose and layout conditioning. Measure agreement with requested landmarks.",
+    "sources": [
+      "controlnet"
+    ],
+    "history": []
+  },
+  {
+    "id": "image-08",
+    "section": "generative",
+    "group": "image",
+    "label": "Inpainting and outpainting",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation inspect mask seams, unmasked-region stability and plausible extended context?",
+    "promotion": "Inspect mask seams, unmasked-region stability and plausible extended context.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The workflow supports masked generation. Inspect outside-mask drift and boundary seams separately.",
+    "sources": [
+      "inpaint"
+    ],
+    "history": []
+  },
+  {
+    "id": "image-09",
+    "section": "generative",
+    "group": "image",
+    "label": "LoRA training and fine-tuning",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [
+      "training-06",
+      "video-09"
+    ],
+    "question": "Can a controlled evaluation train a subject adapter, then evaluate unseen poses, identity leakage and peak VRAM?",
+    "promotion": "Train a subject adapter, then evaluate unseen poses, identity leakage and peak VRAM.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "image-10",
+    "section": "generative",
+    "group": "image",
+    "label": "Vision-language models for captioning and evaluation",
+    "role": "research",
+    "related_capabilities": [
+      "visual-qa",
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation use image swaps to test whether captions and judgments follow visible evidence?",
+    "promotion": "Use image swaps to test whether captions and judgments follow visible evidence.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Multimodal decision models can evaluate image inputs; caption fidelity and edit-rubric calibration need task-specific tests.",
+    "sources": [
+      "d3",
+      "piccolo-matrix"
+    ],
+    "history": [
+      "d3-jev"
+    ]
+  },
+  {
+    "id": "image-11",
+    "section": "generative",
+    "group": "image",
+    "label": "Automated image quality assessment",
+    "role": "research",
+    "related_capabilities": [
+      "visual-qa",
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation calibrate accept/reject scores against held-out human edit judgments?",
+    "promotion": "Calibrate accept/reject scores against held-out human edit judgments.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The model card evaluates decisions on Jev. Held-out edit accept/reject calibration remains open.",
+    "sources": [
+      "d3",
+      "piccolo"
+    ],
+    "history": [
+      "d3-jev"
+    ]
+  },
+  {
+    "id": "image-12",
+    "section": "generative",
+    "group": "image",
+    "label": "Quantization and inference acceleration",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare latency and edit quality before and after quantization at equal resolution?",
+    "promotion": "Compare latency and edit quality before and after quantization at equal resolution.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "A 5070 timing combines distillation and int8. It does not isolate quantization or predict 5060 Ti timing.",
+    "sources": [
+      "flux"
+    ],
+    "history": [
+      "klein"
+    ]
+  },
+  {
+    "id": "image-13",
+    "section": "generative",
+    "group": "image",
+    "label": "ComfyUI integrations and workflows",
+    "role": "research",
+    "related_capabilities": [
+      "image"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation reproduce the named workflow with pinned nodes, checkpoints and expected outputs?",
+    "promotion": "Reproduce the named workflow with pinned nodes, checkpoints and expected outputs.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Two native ComfyUI integrations provide reproducible workflow candidates. Target-card measurements remain open.",
+    "sources": [
+      "qimage",
+      "flux"
+    ],
+    "history": [
+      "qimage-native",
+      "klein"
+    ]
+  },
+  {
+    "id": "video-01",
+    "section": "generative",
+    "group": "video",
+    "label": "Open-weight video generation models",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation verify the downloadable checkpoint and reproduce its shortest supported clip?",
+    "promotion": "Verify the downloadable checkpoint and reproduce its shortest supported clip.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Open LTX-2.5 and Wan checkpoints offer local evaluation paths; hosted tiers have different configurations.",
+    "sources": [
+      "ltx25",
+      "wan"
+    ],
+    "history": [
+      "ltx-multi"
+    ]
+  },
+  {
+    "id": "video-02",
+    "section": "generative",
+    "group": "video",
+    "label": "Image-to-video and text-to-video",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare both conditioning modes at fixed duration and seed policy?",
+    "promotion": "Compare both conditioning modes at fixed duration and seed policy.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Wan2.1 documents text- and image-conditioned generation. Compare matched duration and control fidelity.",
+    "sources": [
+      "wan"
+    ],
+    "history": []
+  },
+  {
+    "id": "video-03",
+    "section": "generative",
+    "group": "video",
+    "label": "Video editing",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation apply a localized edit while testing temporal coherence outside the target?",
+    "promotion": "Apply a localized edit while testing temporal coherence outside the target.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Wan documents VACE editing workflows. Localized temporal edits need shot-level evaluation.",
+    "sources": [
+      "wan"
+    ],
+    "history": []
+  },
+  {
+    "id": "video-04",
+    "section": "generative",
+    "group": "video",
+    "label": "Temporal consistency",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation score frame-to-frame flicker and longer-range subject drift?",
+    "promotion": "Score frame-to-frame flicker and longer-range subject drift.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "video-05",
+    "section": "generative",
+    "group": "video",
+    "label": "Identity and character consistency",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation re-identify the character across cuts, occlusions and camera changes?",
+    "promotion": "Re-identify the character across cuts, occlusions and camera changes.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Character animation is documented; cross-shot identity consistency has no matched target-card result.",
+    "sources": [
+      "wan-animate"
+    ],
+    "history": []
+  },
+  {
+    "id": "video-06",
+    "section": "generative",
+    "group": "video",
+    "label": "Motion and camera control",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare generated motion trajectories with requested camera and subject paths?",
+    "promotion": "Compare generated motion trajectories with requested camera and subject paths.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "video-07",
+    "section": "generative",
+    "group": "video",
+    "label": "Long-duration generation",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure continuity degradation as shot length and number of shots increase?",
+    "promotion": "Measure continuity degradation as shot length and number of shots increase.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "video-08",
+    "section": "generative",
+    "group": "video",
+    "label": "Resolution and frame-rate improvements",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure native frames and detail before any interpolation or upscaling?",
+    "promotion": "Measure native frames and detail before any interpolation or upscaling.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "video-09",
+    "section": "generative",
+    "group": "video",
+    "label": "Video LoRA training",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation test learned motion or style on unseen subjects with training memory recorded?",
+    "promotion": "Test learned motion or style on unseen subjects with training memory recorded.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Diffusers documents CogVideoX adapter training. No 16 GiB qualification follows from the recipe.",
+    "sources": [
+      "cogtrain"
+    ],
+    "history": []
+  },
+  {
+    "id": "video-10",
+    "section": "generative",
+    "group": "video",
+    "label": "Inference acceleration",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure time to an acceptable clip at matched quality and duration?",
+    "promotion": "Measure time to an acceptable clip at matched quality and duration.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The distilled workflow shortens the sampling path; usable-clip latency at matched quality remains open.",
+    "sources": [
+      "ltx25"
+    ],
+    "history": [
+      "ltx-multi"
+    ]
+  },
+  {
+    "id": "video-11",
+    "section": "generative",
+    "group": "video",
+    "label": "Memory-efficient video generation",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation log cold and warm peak memory plus host transfers for the entire clip workflow?",
+    "promotion": "Log cold and warm peak memory plus host transfers for the entire clip workflow.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Windows H3 BF16 validation uses staged offload and cache reuse. Linux transfer and memory peaks remain unverified.",
+    "sources": [
+      "h3-fit"
+    ],
+    "history": []
+  },
+  {
+    "id": "video-12",
+    "section": "generative",
+    "group": "video",
+    "label": "ComfyUI integrations",
+    "role": "research",
+    "related_capabilities": [
+      "video"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation rebuild the video graph with versioned nodes and verify synchronized exported frames?",
+    "promotion": "Rebuild the video graph with versioned nodes and verify synchronized exported frames.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Native workflows support joint A/V and open multi-shot generation; runtime tiers must be pinned.",
+    "sources": [
+      "ltx2",
+      "ltx25",
+      "h3video"
+    ],
+    "history": [
+      "ltx-av",
+      "h3-native",
+      "ltx-multi"
+    ]
+  },
+  {
+    "id": "audio-01",
+    "section": "generative",
+    "group": "audio",
+    "label": "Open-weight music generation models",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation confirm available weights and reproduce a complete song at stated duration?",
+    "promotion": "Confirm available weights and reproduce a complete song at stated duration.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "ACE-Step added a 4B DiT alongside 2B. The larger checkpoint has different memory requirements.",
+    "sources": [
+      "ace"
+    ],
+    "history": [
+      "ace-xl"
+    ]
+  },
+  {
+    "id": "audio-02",
+    "section": "generative",
+    "group": "audio",
+    "label": "Song composition and arrangement",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation blind-score adherence to requested verse, chorus and transition structure?",
+    "promotion": "Blind-score adherence to requested verse, chorus and transition structure.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Author demos use structured captions and lyrics to direct arrangement. Repeated-seed adherence is unmeasured.",
+    "sources": [
+      "music3"
+    ],
+    "history": [
+      "music3-control"
+    ]
+  },
+  {
+    "id": "audio-03",
+    "section": "generative",
+    "group": "audio",
+    "label": "Instrumental and vocal generation",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation evaluate timbre, diction and accompaniment balance on matched arrangements?",
+    "promotion": "Evaluate timbre, diction and accompaniment balance on matched arrangements.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "audio-04",
+    "section": "generative",
+    "group": "audio",
+    "label": "Controllable music generation",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation change one musical control while measuring preservation of the others?",
+    "promotion": "Change one musical control while measuring preservation of the others.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Structured prompts expose song controls. Independent variation of one control still needs testing.",
+    "sources": [
+      "music3"
+    ],
+    "history": [
+      "music3-control"
+    ]
+  },
+  {
+    "id": "audio-05",
+    "section": "generative",
+    "group": "audio",
+    "label": "Audio and music editing",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation replace a selected passage and compare unaffected audio on both sides?",
+    "promotion": "Replace a selected passage and compare unaffected audio on both sides.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "audio-06",
+    "section": "generative",
+    "group": "audio",
+    "label": "Audio continuation",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation extend a fixed excerpt and evaluate tempo, key and boundary continuity?",
+    "promotion": "Extend a fixed excerpt and evaluate tempo, key and boundary continuity.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Model continuation capability and a ComfyUI integration request are separate evidence. Runtime support requires validation.",
+    "sources": [
+      "stableaudio",
+      "continuation"
+    ],
+    "history": []
+  },
+  {
+    "id": "audio-07",
+    "section": "generative",
+    "group": "audio",
+    "label": "Instrument and vocal separation",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation score held-out stem separation for leakage and reconstruction artifacts?",
+    "promotion": "Score held-out stem separation for leakage and reconstruction artifacts.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Demucs provides a documented stem-separation baseline. Leakage and distortion on the selected repertoire are unmeasured.",
+    "sources": [
+      "demucs"
+    ],
+    "history": []
+  },
+  {
+    "id": "audio-08",
+    "section": "generative",
+    "group": "audio",
+    "label": "Audio understanding",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation test recognition of musical events against time-aligned annotations?",
+    "promotion": "Test recognition of musical events against time-aligned annotations.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Audio Flamingo targets audio understanding; event recognition needs time-aligned validation.",
+    "sources": [
+      "flamingo"
+    ],
+    "history": []
+  },
+  {
+    "id": "audio-09",
+    "section": "generative",
+    "group": "audio",
+    "label": "Music model fine-tuning",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation evaluate target-style transfer and retention on unrelated prompts after tuning?",
+    "promotion": "Evaluate target-style transfer and retention on unrelated prompts after tuning.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "audio-10",
+    "section": "generative",
+    "group": "audio",
+    "label": "Long-duration musical coherence",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation check motif recurrence, tonal continuity and structural completion over full songs?",
+    "promotion": "Check motif recurrence, tonal continuity and structural completion over full songs.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "audio-11",
+    "section": "generative",
+    "group": "audio",
+    "label": "Local inference engines and acceleration techniques",
+    "role": "research",
+    "related_capabilities": [
+      "audio"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare runtime and peak memory at matched length, sampler and audio quality?",
+    "promotion": "Compare runtime and peak memory at matched length, sampler and audio quality.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "HOT-Step lists mixed-quant artifacts and ACE-Step documents GPU guidance. Neither file size nor guidance measures complete runtime peak.",
+    "sources": [
+      "hot",
+      "ace-fit"
+    ],
+    "history": []
+  },
+  {
+    "id": "assets-01",
+    "section": "generative",
+    "group": "assets",
+    "label": "Image-to-3D generation",
+    "role": "research",
+    "related_capabilities": [
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation compare generated silhouettes and held-out views against a fixed reference?",
+    "promotion": "Compare generated silhouettes and held-out views against a fixed reference.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Native TRELLIS.2 and Pixal3D workflows generate assets from reference images. Held-out view fidelity needs evaluation.",
+    "sources": [
+      "trellis",
+      "native-3d-workflow"
+    ],
+    "history": [
+      "native-3d"
+    ]
+  },
+  {
+    "id": "assets-02",
+    "section": "generative",
+    "group": "assets",
+    "label": "Mesh and texture generation",
+    "role": "research",
+    "related_capabilities": [
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation inspect UV coverage, normals, material channels and surface defects after export?",
+    "promotion": "Inspect UV coverage, normals, material channels and surface defects after export.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Native processing and material output support mesh export. Inspect UVs, normals and texture channels after import.",
+    "sources": [
+      "native-3d-workflow",
+      "trellis"
+    ],
+    "history": [
+      "native-3d"
+    ]
+  },
+  {
+    "id": "assets-03",
+    "section": "generative",
+    "group": "assets",
+    "label": "Gaussian splatting",
+    "role": "research",
+    "related_capabilities": [
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure held-out-view fidelity, rendering latency and memory of the exported splats?",
+    "promotion": "Measure held-out-view fidelity, rendering latency and memory of the exported splats.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "The original Gaussian splatting implementation renders novel views from a radiance field. Editable mesh topology needs a separate pipeline.",
+    "sources": [
+      "splat"
+    ],
+    "history": []
+  },
+  {
+    "id": "assets-04",
+    "section": "generative",
+    "group": "assets",
+    "label": "Retopology",
+    "role": "research",
+    "related_capabilities": [
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure face quality and deformation behavior under a declared polygon budget?",
+    "promotion": "Measure face quality and deformation behavior under a declared polygon budget.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "QuadriFlow generates quadrilateral meshes. Animation-ready edge loops require deformation tests.",
+    "sources": [
+      "quad"
+    ],
+    "history": []
+  },
+  {
+    "id": "assets-05",
+    "section": "generative",
+    "group": "assets",
+    "label": "Rigging and animation",
+    "role": "research",
+    "related_capabilities": [
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation animate a test rig and inspect weights, joint behavior and mesh deformation?",
+    "promotion": "Animate a test rig and inspect weights, joint behavior and mesh deformation.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "UniRig provides automated skeleton rigging. Skin deformation and engine handoff remain unverified.",
+    "sources": [
+      "unirig"
+    ],
+    "history": []
+  },
+  {
+    "id": "assets-06",
+    "section": "generative",
+    "group": "assets",
+    "label": "Hair generation",
+    "role": "research",
+    "related_capabilities": [
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation evaluate strand or card realism, motion stability and engine-import cost on the same character?",
+    "promotion": "Evaluate strand or card realism, motion stability and engine-import cost on the same character.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "HairDeck authors generate stylized animation-ready hair cards from a reference. Photoreal identity, target-card speed and engine-import quality remain open.",
+    "sources": [
+      "hairdeck"
+    ],
+    "history": []
+  },
+  {
+    "id": "assets-07",
+    "section": "generative",
+    "group": "assets",
+    "label": "Character identity preservation",
+    "role": "research",
+    "related_capabilities": [
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation blind-match generated characters across views against held-out identity references?",
+    "promotion": "Blind-match generated characters across views against held-out identity references.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Pixal3D aligns generated features to reference pixels. Cross-view character identity is outside the demonstrated result.",
+    "sources": [
+      "pixal-paper"
+    ],
+    "history": []
+  },
+  {
+    "id": "assets-08",
+    "section": "generative",
+    "group": "assets",
+    "label": "Automated game asset generation",
+    "role": "research",
+    "related_capabilities": [
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation track usable assets through generation, cleanup and successful engine import?",
+    "promotion": "Track usable assets through generation, cleanup and successful engine import.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "assets-09",
+    "section": "generative",
+    "group": "assets",
+    "label": "Integration with Godot, three.js and agentic game development workflows",
+    "role": "research",
+    "related_capabilities": [
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation import the same asset in each target and verify materials, scale and scripted interaction?",
+    "promotion": "Import the same asset in each target and verify materials, scale and scripted interaction.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Godot scene import and three.js GLTFLoader document receiving formats. Test generated assets in each engine for repeatable material and rig integrity.",
+    "sources": [
+      "godot",
+      "gltf"
+    ],
+    "history": []
+  },
+  {
+    "id": "feasibility-01",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "Model and license availability",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation record checkpoint availability and applicable license for the exact artifact?",
+    "promotion": "Record checkpoint availability and applicable license for the exact artifact.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "feasibility-02",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "Required VRAM and RAM",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation report observed peak GPU and host memory for the complete named workflow?",
+    "promotion": "Report observed peak GPU and host memory for the complete named workflow.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "ACE-Step guidance and the staged H3 validation describe distinct workloads. Report peak host and device memory per exact workflow.",
+    "sources": [
+      "ace-fit",
+      "h3-fit"
+    ],
+    "history": []
+  },
+  {
+    "id": "feasibility-03",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "Whether quantized versions exist",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation verify the downloadable quant artifact and compatibility with the required modality?",
+    "promotion": "Verify the downloadable quant artifact and compatibility with the required modality.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "HOT-Step lists mixed quants, while Piccolo distinguishes full VL from text-only GGUF. Confirm that the artifact preserves required inputs.",
+    "sources": [
+      "hot",
+      "piccolo-matrix"
+    ],
+    "history": []
+  },
+  {
+    "id": "feasibility-04",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "Whether the model can run on the RTX 5060 Ti, R9700 or Quadro RTX 4000",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation reproduce a complete workload on the named card with memory and runtime recorded?",
+    "promotion": "Reproduce a complete workload on the named card with memory and runtime recorded.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "feasibility-05",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "AMD and NVIDIA compatibility",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation verify end-to-end outputs on pinned AMD and NVIDIA software stacks separately?",
+    "promotion": "Verify end-to-end outputs on pinned AMD and NVIDIA software stacks separately.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "feasibility-06",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "Generation quality",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation use blinded judgments against a defined rubric with reproducible inputs?",
+    "promotion": "Use blinded judgments against a defined rubric with reproducible inputs.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Music 3 demos establish examples of full-song control. Repeatable quality needs blind matched prompts.",
+    "sources": [
+      "music3"
+    ],
+    "history": [
+      "music3-control"
+    ]
+  },
+  {
+    "id": "feasibility-07",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "Generation time",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure cold and warm wall time through the final usable artifact?",
+    "promotion": "Measure cold and warm wall time through the final usable artifact.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "feasibility-08",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "Resolution, duration and other practical limitations",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation identify the largest reliable native output and document the failure beyond it?",
+    "promotion": "Identify the largest reliable native output and document the failure beyond it.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Qwen's native 2K RGBA workflow and H3's 4K claim establish output modes. Useful local limits require measured execution.",
+    "sources": [
+      "qimage",
+      "h3image"
+    ],
+    "history": [
+      "qimage-native",
+      "h3-image"
+    ]
+  },
+  {
+    "id": "feasibility-09",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "Training and fine-tuning feasibility",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation measure training peak, elapsed time and held-out adaptation quality on the target card?",
+    "promotion": "Measure training peak, elapsed time and held-out adaptation quality on the target card.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  },
+  {
+    "id": "feasibility-10",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "ComfyUI support",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation verify a pinned end-to-end node graph including its output and dependency versions?",
+    "promotion": "Verify a pinned end-to-end node graph including its output and dependency versions.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Native integrations exist for specific 3D and video workflows. Other media need their own pinned dependency checks.",
+    "sources": [
+      "native-3d-workflow",
+      "ltx25"
+    ],
+    "history": [
+      "native-3d",
+      "ltx-multi"
+    ]
+  },
+  {
+    "id": "feasibility-11",
+    "section": "generative",
+    "group": "feasibility",
+    "label": "Whether the technology can be incorporated into automated workflows",
+    "role": "applicability",
+    "related_capabilities": [
+      "image",
+      "video",
+      "audio",
+      "assets"
+    ],
+    "related_lanes": [],
+    "question": "Can a controlled evaluation demonstrate a deterministic interface, observable failures and a verified output artifact?",
+    "promotion": "Demonstrate a deterministic interface, observable failures and a verified output artifact.",
+    "status": "not-assessed",
+    "assessed": null,
+    "state": null,
+    "sources": [],
+    "history": []
+  }
+]

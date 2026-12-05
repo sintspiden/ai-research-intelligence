@@ -56,3 +56,17 @@ pre { background:#e9ede6; padding:1rem }
  [id] { scroll-margin-top:4rem }
 }
 .topic-menu [aria-current=location] { font-weight:700; color:#123d32 }
+.topic-tree summary, #coverage summary { cursor:pointer; padding:.4rem .15rem; font-weight:650 }
+.topic-tree details details { margin-left:.6rem; border-left:1px solid #b4c4b7; padding-left:.55rem }
+.topic-tree .leaf a { line-height:1.4; padding:.35rem .12rem }
+.topic-tree .facet { margin-left:.75rem }
+.branch-tools { padding:.2rem .5rem .5rem }
+.topic-menu label { margin-top:.8rem }
+#topic-matches { display:block; font-size:.85rem }
+.coverage-intro { grid-column:1/-1 }
+.papers { width:100%; table-layout:fixed }
+.papers caption { text-align:left; padding:.6rem 0 }
+.papers th:first-child { width:7rem }
+.papers th:nth-child(2) { width:33% }
+.papers td { overflow-wrap:anywhere }
+@media(max-width:720px) { .papers th:first-child { width:5.3rem } .papers td,.papers th { padding:.35rem .2rem } }

@@ -1,0 +1,256 @@
+[
+  {
+    "id": "arxiv-2606-05792",
+    "date": "2026-06-04",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2606.05792",
+    "title": "Can LLMs Write Correct TLA+ Specifications? Evaluating Natural-Language-to-TLA+ Generation",
+    "url": "https://arxiv.org/abs/2606.05792",
+    "summary": "The authors run generated TLA+ specifications through parsing and model checks to test whether they express the requested behavior. A passing specification still leaves implementation conformance open.",
+    "lanes": [
+      "formal-02",
+      "formal-04",
+      "formal-05",
+      "formal-07"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2607-23425",
+    "date": "2026-07-26",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2607.23425",
+    "title": "TLA+-Bench: An Execution-Grounded Benchmark and Dataset for Natural-Language to TLA Specification Generation",
+    "url": "https://arxiv.org/abs/2607.23425",
+    "summary": "The benchmark grades generated specifications by execution, catching errors that textual similarity or parsing can miss. Its checks concern the model under evaluation.",
+    "lanes": [
+      "formal-02",
+      "formal-04",
+      "formal-05",
+      "formal-07"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2512-14692",
+    "date": "2025-12-16",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2512.14692",
+    "title": "Native and Compact Structured Latents for 3D Generation",
+    "url": "https://arxiv.org/abs/2512.14692",
+    "summary": "O-Voxel represents geometry and appearance together in sparse voxels. It supports detailed assets, while rigging and engine-import behavior require separate tests.",
+    "lanes": [
+      "assets-01",
+      "assets-02"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2605-10922",
+    "date": "2026-05-11",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2605.10922",
+    "title": "Pixal3D: Pixel-Aligned 3D Generation from Images",
+    "url": "https://arxiv.org/abs/2605.10922",
+    "summary": "The authors align image pixels with generated 3D features to improve faithfulness to a reference view. A faithful front view alone cannot validate unseen geometry.",
+    "lanes": [
+      "assets-01",
+      "assets-02",
+      "assets-07"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2308-04079",
+    "date": "2023-08-08",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2308.04079",
+    "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+    "url": "https://arxiv.org/abs/2308.04079",
+    "summary": "The method optimizes 3D Gaussians from posed images and renders new views interactively. The representation does not directly supply a riggable game mesh.",
+    "lanes": [
+      "assets-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2106-09685",
+    "date": "2021-06-17",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2106.09685",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "url": "https://arxiv.org/abs/2106.09685",
+    "summary": "LoRA freezes model weights and learns small low-rank updates, reducing trainable parameters in language-model experiments. Image adapter quality needs separate evidence.",
+    "lanes": [
+      "training-06"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2610-40599",
+    "date": "2026-10-29",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.40599",
+    "title": "HairDeck: Animation-Ready Stylized Hair Cards from a Single Image",
+    "url": "https://arxiv.org/abs/2610.40599",
+    "summary": "HairDeck generates stylized hair cards and spring-bone chains from one image. The authors report 44% lower Chamfer distance on the CHARM test set; photoreal hair and local hardware fit were outside that comparison.",
+    "lanes": [
+      "assets-06"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2602-06036",
+    "date": "2026-02-05",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2602.06036",
+    "title": "DFlash: Block Diffusion for Flash Speculative Decoding",
+    "url": "https://arxiv.org/abs/2602.06036",
+    "summary": "A diffusion drafter proposes multiple tokens in parallel for the target model to verify. The authors report over sixfold acceleration in their tests; the R9700 requires a compatible, measured backend.",
+    "lanes": [
+      "runtimes-05"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2601-07372",
+    "date": "2026-01-12",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2601.07372",
+    "title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models",
+    "url": "https://arxiv.org/abs/2601.07372",
+    "summary": "Engram retrieves n-gram embeddings for common patterns. Matched-compute experiments at the studied 27B scale improved recall, reasoning and code; SSD latency was outside that result.",
+    "lanes": [
+      "runtimes-16"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2503-07598",
+    "date": "2025-03-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2503.07598",
+    "title": "VACE: All-in-One Video Creation and Editing",
+    "url": "https://arxiv.org/abs/2503.07598",
+    "summary": "VACE uses one conditioning interface for reference generation and masked video edits. Results approached specialized methods on the evaluated tasks; long-range consistency and a 16 GiB footprint remain separate questions.",
+    "lanes": [
+      "video-02",
+      "video-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2312-07104",
+    "date": "2023-12-12",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2312.07104",
+    "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+    "url": "https://arxiv.org/abs/2312.07104",
+    "summary": "RadixAttention reuses shared prefixes and compressed state machines accelerate constrained decoding. Serving workloads with repeated prefixes benefit differently from a single fresh prompt.",
+    "lanes": [
+      "runtimes-01",
+      "runtimes-10"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2309-06180",
+    "date": "2023-09-12",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2309.06180",
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "url": "https://arxiv.org/abs/2309.06180",
+    "summary": "Block-based KV allocation lets sessions grow and share pages, freeing capacity for batching. It changes memory management rather than numerical precision.",
+    "lanes": [
+      "runtimes-08",
+      "runtimes-11"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2302-05543",
+    "date": "2023-02-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2302.05543",
+    "title": "Adding Conditional Control to Text-to-Image Diffusion Models",
+    "url": "https://arxiv.org/abs/2302.05543",
+    "summary": "A learned branch conditions a frozen diffusion model on edges, depth or poses. Following a pose does not establish identity retention across edits.",
+    "lanes": [
+      "image-07"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2211-08553",
+    "date": "2022-11-15",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2211.08553",
+    "title": "Hybrid Transformers for Music Source Separation",
+    "url": "https://arxiv.org/abs/2211.08553",
+    "summary": "Hybrid Transformer Demucs exchanges information between waveform and spectrogram representations. Reported gains on MUSDB depended on additional training songs; isolation on other genres needs testing.",
+    "lanes": [
+      "audio-07"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2612-02442",
+    "date": "2026-12-01",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.02442",
+    "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+    "url": "https://arxiv.org/abs/2612.02442",
+    "summary": "Freehand gives the model a shell, memory and a usage meter. Frontier models outperformed the authors’ preset-harness comparisons, while weaker models benefited from those harnesses.",
+    "lanes": [
+      "harness-01",
+      "harness-02"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2611-41901",
+    "date": "2026-11-30",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.41901",
+    "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
+    "url": "https://arxiv.org/abs/2611.41901",
+    "summary": "EnvOpt turns recurring failures into executable training environments and refines them as the model changes. The authors report gains across three tool-use benchmarks; end-to-end software correctness remains untested.",
+    "lanes": [
+      "harness-09",
+      "training-04",
+      "training-08"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2605-23904",
+    "date": "2026-05-22",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2605.23904",
+    "title": "SkillOpt: Executive Strategy for Self-Evolving Agent Skills",
+    "url": "https://arxiv.org/abs/2605.23904",
+    "summary": "SkillOpt revises skill text from scored rollouts and accepts edits that improve held-out validation. This updates the strategy with frozen weights; the reported gains are limited to the tested benchmarks.",
+    "lanes": [
+      "harness-08",
+      "harness-02"
+    ],
+    "kind": "preprint"
+  }
+]

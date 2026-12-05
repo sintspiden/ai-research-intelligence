@@ -165,5 +165,180 @@
     "url": "https://microsoft.github.io/FreeHand/",
     "kind": "research project",
     "topic": "agentic"
+  },
+  {
+    "id": "matrix",
+    "title": "llama.cpp feature matrix",
+    "url": "https://github.com/ggml-org/llama.cpp/wiki/Feature-matrix"
+  },
+  {
+    "id": "buildopts",
+    "title": "llama.cpp build options",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md"
+  },
+  {
+    "id": "strata-release",
+    "title": "Strata 0.2.26",
+    "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.26"
+  },
+  {
+    "id": "hicache",
+    "title": "SGLang HiCache",
+    "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/hicache.mdx"
+  },
+  {
+    "id": "multi-gpu",
+    "title": "llama.cpp multi-GPU guide",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md"
+  },
+  {
+    "id": "engram",
+    "title": "DeepSeek Engram",
+    "url": "https://github.com/deepseek-ai/Engram"
+  },
+  {
+    "id": "engram-runtime",
+    "title": "vLLM Engram support",
+    "url": "https://github.com/vllm-project/vllm/blob/main/docs/features/engram.md"
+  },
+  {
+    "id": "trt-quant",
+    "title": "TensorRT-LLM quantization",
+    "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/main/docs/source/features/quantization.md"
+  },
+  {
+    "id": "verl",
+    "title": "verl training framework",
+    "url": "https://github.com/verl-project/verl"
+  },
+  {
+    "id": "controlnet",
+    "title": "ComfyUI ControlNet examples",
+    "url": "https://github.com/comfyanonymous/ComfyUI_examples/blob/master/controlnet/README.md"
+  },
+  {
+    "id": "ipadapter",
+    "title": "ComfyUI IP-Adapter examples",
+    "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/site/knowledge/concepts/ip-adapter.md"
+  },
+  {
+    "id": "inpaint",
+    "title": "ComfyUI masked editing",
+    "url": "https://github.com/comfyanonymous/ComfyUI_examples/blob/master/inpaint/README.md"
+  },
+  {
+    "id": "wan",
+    "title": "Wan2.1 checkpoints and methods",
+    "url": "https://github.com/Wan-Video/Wan2.1"
+  },
+  {
+    "id": "wan-animate",
+    "title": "Wan-Animate-2",
+    "url": "https://github.com/Wan-Video/Wan-Animate-2"
+  },
+  {
+    "id": "cogtrain",
+    "title": "CogVideoX adapter training",
+    "url": "https://github.com/huggingface/diffusers/blob/main/docs/source/en/training/cogvideox.md"
+  },
+  {
+    "id": "demucs",
+    "title": "Demucs source separation",
+    "url": "https://github.com/facebookresearch/demucs"
+  },
+  {
+    "id": "flamingo",
+    "title": "Audio Flamingo",
+    "url": "https://github.com/nvidia/audio-flamingo"
+  },
+  {
+    "id": "stableaudio",
+    "title": "Stable Audio 3",
+    "url": "https://github.com/Stability-AI/stable-audio-3"
+  },
+  {
+    "id": "continuation",
+    "title": "ComfyUI continuation request",
+    "url": "https://github.com/Comfy-Org/ComfyUI/issues/14342"
+  },
+  {
+    "id": "splat",
+    "title": "Original Gaussian splatting implementation",
+    "url": "https://github.com/graphdeco-inria/gaussian-splatting"
+  },
+  {
+    "id": "quad",
+    "title": "QuadriFlow",
+    "url": "https://github.com/hjwdzh/QuadriFlow"
+  },
+  {
+    "id": "unirig",
+    "title": "UniRig",
+    "url": "https://github.com/VAST-AI-Research/UniRig"
+  },
+  {
+    "id": "hairdeck",
+    "title": "HairDeck",
+    "url": "https://github.com/jeakyungc/hairdeck"
+  },
+  {
+    "id": "prefix",
+    "title": "vLLM automatic prefix caching",
+    "url": "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+  },
+  {
+    "id": "specdecode",
+    "title": "vLLM speculative decoding",
+    "url": "https://docs.vllm.ai/en/latest/features/speculative_decoding/"
+  },
+  {
+    "id": "expert",
+    "title": "vLLM expert parallelism",
+    "url": "https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/"
+  },
+  {
+    "id": "p2p",
+    "title": "Linux PCI peer-to-peer DMA",
+    "url": "https://docs.kernel.org/driver-api/pci/p2pdma.html"
+  },
+  {
+    "id": "skillopt",
+    "title": "SkillOpt",
+    "url": "https://microsoft.github.io/SkillOpt/"
+  },
+  {
+    "id": "envopt",
+    "title": "EnvOpt",
+    "url": "https://microsoft.github.io/EnvOpt/"
+  },
+  {
+    "id": "otel",
+    "title": "OpenTelemetry GenAI attributes",
+    "url": "https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/"
+  },
+  {
+    "id": "lean",
+    "title": "Lean language reference",
+    "url": "https://lean-lang.org/doc/reference/latest"
+  },
+  {
+    "id": "fscheck",
+    "title": "FsCheck stateful testing",
+    "url": "https://fscheck.github.io/FsCheck/StatefulTesting"
+  },
+  {
+    "id": "peft",
+    "title": "PEFT adapters",
+    "url": "https://huggingface.co/docs/transformers/en/peft"
+  },
+  {
+    "id": "godot",
+    "title": "Godot 3D import",
+    "url": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/index.html"
+  },
+  {
+    "id": "gltf",
+    "title": "three.js GLTFLoader",
+    "url": "https://threejs.org/docs/pages/GLTFLoader.html"
   }
 ]
