@@ -1629,5 +1629,75 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "formal-07",
+    "title": "Automated invariant verification",
+    "reviewed_on": "2026-12-06",
+    "summary": "For an inventory reservation service, write down what must be conserved and which transitions can change it. An inductive proof needs three checks: the initial state satisfies the proposed invariant, every allowed step preserves it, and the invariant implies the safety requirement. A failed preservation step can start from an unreachable state: strengthen the hypothesis before treating it as a product defect. For regression, keep a valid model and a deliberately broken transition, record the scope and verifier version, and replay a reachable failure against the implementation when a trace adapter exists. The related TLA+ lane compares TLC, Apalache and WarpSpec for supplied models.",
+    "tools": [
+      {
+        "id": "daikon",
+        "name": "Daikon",
+        "kind": "research-method",
+        "url": "https://plse.cs.washington.edu/daikon/",
+        "source": "https://plse.cs.washington.edu/daikon/",
+        "purpose": "Infers candidate relationships from observed program values. For example, it can suggest an inventory total that stayed constant across a test suite.",
+        "scope": "The released dynamic detector reports likely invariants. Unvisited states and biased tests can make accidental relationships look universal. Pass promising candidates to an independent checker.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "nuxmv",
+        "name": "nuXmv",
+        "kind": "verifier",
+        "url": "https://nuxmv.fbk.eu/features.html",
+        "source": "https://nuxmv.fbk.eu/features.html",
+        "purpose": "Checks a supplied safety property over an encoded transition system. IC3-style engines can learn clauses that exclude unreachable states and strengthen the property into an inductive argument.",
+        "scope": "Select an engine compatible with the model and its data types. A completed safety proof covers the encoded initial states and transitions. A bounded run with no violation or an inconclusive solver result carries a weaker conclusion.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "dafny",
+        "name": "Dafny",
+        "kind": "verifier",
+        "url": "https://dafny.org/dafny/OnlineTutorial/guide",
+        "source": "https://dafny.org/dafny/OnlineTutorial/guide",
+        "purpose": "Checks annotated program code against contracts and loop invariants. The verifier checks the invariant on loop entry and after an arbitrary iteration satisfying the guard.",
+        "scope": "Useful for gating changes to verified source. A failed proof obligation can indicate a missing invariant, an overly weak contract or a real defect. It need not describe an executable failing input.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "boogie",
+        "name": "Boogie",
+        "kind": "verifier",
+        "url": "https://boogie-docs.readthedocs.io/en/latest/About/",
+        "source": "https://boogie-docs.readthedocs.io/en/latest/About/",
+        "purpose": "Provides an intermediate verification language for front ends. Encoded procedures, assumptions and assertions become verification conditions for an automated prover.",
+        "scope": "Useful when maintaining a translation or verification backend. A successful check depends on faithful encoding, sound assumptions and the prover. Inconsistent assumptions can make obligations vacuously true.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "alloy",
+        "name": "Alloy Analyzer",
+        "kind": "verifier",
+        "url": "https://alloytools.org/tutorials/online/maintext-FS-1.html",
+        "source": "https://alloytools.org/tutorials/online/maintext-FS-1.html",
+        "purpose": "Searches for a relational instance satisfying the model facts and violating an assertion. A small witness can expose two reservations claiming the same item.",
+        "scope": "For bounded analysis record the signature scopes and integer bit width. No counterexample establishes the assertion only within the searched scope. A relational witness may be a single configuration rather than a sequence of program calls.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "spin",
+        "name": "SPIN",
+        "kind": "verifier",
+        "url": "https://spinroot.com/spin/Man/Manual.html",
+        "source": "https://spinroot.com/spin/Man/Manual.html",
+        "purpose": "Checks Promela process models and assertions across interleavings. A violation can produce an error trail that replays the modeled execution.",
+        "scope": "Keep the trail with the exact model and search settings. Exhaustive finite-state search and approximate bitstate search have different coverage. Replaying a model trail against deployed code requires a mapping of modeled steps to implementation events.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

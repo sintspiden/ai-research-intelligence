@@ -1622,12 +1622,14 @@
     "related_capabilities": [
       "verification"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "formal-02"
+    ],
     "question": "Can a controlled evaluation seed a conservation violation and require a counterexample without rejecting the valid model?",
     "promotion": "Seed a conservation violation and require a counterexample without rejecting the valid model.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "TLC can check invariants of a bounded model. Detecting an injected conservation violation remains the proposed domain test.",
+    "assessed": "2026-12-06",
+    "state": "For an inventory reservation service, write down what must be conserved and which transitions can change it. An inductive proof needs three checks: the initial state satisfies the proposed invariant, every allowed step preserves it, and the invariant implies the safety requirement. A failed preservation step can start from an unreachable state: strengthen the hypothesis before treating it as a product defect. For regression, keep a valid model and a deliberately broken transition, record the scope and verifier version, and replay a reachable failure against the implementation when a trace adapter exists. The related TLA+ lane compares TLC, Apalache and WarpSpec for supplied models.",
     "sources": [
       "nl-tla",
       "tla"
