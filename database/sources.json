@@ -355,5 +355,20 @@
     "id": "sdg-agent",
     "title": "OpenThoughts-Agent study",
     "url": "https://arxiv.org/abs/2606.24855"
+  },
+  {
+    "id": "fork-flush",
+    "title": "Fork-and-Flush experiments and ablations (§§4–5)",
+    "url": "https://arxiv.org/html/2610.07447v1"
+  },
+  {
+    "id": "shopify-autoresearch",
+    "title": "Shopify engineering experiments",
+    "url": "https://shopify.engineering/autoresearch"
+  },
+  {
+    "id": "auto-bench",
+    "title": "Autoresearch-Bench: held-out evaluation",
+    "url": "https://www.autoresearch-bench.com/"
   }
 ]

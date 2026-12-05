@@ -8,6 +8,7 @@ from capabilities import date, fields, indexed, refs, require
 
 FILE = "database/landscapes.json"
 SECTIONS = (
+    ("Ranked experiment harnesses · by use case", ("experiment-harness",)),
     ("Generate examples", ("generator", "teacher-filter")),
     ("Verify and curate", ("curation",)),
     ("Package traces or executable tasks", ("dataset", "packaging")),
@@ -51,7 +52,7 @@ def load(root, approved, lanes):
             fields(event,"title change")
             date(event["date"])
             require(event["kind"] in EVENT_TYPES and event["date"]<=entry["reviewed_on"], "Invalid landscape milestone kind or date")
-            refs(event["tools"], tools, "landscape milestone tool")
+            refs(event["tools"], tools, "landscape milestone tool", True)
             safe_url(event["source"])
         entries[lane] = (entry, tools, events)
     return entries

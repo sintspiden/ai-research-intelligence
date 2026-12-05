@@ -393,5 +393,131 @@
       "training-03"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2411-15114",
+    "date": "2024-11-22",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2411.15114",
+    "title": "RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts",
+    "url": "https://arxiv.org/abs/2411.15114",
+    "summary": "Compares ML research-engineering task scores from agents and human experts under fixed time budgets. The comparison depends on the horizon and task-specific evaluator.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2504-01848",
+    "date": "2025-04-02",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2504.01848",
+    "title": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
+    "url": "https://arxiv.org/abs/2504.01848",
+    "summary": "Grades how well agents reproduce published ML work against replication rubrics. It measures implementation and replication, leaving original discovery a separate question.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2504-08066",
+    "date": "2025-04-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2504.08066",
+    "title": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+    "url": "https://arxiv.org/abs/2504.08066",
+    "summary": "An experiment manager explores a tree of experimental alternatives within a broader research workflow. The reported demonstrations do not establish novelty for arbitrary generated work.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2509-19349",
+    "date": "2025-09-17",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2509.19349",
+    "title": "ShinkaEvolve: Towards Open-Ended And Sample-Efficient Program Evolution",
+    "url": "https://arxiv.org/abs/2509.19349",
+    "summary": "A language model proposes program mutations within an evolutionary search over scored candidates. Candidate selection and population diversity distinguish this approach from resetting a single agent’s conversation.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2511-02864",
+    "date": "2025-11-03",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2511.02864",
+    "title": "Mathematical exploration and discovery at scale",
+    "url": "https://arxiv.org/abs/2511.02864",
+    "summary": "AlphaEvolve searches whole programs across algorithmic tasks with executable evaluators. The paper provides research results; a comparable local implementation or hardware result is unverified.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2602-15112",
+    "date": "2026-02-16",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2602.15112",
+    "title": "ResearchGym: Evaluating Language Model Agents on Real-World AI Research",
+    "url": "https://arxiv.org/abs/2602.15112",
+    "summary": "Agents run end-to-end AI experiments and compare against known references. A high-scoring run provides narrower evidence than consistent success across repeats and tasks.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2610-02588",
+    "date": "2026-10-01",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.02588",
+    "title": "Open-Endedness Bench: Measuring Epistemic Process from Agent Records",
+    "url": "https://arxiv.org/abs/2610.02588",
+    "summary": "Evaluates evidence of research conduct in run logs. A process score cannot independently confirm the validity or reproducibility of a claimed result.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2610-07447",
+    "date": "2026-10-05",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.07447",
+    "title": "Fork-and-Flush: Escaping Idea Basins in Autoresearch Agents",
+    "url": "https://arxiv.org/abs/2610.07447",
+    "summary": "Clearing chat while retaining experiment files and branching from successful work improved normalized task scores at matched token-credit budgets. The production experiments used frontier models; local-model transfer remains open.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "funsearch-nature",
+    "date": "2023-12-14",
+    "date_basis": "journal publication",
+    "date_precision": "day",
+    "date_source": "https://www.nature.com/articles/s41586-023-06924-6",
+    "title": "Mathematical discoveries from program search with large language models",
+    "url": "https://www.nature.com/articles/s41586-023-06924-6",
+    "summary": "FunSearch combines language-model proposals with evolutionary program search and executable scoring. Its mathematical results rely on well-defined evaluators for the problems studied.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "journal article"
   }
 ]

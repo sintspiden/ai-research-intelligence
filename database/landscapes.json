@@ -659,5 +659,66 @@
         ]
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "autoresearch",
+    "title": "Autoresearch",
+    "reviewed_on": "2026-12-05",
+    "summary": "Fork-and-Flush improved the best ideas an agent pursued within a fixed experiment budget. Its mean min–max normalized score was 0.78, versus 0.47 for a single run and 0.54 for the best of four independent runs; it led on 12 of 13 task means. The authors report relative gains of 66% and 44% at matched total token-credit budgets. These scores measure task objectives. Wall-clock speed, scientific novelty and gains with local models remain unestablished.",
+    "tools": [
+      {
+        "id": "karpathy",
+        "name": "1 · karpathy/autoresearch",
+        "kind": "experiment-harness",
+        "url": "https://github.com/karpathy/autoresearch",
+        "purpose": "Best starting point for understanding a minimal loop: one mutable training program, a fixed roughly five-minute budget, validation bits per byte, and keep/revert decisions.",
+        "scope": "March 2026 training experiment harness. The reference training workload and hardware requirements constrain portability.",
+        "source": "https://github.com/karpathy/autoresearch",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "pi-autoresearch",
+        "name": "2 · pi-autoresearch",
+        "kind": "experiment-harness",
+        "url": "https://github.com/davebcn87/pi-autoresearch",
+        "purpose": "Best fit for a bounded engineering metric such as build time. The harness tracks experiments and supports correctness checks alongside the target metric.",
+        "scope": "Shopify describes the engineering workflow on April 15, 2026. Evaluation design and local model quality still determine usefulness.",
+        "source": "https://shopify.engineering/autoresearch",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "shinka",
+        "name": "3 · ShinkaEvolve",
+        "kind": "experiment-harness",
+        "url": "https://github.com/SakanaAI/ShinkaEvolve",
+        "purpose": "Best fit for a search over many scored programs: keep a population and use language-model mutations to propose successors.",
+        "scope": "Different search policy from Fork-and-Flush. A trustworthy executable evaluator is a prerequisite.",
+        "source": "https://arxiv.org/abs/2509.19349",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "engineering-loops",
+        "date": "2026-04-15",
+        "kind": "published-experiment",
+        "title": "Engineering teams apply bounded experiment loops",
+        "change": "Shopify documents keeping experiment logs and evaluating engineering metrics with correctness checks.",
+        "source": "https://shopify.engineering/autoresearch",
+        "tools": [
+          "pi-autoresearch"
+        ]
+      },
+      {
+        "id": "heldout-auto-bench",
+        "date": "2026-09-01",
+        "kind": "release",
+        "title": "Autoresearch-Bench introduces held-out grading",
+        "change": "The benchmark separates iterative optimization under a time cap from evaluation on held-out work.",
+        "source": "https://www.autoresearch-bench.com/",
+        "tools": []
+      }
+    ]
   }
 ]

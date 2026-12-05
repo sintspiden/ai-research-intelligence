@@ -3048,5 +3048,58 @@
     "state": null,
     "sources": [],
     "history": []
+  },
+  {
+    "id": "autoresearch",
+    "section": "agentic",
+    "group": "autoresearch-track",
+    "label": "Autoresearch",
+    "role": "research",
+    "origin": "owner-added",
+    "related_capabilities": [
+      "delivery"
+    ],
+    "related_lanes": [
+      "training-01",
+      "training-04"
+    ],
+    "question": "How does experiment search perform under matched budgets?",
+    "promotion": "Confirm the selected result with independent held-out evaluation.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-05",
+    "state": "Fork-and-Flush improved the best ideas an agent pursued within a fixed experiment budget. Its mean min–max normalized score was 0.78, versus 0.47 for a single run and 0.54 for the best of four independent runs; it led on 12 of 13 task means. The authors report relative gains of 66% and 44% at matched total token-credit budgets. These scores measure task objectives. Wall-clock speed, scientific novelty and gains with local models remain unestablished.",
+    "sources": [
+      "fork-flush",
+      "shopify-autoresearch",
+      "auto-bench"
+    ],
+    "history": [],
+    "facets": [
+      {
+        "id": "metrics",
+        "label": "Experiment loops and metrics",
+        "state": "An experiment changes a program or configuration, runs a fixed evaluator and compares the result with a recorded baseline. A build-time improvement is useful only if the build still produces correct output. FunSearch used an executable scorer for program search; later engineering harnesses make the same loop practical with a bounded, repeatable metric."
+      },
+      {
+        "id": "search",
+        "label": "Branching, resets and evolutionary search",
+        "state": "In the paper, four initial runs explored independently. At 33% and 66% of the budget, four fresh-context branches explored from a selected workspace, each for about 6% of the budget. Code and results persisted; chat history was cleared. The top-scoring branch continued. Across 11 ablation tasks, means were 0.45 for serial search, 0.55 for flushing alone, 0.57 for forking alone and 0.71 for both. Function-similarity embeddings suggest that runs plateaued in different regions; they cannot prove why. ShinkaEvolve instead maintains a population of scored programs and mutates candidates."
+      },
+      {
+        "id": "state",
+        "label": "Experiment state and reproducibility",
+        "state": "Each task kept the same agent and harness across comparison arms: GitHub Copilot CLI 1.0.73, GPT-5.6-terra/high on 11 tasks and GPT-5.5/extra-high on two. Some runs lasted up to 107 hours. The intervention changes within-run exploration while preserving the workspace. Model weights stay fixed; across-task memory and EnvOpt-style post-training are separate mechanisms."
+      },
+      {
+        "id": "integrity",
+        "label": "Evaluator integrity and held-out checks",
+        "state": "Practical recommendation: for a benign build-time or inference-configuration trial, keep validation code outside the editable scope. Snapshot code, dependencies, settings and seeds. Record failed trials and reruns alongside winners. Match measured resource budgets, gate on correctness and confirm the selected change on an untouched workload. Serial branches on a shared GPU are an adaptation to test; the paper provides no wall-clock saving for that setup."
+      },
+      {
+        "id": "benchmarks",
+        "label": "Optimization, replication and research conduct",
+        "state": "RE-Bench compares score optimization at fixed time horizons with expert baselines. PaperBench grades reproduction of reported work. ResearchGym compares end-to-end experiments with reference results; a standout run alone cannot establish reliability. The September 2026 Autoresearch-Bench tests iterative metric improvement under a time cap with held-out grading. Open-Endedness Bench grades conduct from logs. These measures answer different questions; none by itself certifies a new discovery."
+      }
+    ]
   }
 ]

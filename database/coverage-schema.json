@@ -5,5 +5,15 @@
     "crosswalk",
     "lanes",
     "papers"
+  ],
+  "owner_added_groups": [
+    {
+      "section": "agentic",
+      "id": "autoresearch-track",
+      "label": "Autoresearch",
+      "lanes": [
+        "autoresearch"
+      ]
+    }
   ]
 }

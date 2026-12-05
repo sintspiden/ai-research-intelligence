@@ -30,7 +30,18 @@ def load(root, approved, records):
     lanes = indexed(data["lanes"])
     papers = indexed(data["papers"])
     caps,sources,events,_ = records
-    require(set(expected)==set(lanes) and len(lanes)==149, "Missing or unexpected original path")
+    require(len(expected)==149, "Original coverage count changed")
+    for addition in data["coverage-schema"].get("owner_added_groups", []):
+        section = next(s for s in sections if s["id"] == addition["section"])
+        require(all(g["id"] != addition["id"] for s in sections for g in s["groups"]), "Duplicate expansion group")
+        labels = []
+        for lane_id in addition["lanes"]:
+            lane = lanes[lane_id]
+            require(lane_id not in expected and lane.get("origin") == "owner-added", "Invalid added lane")
+            expected[lane_id] = section["id"], addition["id"], lane["label"]
+            labels.append(lane["label"])
+        section["groups"].append(dict(id=addition["id"], label=addition["label"], items=labels))
+    require(set(expected)==set(lanes), "Missing or unexpected original path")
     for k,l in lanes.items():
         require((l["section"],l["group"],l["label"])==expected[k], "Incorrect crosswalk: "+k)
         fields(l, "question promotion")
@@ -51,9 +62,9 @@ def load(root, approved, records):
         fields(p,"title summary")
         date(p["date"])
         refs(p["lanes"],lanes,"paper topic")
-        require(p["kind"]=="preprint" and p["date_precision"]=="day" and p["date_basis"]=="arXiv v1 submission"
-                and p["url"]==p["date_source"] and urlsplit(p["url"]).netloc=="arxiv.org"
-                and p["url"].startswith("https://arxiv.org/abs/"),"Invalid paper provenance")
+        arxiv = p["kind"]=="preprint" and p["date_basis"]=="arXiv v1 submission" and p["url"].startswith("https://arxiv.org/abs/")
+        journal = p["kind"]=="journal article" and p["date_basis"]=="journal publication" and p["url"].startswith("https://www.nature.com/articles/")
+        require((arxiv or journal) and p["date_precision"]=="day" and p["url"]==p["date_source"], "Invalid paper provenance")
     return sections, lanes, sorted(papers.values(),key=lambda p: (-int(p["date"].replace("-","")),p["id"]))
 
 
@@ -65,7 +76,7 @@ def paper_view(target, label, matches):
     rows = "".join(f'<tr><td><time>{p["date"]}</time></td><td><a rel="noreferrer" href="{esc(p["url"])}">{esc(p["title"])}</a></td><td>{esc(p["summary"])}</td></tr>' for p in matches)
     back = (link("group-"+target[13:], "Back to group") if target.startswith("papers-group-") else
             link("lane-"+target[7:], "Back to topic") if target.startswith("papers-") else link("map","Capability map"))
-    content = ('<table class="papers"><caption>Reviewed preprints · first submission, newest first</caption><thead><tr>'
+    content = ('<table class="papers"><caption>Reviewed papers · first submission or journal publication, newest first</caption><thead><tr>'
                '<th scope="col">Date</th><th scope="col">Paper</th><th scope="col">Summary</th></tr></thead>'
                '<tbody>'+rows+'</tbody></table>') if rows else '<p>No reviewed paper for this topic yet.</p>'
     return f'<section id="{target}"><small>{esc(label)}</small><h2>Research Papers</h2>{content}<p>{back}</p></section>'
@@ -106,7 +117,7 @@ def render(data, records, landscapes):
                 chronology=[(v["date"],v["id"],link("event-"+v["id"],v["date"]+" · "+v["title"])) for v in hist]
                 for p in papers:
                     if k in p["lanes"]:
-                        chronology.append((p["date"],p["id"],link("papers-"+k,p["date"]+" · Preprint: "+p["title"])))
+                        chronology.append((p["date"],p["id"],link("papers-"+k,p["date"]+" · "+p["kind"].capitalize()+": "+p["title"])))
                 citations=' · '.join(f'<a rel="noreferrer" href="{esc(sources[i]["url"])}">{esc(sources[i]["title"])}</a>' for i in l["sources"])
                 related=[link("lane-"+i,lanes[i]["label"]) for i in l["related_lanes"]]+[link("cap-"+i,caps[i]["title"]) for i in l["related_capabilities"]]
                 facets=''
@@ -125,7 +136,7 @@ def render(data, records, landscapes):
                     developments = {}
                     local_nav = link("history-"+k, "Progress history") + " · " + lp
                 pages.append(f'<article id="{target}"><p>{link("map",title)} / {link(grp,label)}</p><h2>{esc(l["label"])}</h2>'
-                             f'<small>{esc(l["role"])} · {esc(l["status"].replace("-"," "))} {esc(l["assessed"] or "")}</small>'
+                             f'<small>{esc("Owner-added scope · research" if l.get("origin")=="owner-added" else l["role"])} · {esc(l["status"].replace("-"," "))} {esc(l["assessed"] or "")}</small>'
                              f'<p>{local_nav}</p><h3>Current landscape</h3><p>{esc(landscape)}</p>'
                              + (f'<p>{citations}</p>' if citations else '') + facets + tool_view
                              + f'<section id="history-{k}"><h3>Progress history</h3>'
@@ -137,7 +148,7 @@ def render(data, records, landscapes):
                 backlog.append(f'<details><summary>{esc(label)} · {len(pending)} pending</summary><ul><li>'+'</li><li>'.join(pending)+'</li></ul></details>')
         tree.append('</details>')
     backed=sum(l["status"]=="scoped-evidence" for l in lanes.values());pending=sum(l["status"]=="not-assessed" for l in lanes.values())
-    coverage=f'149 topics · {backed} with scoped evidence · {pending} awaiting assessment · {149-backed-pending} applicability criteria'
+    coverage=f'149 original topics + {len(lanes)-149} owner-added · {backed} with scoped evidence · {pending} awaiting assessment · {len(lanes)-backed-pending} applicability criteria'
     pages.append('<section id="coverage"><h2>Coverage</h2><p>'+coverage+'</p><p>Evidence coverage counts direct sources for the topic. Target-hardware readiness is assessed separately.</p>'+''.join(backlog)+'</section>')
     maps = ''.join(f'<li>{esc(section)} / {esc(group)} · {link("tools-"+k,label)} · {count} tool records</li>'
                    for section,group,label,k,count in mapped)
