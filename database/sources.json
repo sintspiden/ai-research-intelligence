@@ -445,5 +445,15 @@
     "id": "harness-ext",
     "title": "ext prototype report",
     "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/"
+  },
+  {
+    "id": "memory-langgraph",
+    "title": "LangGraph persistence",
+    "url": "https://github.com/langchain-ai/langgraph"
+  },
+  {
+    "id": "memory-longmemeval",
+    "title": "LongMemEval",
+    "url": "https://github.com/xiaowu0162/LongMemEval"
   }
 ]

@@ -1839,5 +1839,75 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-07",
+    "title": "Persistent memory and retrieval",
+    "reviewed_on": "2026-12-06",
+    "summary": "Choose by the failure you need to recover from. A durable checkpoint resumes an interrupted run. A cross-thread store recalls information for a later task. A temporal record preserves when a fact was true and which conversation supplied it. Test these separately: replay one interrupted turn, then ask about an original fact, its correction and a fact never supplied. Measure retrieval of the supporting turn separately from answer correctness and abstention. Record time until a correction becomes searchable, retrieval latency and per-turn tokens across extraction, embedding, reranking and answer generation.",
+    "tools": [
+      {
+        "id": "langgraph",
+        "name": "LangGraph persistence",
+        "kind": "runtime",
+        "url": "https://github.com/langchain-ai/langgraph",
+        "source": "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "purpose": "Checkpoints save graph state at execution steps under a thread ID. A separate store can hold records across threads under an application-defined namespace such as a user ID.",
+        "scope": "Released library. Choose durable checkpoint and store backends for restart recovery. A checkpoint alone supplies neither cross-thread recall nor semantic search; embedding configuration and namespace isolation belong to the application.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "letta",
+        "name": "Letta",
+        "kind": "runtime",
+        "url": "https://github.com/letta-ai/letta",
+        "source": "https://github.com/letta-ai/letta",
+        "purpose": "Agents can read and edit memory blocks kept in context, and search archival memory beyond that context. This makes the decision to write or recall visible in the agent loop.",
+        "scope": "Released agent platform with self-hosted and hosted options. Persist the server database and identify the actual language-model and embedding endpoints. An agent rewriting a block needs separate provenance if the original statement must remain auditable.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "mem0",
+        "name": "Mem0",
+        "kind": "runtime",
+        "url": "https://github.com/mem0ai/mem0",
+        "source": "https://github.com/mem0ai/mem0",
+        "purpose": "An application can submit turns to a separate memory layer for extraction, update and later retrieval. Compare this path with explicit agent-authored writes, especially when a user corrects an earlier preference.",
+        "scope": "Released open-source library and separate managed service. Upstream documents an OpenAI model default; self-hosting the API does not change the model endpoint. Check the configured vector store, embedder and extraction model independently.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "graphiti",
+        "name": "Graphiti",
+        "kind": "runtime",
+        "url": "https://github.com/getzep/graphiti",
+        "source": "https://github.com/getzep/graphiti",
+        "purpose": "Builds a temporal graph from episodes. Facts carry validity windows and link to their source episodes, so a query can distinguish a superseded claim from its replacement.",
+        "scope": "Released framework requiring graph storage and model services for the selected configuration. A validity window describes when a fact applied. Retention and physical deletion are separate policies. Inspect the cited episode when verifying a correction.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "hindsight",
+        "name": "Hindsight",
+        "kind": "runtime",
+        "url": "https://github.com/hindsightai/hindsight",
+        "source": "https://github.com/hindsightai/hindsight",
+        "purpose": "Separates retaining observations, recalling relevant evidence and reflecting across records. Recall merges retrieval results and reranks candidates before applying a token budget.",
+        "scope": "Released self-hostable service; PostgreSQL with pgvector is a documented storage option. Extraction or reflection, embeddings and the reranker each have resource and provider dependencies. Measure ingestion lag before scoring the first query after an update.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "longmemeval",
+        "name": "LongMemEval",
+        "kind": "domain-suite",
+        "url": "https://github.com/xiaowu0162/LongMemEval",
+        "source": "https://github.com/xiaowu0162/LongMemEval",
+        "purpose": "Released benchmark with multi-session histories, evidence sessions, knowledge updates, temporal questions and abstention cases. Use the same histories and answer budget across candidate systems.",
+        "scope": "Score evidence retrieval and final answers separately. Correct retrieval with a wrong answer implicates a different component than missing the supporting turn. Benchmark scores alone do not establish durability, deletion behavior or production cost.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
