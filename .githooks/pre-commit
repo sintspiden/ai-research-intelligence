@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Build the staged tree, using its exact file bytes and its own builder."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+tree = git("write-tree").strip()
+with tempfile.TemporaryDirectory() as tmp:
+    for record in git("ls-tree", "-rz", tree).split(b"\0"):
+        if not record:
+            continue
+        meta, name = record.split(b"\t", 1)
+        mode, kind, sha = meta.split()
+        if kind != b"blob" or mode not in (b"100644", b"100755"):
+            sys.exit("Unsupported staged file mode: " + os.fsdecode(name))
+        target = Path(tmp, os.fsdecode(name))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(git("cat-file", "blob", sha))
+    subprocess.run([sys.executable, "-I", "viewer/build.py"], cwd=tmp, check=True)
+    subprocess.run([sys.executable, "-I", "viewer/build.py", "--public"], cwd=tmp, check=True)
