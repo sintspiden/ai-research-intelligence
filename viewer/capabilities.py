@@ -120,11 +120,11 @@ def render(records, coverage):
             proof = " · ".join(p for p in [proof, *direct] if p)
             detail.append(f'<section id="{anchor}"><h3>{e(d["title"])}</h3><small>{e(a["status"].replace("-", " "))} · Assessed {a["date"]}</small><dl>'
                           + "".join(f'<dt>{label}</dt><dd>{e(a[key])}</dd>' for key,label in
-                                    (("frontier","Best evidence"),("local","Practical status"),("gap","Remaining gap"),("next","Next proof")))
+                                    (("frontier","Best evidence"),("local","Practical status"),("gap","Remaining gap")))
                           + '</dl>' + (f'<p>Assessment evidence · {proof}</p>' if proof else '') +
                           '<h4>Dimension history</h4>' + ('<ul><li>'+'</li><li>'.join(history)+'</li></ul>' if history else '<p>Not established.</p>') + '</section>')
         lead = assessments[cid, c["dimensions"][0]["id"]]
-        cards.append(f'<div class="card"><h2>{link("cap-"+cid,c["title"])}</h2><p>{e(c["outcome"])}</p><p>{e(lead["frontier"])}</p><p><b>Practical path.</b> {e(lead["local"])}</p><p><b>Next proof.</b> {e(lead["next"])}</p><small>Assessed {max(assessments[cid,d["id"]]["date"] for d in c["dimensions"])}</small><ul>{"".join(overview)}</ul></div>')
+        cards.append(f'<div class="card"><h2>{link("cap-"+cid,c["title"])}</h2><p>{e(c["outcome"])}</p><p>{e(lead["frontier"])}</p><p><b>Practical path.</b> {e(lead["local"])}</p><small>Assessed {max(assessments[cid,d["id"]]["date"] for d in c["dimensions"])}</small><ul>{"".join(overview)}</ul></div>')
         history = [ev for ev in chronological if ev["capability"] == cid]
         rows = []
         for ev in history:

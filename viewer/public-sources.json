@@ -16,5 +16,6 @@
   "database/lanes.json": "8f0d134ff292bb455057855b7ba0f935f77184583d44cc2cc524a5d6c321d593",
   "database/coverage-schema.json": "a556ce68a663a1b807055edeb2ecf4d7c70aa023895cf8deca5c9e1afa4a3957",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
-  "database/papers.json": "d5fab7ac0efac0755804d4bdec00bc1a6dd71d1ecb0fa47e6d7e2ab2a1be97f7"
+  "database/papers.json": "d5fab7ac0efac0755804d4bdec00bc1a6dd71d1ecb0fa47e6d7e2ab2a1be97f7",
+  "database/landscapes.json": "8c8fea89abd634f63c7bc0f130b160303ce312658c2d795d803a980dd94163dd"
 }

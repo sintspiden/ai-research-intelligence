@@ -23,8 +23,9 @@ function selectDocument(scroll) {
   const archive = Boolean(target.closest("#briefings"));
   byId("database").hidden = archive;
   byId("briefings").hidden = !archive;
+  const enclosingLane = target.closest("article[id^='lane-']");
   for (const a of document.querySelectorAll("#topics a[href^='#']")) {
-    const active = a.hash === "#" + target.id || (archive && a.hash === "#briefings")
+    const active = a.hash === "#" + target.id || (enclosingLane && a.hash === "#" + enclosingLane.id) || (archive && a.hash === "#briefings")
       || (target.id.startsWith("papers-") && a.hash === "#lane-" + target.id.slice(7));
     a.setAttribute("aria-current", active ? "location" : "false");
   }
@@ -81,7 +82,7 @@ function searchTopics() {
   for (const leaf of leaves) {
     const group = leaf.closest("[data-group]");
     const section = leaf.closest("[data-section]");
-    const text = [leaf.textContent, group.firstElementChild.textContent, section.firstElementChild.textContent].join(" ").toLowerCase();
+    const text = [leaf.textContent, leaf.dataset.landscapeTerms || "", group.firstElementChild.textContent, section.firstElementChild.textContent].join(" ").toLowerCase();
     leaf.hidden = !q.split(/\s+/).every(word => text.includes(word));
     if (!leaf.hidden) hits++;
   }

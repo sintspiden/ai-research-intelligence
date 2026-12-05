@@ -120,6 +120,7 @@ def build(public=False):
     sys.path.insert(0, str(HERE))
     import capabilities
     import coverage as topic_coverage
+    import landscape_map
     paths = list(ROOT.glob("*.md"))
     for section in SECTIONS:
         paths.extend((ROOT / section).rglob("*.md"))
@@ -159,7 +160,8 @@ def build(public=False):
         raise ValueError(f"Missing internal anchors: {targets - ids}")
     records = capabilities.load(ROOT, approved if public else None)
     coverage_data = topic_coverage.load(ROOT, approved if public else None, records)
-    topic_menu, capability_map = capabilities.render(records, topic_coverage.render(coverage_data, records))
+    landscapes = landscape_map.load(ROOT, approved if public else None, coverage_data[1])
+    topic_menu, capability_map = capabilities.render(records, topic_coverage.render(coverage_data, records, landscapes))
     css = (HERE / "reader.css").read_text()
     js = (HERE / "reader.js").read_text()
     digest = base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()
@@ -170,7 +172,7 @@ def build(public=False):
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Research intelligence</title><style>{css}</style></head><body data-latest="{key(latest)}">
-<header><b>Research intelligence</b><div><a href="#map">Capability map</a> · <a href="#changes">History</a> · <a href="#briefings">Briefing archive</a></div></header>
+<header><b>Research intelligence</b><div><a href="#map">Capability map</a> · <a href="#tools-index">Tools &amp; ecosystems</a> · <a href="#changes">History</a> · <a href="#briefings">Briefing archive</a></div></header>
 <div class="layout">{topic_menu}<div class="content"><div class="map" id="database">{capability_map}</div>
 <main id="briefings" hidden><aside><h2>Briefing archive</h2><label>Search<input id="query" type="search" placeholder="Search all research"></label>
 <div class="filters"><label>Topic<select id="topic"><option value="">All topics</option>{options}</select></label>

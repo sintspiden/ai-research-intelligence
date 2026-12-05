@@ -40,3 +40,9 @@ for paper in sorted(read("papers"), key=lambda p: p["date"], reverse=True):
 ```
 
 For scheduled research, select a small number of pending lanes or dated assessments with material new evidence. Update the exact lane and its direct sources, append genuinely dated events or corrections, tag reviewed papers once, and refresh only changed public manifest hashes. Leave other lanes and their dates intact. A build validates the complete crosswalk, direct references, dates and reviewed hashes before publication.
+
+### Tool landscapes (additive schema v1)
+
+`landscapes.json` is an additive table keyed by `lane_id` in `lanes.json`. Each row contains a current summary, reviewed tool records, and dated milestone records. Tool IDs are stable within a lane; each milestone lists its tool IDs. Tool kinds distinguish discovery, runtime/evaluation, training, and research methods. The reviewed dates, evidence links, and narrow `scope` field matter: an integration does not establish a speed or quality improvement. The viewer joins existing papers and direct evidence without changing their identifiers. Old question/promotion fields remain readable by v1 consumers but are not a public editorial requirement.
+
+Read-only lookup: load this file, filter on `lane_id == "training-01"`, then sort `milestones` by `date` descending. Resolve each milestone's `tools` through the matching row's `tools[].id`. The file contains data only; reading it has no side effects.

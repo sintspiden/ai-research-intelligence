@@ -70,3 +70,6 @@ pre { background:#e9ede6; padding:1rem }
 .papers th:nth-child(2) { width:33% }
 .papers td { overflow-wrap:anywhere }
 @media(max-width:720px) { .papers th:first-child { width:5.3rem } .papers td,.papers th { padding:.35rem .2rem } }
+
+.tool-table th small { display:block; font-weight:normal; }
+.milestones p { margin: .35rem 0 .85rem; }

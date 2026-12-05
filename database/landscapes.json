@@ -1,0 +1,499 @@
+[
+  {
+    "schema_version": 1,
+    "lane_id": "training-01",
+    "reviewed_on": "2026-12-05",
+    "title": "Agentic RL environments",
+    "summary": "Open infrastructure increasingly separates reusable tasksets, environment execution and scoring, and the trainer that updates model weights. Named adapters connect some layers; reliable and transferable reward is still task-specific.",
+    "tools": [
+      {
+        "id": "prime-hub",
+        "name": "Prime Intellect Environments Hub",
+        "kind": "catalog",
+        "url": "https://app.primeintellect.ai/dashboard/environments",
+        "purpose": "Purpose-built registry of Verifiers tasksets and environments, with evaluation reports and integration with Prime's training stack.",
+        "scope": "Prefer for native Verifiers packages. Registry access is not a promise of hosted compute.",
+        "source": "https://www.primeintellect.ai/blog/environments",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "hf-rl",
+        "name": "Hugging Face RL Environments",
+        "kind": "catalog",
+        "url": "https://huggingface.co/datasets?other=rl-environment",
+        "purpose": "A filter over versioned Hub dataset repositories tagged as RL environments, with runtime-specific loaders or instructions.",
+        "scope": "Broad discovery across Harbor, Verifiers, OpenEnv and NeMo Gym; tags do not make every package portable.",
+        "source": "https://huggingface.co/blog/rl-environments",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "harbor-hub",
+        "name": "Harbor Hub",
+        "kind": "catalog",
+        "url": "https://hub.harborframework.com/datasets",
+        "purpose": "A registry of versioned Harbor suites, per-task records and leaderboards.",
+        "scope": "Good for pinning one suite/version across comparisons; not a trainer or universal registry.",
+        "source": "https://hub.harborframework.com/datasets",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "rlenvlab",
+        "name": "RL Environments Lab",
+        "kind": "directory",
+        "url": "https://rlenvlab.com/",
+        "purpose": "Independent browsing and comparison of environment ecosystems.",
+        "scope": "Discovery only. Follow original artifacts to verify support and access.",
+        "source": "https://blog.rlenvlab.com/about",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "verifiers",
+        "name": "Verifiers",
+        "kind": "runtime",
+        "url": "https://github.com/PrimeIntellect-ai/verifiers",
+        "purpose": "Python library for reusable tasksets, agent rollouts, reward rules and model evaluation.",
+        "scope": "Native route from Prime Hub; selected Harbor tasksets also have an adapter. It does not update weights by itself.",
+        "source": "https://huggingface.co/blog/rl-environments",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "openenv",
+        "name": "OpenEnv",
+        "kind": "interface",
+        "url": "https://huggingface.co/docs/openenv/index",
+        "purpose": "Serves environments through a common interface for actions, observations and reward; can keep the environment separate from model/training processes.",
+        "scope": "The Harbor adapter can return a real harness's trace, sampled token information and verifier reward; requires a compatible setup.",
+        "source": "https://huggingface.co/docs/openenv/environments/harbor",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "harbor",
+        "name": "Harbor",
+        "kind": "runtime",
+        "url": "https://www.harborframework.com/",
+        "purpose": "Runs sandboxed agent and reference-solution trials against versioned tasks and verifiers.",
+        "scope": "Useful for comparing harnesses under the same task and reward without training weights.",
+        "source": "https://docs.harborframework.com/news",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "nemo-gym",
+        "name": "NeMo Gym",
+        "kind": "runtime",
+        "url": "https://github.com/NVIDIA-NeMo/Gym",
+        "purpose": "Runs agent trials, collects trajectories and grades responses with task-specific reward rules.",
+        "scope": "NeMo RL is a separate training component. A schema-valid response is not necessarily a factually correct one.",
+        "source": "https://huggingface.co/blog/rl-environments",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "fineenvs",
+        "name": "FineEnvs Multi-Harness RL / SmolDataEnvs",
+        "kind": "domain-suite",
+        "url": "https://fineenvs-multi-harness-rl.hf.space/",
+        "purpose": "Published data-analysis environments, rollouts and checkpoints comparing training and evaluation across multiple agent harnesses.",
+        "scope": "Closest reference here for a harness comparison on matched tasks; running an eval is distinct from reproducing the full training job.",
+        "source": "https://fineenvs-multi-harness-rl.hf.space/",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "swe-gym",
+        "name": "SWE-Gym",
+        "kind": "domain-suite",
+        "url": "https://github.com/SWE-Gym/SWE-Gym",
+        "purpose": "Executable Python repo tasks with natural-language issues and tests, for training software-engineering agents.",
+        "scope": "A task suite rather than a general registry. Separate training issues from held-out tests.",
+        "source": "https://arxiv.org/abs/2412.21139",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "appworld",
+        "name": "AppWorld",
+        "kind": "domain-suite",
+        "url": "https://appworld.dev/appworld",
+        "purpose": "A simulated world for agents to use application APIs, with goal-completion evaluation.",
+        "scope": "Useful for tool-use evaluation beyond coding diffs; not a ready-made verdict on real application behavior.",
+        "source": "https://appworld.dev/appworld",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "paint-with-code",
+        "name": "Paint with Code",
+        "kind": "domain-suite",
+        "url": "https://huggingface.co/collections/HuggingEnvs/paint-with-code",
+        "purpose": "A visual artifact generation project using browser-rendered code and visual reward feedback.",
+        "scope": "Useful for comparing creative reward design; not a ready-to-run ComfyUI environment or deterministic image quality verdict.",
+        "source": "https://huggingface.co/collections/HuggingEnvs/paint-with-code",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "prime-rl",
+        "name": "prime-rl",
+        "kind": "trainer",
+        "url": "https://github.com/PrimeIntellect-ai/prime-rl",
+        "purpose": "Training infrastructure with native Prime environment integration.",
+        "scope": "Environment installability does not establish training fit or cost.",
+        "source": "https://www.primeintellect.ai/blog/environments",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "trl",
+        "name": "Hugging Face TRL",
+        "kind": "trainer",
+        "url": "https://huggingface.co/docs/trl/en/openenv",
+        "purpose": "Trainer with documented OpenEnv integration, tying reward-bearing rollouts to weight updates.",
+        "scope": "Choose only once task, reward and rollout path have been qualified separately.",
+        "source": "https://huggingface.co/docs/trl/en/openenv",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "nemo-rl",
+        "name": "NeMo RL",
+        "kind": "trainer",
+        "url": "https://github.com/NVIDIA-NeMo/RL",
+        "purpose": "Post-training framework with a separate integration for NeMo Gym environments.",
+        "scope": "Not interchangeable with NeMo Gym or proof of local hardware fit.",
+        "source": "https://github.com/NVIDIA-NeMo/RL/blob/main/docs/design-docs/nemo-gym-integration.md",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "r2e",
+        "name": "R2E-Gym",
+        "kind": "research-method",
+        "url": "https://github.com/R2E-Gym/R2E-Gym",
+        "purpose": "Builds executable software-engineering environments from repository history, with procedural generation and hybrid verifiers.",
+        "scope": "Scales task construction; repository-derived tests still bound what the result proves.",
+        "source": "https://arxiv.org/abs/2504.07164",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "envopt",
+        "name": "Microsoft EnvOpt",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2611.41901",
+        "purpose": "Uses recurring model failures to build and refine executable training environments.",
+        "scope": "Author results support adaptive construction for the studied suites; not a registry or a general correctness proof.",
+        "source": "https://arxiv.org/abs/2611.41901",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "harbor-record-replay",
+        "date": "2026-12-02",
+        "kind": "release",
+        "title": "Harbor adds persistent trajectory replay",
+        "change": "Records changes to the workspace during a trial so a reviewer can inspect agent actions later. This changes observability, not model accuracy.",
+        "source": "https://docs.harborframework.com/news",
+        "tools": [
+          "harbor"
+        ]
+      },
+      {
+        "id": "envopt-v1",
+        "date": "2026-11-30",
+        "kind": "research",
+        "title": "EnvOpt targets recurring failures with new environments",
+        "change": "Builds executable training tasks from model failure patterns and refreshes them as behavior changes; authors report gains on three tool-use suites versus inconsistent vanilla iterations, not end-to-end software correctness.",
+        "source": "https://arxiv.org/abs/2611.41901",
+        "tools": [
+          "envopt"
+        ]
+      },
+      {
+        "id": "harbor-server",
+        "date": "2026-11-13",
+        "kind": "release",
+        "title": "Harbor separates job control from execution",
+        "change": "Server release adds submit, pause, resume and retry operations for trials. Useful for longer evals; not evidence of better rewards.",
+        "source": "https://docs.harborframework.com/news",
+        "tools": [
+          "harbor"
+        ]
+      },
+      {
+        "id": "hf-rl-env-launch",
+        "date": "2026-09-28",
+        "kind": "distribution",
+        "title": "Hugging Face adds cross-ecosystem discovery",
+        "change": "One dataset category indexes packages from multiple environment frameworks, and the launch demonstrates linked Harbor adapters. It does not impose a common executable format.",
+        "source": "https://huggingface.co/blog/rl-environments",
+        "tools": [
+          "hf-rl",
+          "harbor",
+          "verifiers",
+          "openenv",
+          "nemo-gym"
+        ]
+      },
+      {
+        "id": "fineenvs-release",
+        "date": "2026-09-24",
+        "kind": "published-experiment",
+        "title": "FineEnvs publishes controlled multi-harness experiments",
+        "change": "Releases data-analysis tasks, traces and checkpoints scoped to pinned harnesses, treating the harness as an experimental variable instead of silently comparing different tasks.",
+        "source": "https://fineenvs-multi-harness-rl.hf.space/",
+        "tools": [
+          "fineenvs",
+          "harbor"
+        ]
+      },
+      {
+        "id": "openenv-launch",
+        "date": "2025-10-23",
+        "kind": "interface",
+        "title": "OpenEnv makes the environment a reusable interface",
+        "change": "Defines a separate execution surface rather than putting all interaction logic into a trainer. Adapter coverage remains per runtime.",
+        "source": "https://huggingface.co/blog/openenv",
+        "tools": [
+          "openenv"
+        ]
+      },
+      {
+        "id": "prime-hub-launch",
+        "date": "2025-08-27",
+        "kind": "distribution",
+        "title": "Prime opens a registry for installable environments",
+        "change": "Adds public discovery and sharing of Verifiers environments and links them with evaluations and training infrastructure.",
+        "source": "https://www.primeintellect.ai/blog/environments",
+        "tools": [
+          "prime-hub",
+          "verifiers",
+          "prime-rl"
+        ]
+      },
+      {
+        "id": "r2e-paper",
+        "date": "2025-04-09",
+        "kind": "research",
+        "title": "R2E-Gym scales construction from repository history",
+        "change": "Combines procedural task generation and hybrid verifiers for software-engineering RL, reducing dependence on ready-made issue and test suites; validation remains task-specific.",
+        "source": "https://arxiv.org/abs/2504.07164",
+        "tools": [
+          "r2e"
+        ]
+      },
+      {
+        "id": "swe-gym-paper",
+        "date": "2024-12-30",
+        "kind": "research",
+        "title": "SWE-Gym releases trainable issue/test environments",
+        "change": "Publishes 2,438 executable Python tasks; authors report up to 19 percentage points in resolve rate on held-out SWE-Bench sets in their evaluated conditions.",
+        "source": "https://arxiv.org/abs/2412.21139",
+        "tools": [
+          "swe-gym"
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "runtimes-01",
+    "title": "Local inference engines",
+    "reviewed_on": "2026-12-05",
+    "summary": "Choose by reproducible workload and backend support; a build matrix does not make throughput comparable.",
+    "tools": [
+      {
+        "id": "llama-cpp",
+        "name": "llama.cpp",
+        "kind": "runtime",
+        "url": "https://github.com/ggml-org/llama.cpp",
+        "purpose": "Portable GGUF runtime with CPU, CUDA, HIP and Vulkan paths.",
+        "scope": "Feature coverage differs by backend; use a pinned build.",
+        "source": "https://github.com/ggml-org/llama.cpp/wiki/Feature-matrix",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "strata",
+        "name": "Strata",
+        "kind": "runtime",
+        "url": "https://github.com/Niko1221/Strata",
+        "purpose": "Inference engine with applicable Radeon Linux Qwen4 support in v0.2.26.",
+        "scope": "That release documents cache and draft support, not parity or speed in a matched long run.",
+        "source": "https://github.com/Niko1221/Strata/releases/tag/v0.2.26",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "vllm",
+        "name": "vLLM",
+        "kind": "runtime",
+        "url": "https://docs.vllm.ai/en/latest/",
+        "purpose": "Serving engine with prefix caching and parallel rollout support.",
+        "scope": "Prioritize measured multi-request workloads; prefix caching primarily skips repeated prefill.",
+        "source": "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/",
+        "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "sglang",
+        "name": "SGLang",
+        "kind": "runtime",
+        "url": "https://github.com/sgl-project/sglang",
+        "purpose": "Serving runtime supporting shared prefix caching and a hierarchical KV-cache option.",
+        "scope": "Hierarchy is a distinct feature from numerically compressing an on-device KV cache.",
+        "source": "https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/hicache.mdx",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "formal-01",
+    "title": "Theorem proving",
+    "reviewed_on": "2026-12-05",
+    "summary": "Lean checks a proof against a formal statement. This does not validate translation from informal intent.",
+    "tools": [
+      {
+        "id": "lean",
+        "name": "Lean",
+        "kind": "verifier",
+        "url": "https://lean-lang.org/doc/reference/latest",
+        "purpose": "Proof assistant and programming language with machine-checked theorem proofs.",
+        "scope": "Checks the stated theorem. The intended requirements and downstream implementation need their own conformance evidence.",
+        "source": "https://lean-lang.org/doc/reference/latest",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "formal-02",
+    "title": "TLA+ model checking",
+    "reviewed_on": "2026-12-05",
+    "summary": "TLC explores the reachable states of a specified finite model rather than arbitrary states of a generated program.",
+    "tools": [
+      {
+        "id": "tlc",
+        "name": "TLC",
+        "kind": "verifier",
+        "url": "https://github.com/tlaplus/tlaplus",
+        "purpose": "TLA+ tools include an explicit-state model checker for invariants and temporal properties.",
+        "scope": "A passing model does not establish implementation refinement.",
+        "source": "https://github.com/tlaplus/tlaplus",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "formal-09",
+    "title": "Property-based testing",
+    "reviewed_on": "2026-12-05",
+    "summary": "The useful frontier is executable properties and stateful conformance, rather than a claim of exhaustive verification.",
+    "tools": [
+      {
+        "id": "fscheck",
+        "name": "FsCheck",
+        "kind": "verifier",
+        "url": "https://fscheck.github.io/FsCheck/StatefulTesting",
+        "purpose": "Property-based testing and experimental model-based testing for .NET.",
+        "scope": "Can find counterexamples through generated inputs/commands; a pass is not a proof for unvisited sequences.",
+        "source": "https://fscheck.github.io/FsCheck/StatefulTesting",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "image-07",
+    "title": "Pose and composition control",
+    "reviewed_on": "2026-12-05",
+    "summary": "Spatial conditioning can constrain geometry or pose independently of identity retention.",
+    "tools": [
+      {
+        "id": "comfy-controlnet",
+        "name": "ComfyUI ControlNet workflows",
+        "kind": "workflow",
+        "url": "https://github.com/comfyanonymous/ComfyUI_examples/tree/master/controlnet",
+        "purpose": "Example workflows for spatial control such as poses, edges or depth.",
+        "scope": "Measure pose fidelity and unwanted changes separately; not peak-memory evidence.",
+        "source": "https://github.com/comfyanonymous/ComfyUI_examples/tree/master/controlnet",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "audio-07",
+    "title": "Instrument and vocal separation",
+    "reviewed_on": "2026-12-05",
+    "summary": "Waveform/spectrogram separation offers a public baseline, not a guaranteed clean stem or a current cross-model ranking.",
+    "tools": [
+      {
+        "id": "demucs",
+        "name": "Demucs",
+        "kind": "workflow",
+        "url": "https://github.com/facebookresearch/demucs",
+        "purpose": "Hybrid music stem-separation code and model releases.",
+        "scope": "Original repository is archived; treat as reference with project/variant provenance. Evaluate artifacts and bleed on the target genre.",
+        "source": "https://github.com/facebookresearch/demucs",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "assets-04",
+    "title": "Mesh retopology",
+    "reviewed_on": "2026-12-05",
+    "summary": "Automatic quadrangulation is a usable intermediate, not the same as animation-ready geometry.",
+    "tools": [
+      {
+        "id": "quadriflow",
+        "name": "QuadriFlow",
+        "kind": "workflow",
+        "url": "https://github.com/hjwdzh/QuadriFlow",
+        "purpose": "Produces quad meshes from source surfaces.",
+        "scope": "Does not guarantee animator-preferred edge-loop placement, clean UVs, or deformation quality.",
+        "source": "https://github.com/hjwdzh/QuadriFlow",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "assets-05",
+    "title": "Rigging and animation",
+    "reviewed_on": "2026-12-05",
+    "summary": "Skeleton generation can run independently of mesh construction; deformation and engine import remain separate concerns.",
+    "tools": [
+      {
+        "id": "unirig",
+        "name": "UniRig",
+        "kind": "workflow",
+        "url": "https://github.com/VAST-AI-Research/UniRig",
+        "purpose": "Research system for automatic skeleton rigging.",
+        "scope": "Source implementation does not demonstrate a production-ready result for a new mesh.",
+        "source": "https://github.com/VAST-AI-Research/UniRig",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "assets-06",
+    "title": "Hair generation",
+    "reviewed_on": "2026-12-05",
+    "summary": "HairDeck joins hair cards and animation chains in one stylized-asset method; local practical throughput and engine fidelity are separate.",
+    "tools": [
+      {
+        "id": "hairdeck",
+        "name": "HairDeck",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2610.40599",
+        "purpose": "Author system generates stylized hair cards and spring-bone chains from a single image.",
+        "scope": "The benchmark targets stylized hair; does not establish photoreal output or general GPU fit.",
+        "source": "https://arxiv.org/abs/2610.40599",
+        "reviewed_on": "2026-12-05"
+      }
+    ],
+    "milestones": []
+  }
+]

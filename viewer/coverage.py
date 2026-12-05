@@ -4,6 +4,7 @@ from html import escape as esc
 import json
 from urllib.parse import urlsplit
 from capabilities import date, fields, indexed, refs, require
+import landscape_map
 
 FILES = ("crosswalk", "lanes", "papers", "coverage-schema")
 # Fingerprint of the supplied ordered original paths, independent of lane data.
@@ -70,10 +71,10 @@ def paper_view(target, label, matches):
     return f'<section id="{target}"><small>{esc(label)}</small><h2>Research Papers</h2>{content}<p>{back}</p></section>'
 
 
-def render(data, records):
+def render(data, records, landscapes):
     sections, lanes, papers = data
     caps,sources,events,_ = records
-    pages, tree, backlog = [],[],[]
+    pages, tree, backlog, mapped = [],[],[],[]
     def paper_index(target,label,ids):
         matches = [p for p in papers if set(ids).intersection(p["lanes"])]
         pages.append(paper_view(target,label,matches))
@@ -95,14 +96,17 @@ def render(data, records):
                 l=lanes[k];target="lane-"+k
                 ll=link(target,l["label"]);items.append(ll)
                 if l["status"]=="not-assessed":pending.append(ll)
-                tree.append('<div class="leaf">'+ll+'</div>')
+                have_tools = landscapes.get(k)
+                tool_names = " ".join(t["name"] for t in have_tools[1].values()) if have_tools else ""
+                tree.append(f'<div class="leaf" data-landscape-terms="{esc(tool_names)}">'+ll+'</div>')
+                if have_tools:
+                    mapped.append((title, label, l["label"], k, len(have_tools[1])))
                 lp=paper_index("papers-"+k,l["label"],[k])
                 hist=sorted((events[i] for i in l["history"]),key=lambda v:(v["date"],v["id"]),reverse=True)
-                chronology=[link("event-"+v["id"],v["date"]+" · "+v["title"]) for v in hist]
+                chronology=[(v["date"],v["id"],link("event-"+v["id"],v["date"]+" · "+v["title"])) for v in hist]
                 for p in papers:
                     if k in p["lanes"]:
-                        chronology.append(link("papers-"+k,p["date"]+" · Preprint: "+p["title"]))
-                chronology.sort(reverse=True,key=lambda x:x.split('">',1)[1][:10])
+                        chronology.append((p["date"],p["id"],link("papers-"+k,p["date"]+" · Preprint: "+p["title"])))
                 citations=' · '.join(f'<a rel="noreferrer" href="{esc(sources[i]["url"])}">{esc(sources[i]["title"])}</a>' for i in l["sources"])
                 related=[link("lane-"+i,lanes[i]["label"]) for i in l["related_lanes"]]+[link("cap-"+i,caps[i]["title"]) for i in l["related_capabilities"]]
                 facets=''
@@ -110,12 +114,23 @@ def render(data, records):
                     fid=target+"-"+f["id"]
                     tree.append('<div class="leaf facet">'+link(fid,f["label"])+'</div>')
                     facets+=f'<section id="{fid}"><h3>{esc(f["label"])}</h3><p>{esc(f["state"])}</p></section>'
+                if have_tools:
+                    entry, tools, developments = have_tools
+                    landscape = entry["summary"]
+                    tool_view = landscape_map.tools_html(k, entry, tools)
+                    local_nav = link("tools-"+k, "Tools & ecosystems") + " · " + link("history-"+k, "Progress history") + " · " + lp
+                else:
+                    landscape = l["state"] or "This topic has not been mapped yet."
+                    tool_view = '<p>No reviewed tool landscape for this topic yet.</p>'
+                    developments = {}
+                    local_nav = link("history-"+k, "Progress history") + " · " + lp
                 pages.append(f'<article id="{target}"><p>{link("map",title)} / {link(grp,label)}</p><h2>{esc(l["label"])}</h2>'
                              f'<small>{esc(l["role"])} · {esc(l["status"].replace("-"," "))} {esc(l["assessed"] or "")}</small>'
-                             f'<p>{esc(l["state"] or "Not assessed.")}</p><h3>Research question</h3><p>{esc(l["question"])}</p>'
-                             f'<h3>Next proof</h3><p>{esc(l["promotion"])}</p>{citations}{facets}<h3>Direct history</h3>'
-                             + ('<ul><li>'+'</li><li>'.join(chronology)+'</li></ul>' if chronology else '<p>No dated milestone recorded.</p>')
-                             +f'<p>{lp}</p>'+('<p>Related · '+' · '.join(related)+'</p>' if related else '')+'</article>')
+                             f'<p>{local_nav}</p><h3>Current landscape</h3><p>{esc(landscape)}</p>'
+                             + (f'<p>{citations}</p>' if citations else '') + facets + tool_view
+                             + f'<section id="history-{k}"><h3>Progress history</h3>'
+                             + landscape_map.milestones_html(developments, chronology) + '</section>'
+                             +('<p>Related · '+' · '.join(related)+'</p>' if related else '')+'</article>')
             tree.append('</details>')
             pages.append(f'<section id="{grp}"><small>{esc(title)}</small><h2>{esc(label)}</h2><p>{gp}</p><ul><li>'+'</li><li>'.join(items)+'</li></ul></section>')
             if pending:
@@ -123,5 +138,8 @@ def render(data, records):
         tree.append('</details>')
     backed=sum(l["status"]=="scoped-evidence" for l in lanes.values());pending=sum(l["status"]=="not-assessed" for l in lanes.values())
     coverage=f'149 topics · {backed} with scoped evidence · {pending} awaiting assessment · {149-backed-pending} applicability criteria'
-    pages.append('<section id="coverage"><h2>Coverage and research backlog</h2><p>'+coverage+'</p><p>Evidence coverage counts a direct source for the exact question. Target-hardware readiness is assessed separately.</p>'+''.join(backlog)+'</section>')
+    pages.append('<section id="coverage"><h2>Coverage</h2><p>'+coverage+'</p><p>Evidence coverage counts direct sources for the topic. Target-hardware readiness is assessed separately.</p>'+''.join(backlog)+'</section>')
+    maps = ''.join(f'<li>{esc(section)} / {esc(group)} · {link("tools-"+k,label)} · {count} tool records</li>'
+                   for section,group,label,k,count in mapped)
+    pages.append('<section id="tools-index"><h2>Tools &amp; ecosystems</h2><p>Reviewed tool landscapes. Browse by topic for evidence and milestone history.</p><ul>'+maps+'</ul></section>')
     return ''.join(tree),''.join(pages),coverage
