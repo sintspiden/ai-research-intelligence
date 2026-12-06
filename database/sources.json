@@ -784,5 +784,25 @@
     "id": "prime-staleness",
     "title": "Prime RL · versioned rollout and staleness design",
     "url": "https://github.com/PrimeIntellect-ai/prime-rl/blob/1d67a81c959d197d376b9567b54de4ddc6288ac6/docs/algorithms.md"
+  },
+  {
+    "id": "selfplay-az",
+    "title": "Absolute Zero · proposer and solver record",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-training-04-absolute-zero"
+  },
+  {
+    "id": "selfplay-team-credit",
+    "title": "Collective rewards · shared outcomes and executor credit",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#lane-multi-agent-systems-collective-rewards"
+  },
+  {
+    "id": "selfplay-openspiel",
+    "title": "OpenSpiel · author repository",
+    "url": "https://github.com/google-deepmind/open_spiel"
+  },
+  {
+    "id": "selfplay-spin-fine-tuning",
+    "title": "SPIN · self-play fine-tuning · author repository",
+    "url": "https://github.com/uclaml/SPIN"
   }
 ]

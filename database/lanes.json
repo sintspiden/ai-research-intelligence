@@ -2107,14 +2107,39 @@
     "label": "Self-play and automated capability improvement",
     "role": "research",
     "related_capabilities": [],
-    "related_lanes": [],
+    "related_lanes": [
+      "training-04",
+      "training-02",
+      "training-07"
+    ],
     "question": "Can a controlled evaluation test gains against independent opponents or held-out tasks to detect self-play overfitting?",
     "promotion": "Test gains against independent opponents or held-out tasks to detect self-play overfitting.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
-    "history": []
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "Self-play changes where training examples come from. In a game, the learner faces another policy and the rules determine the result. SPIN pairs fixed demonstrations with answers sampled from an earlier model. Absolute Zero generates new reasoning tasks and checks proposed answers through program execution. Progress against a changing opponent or task generator alone leaves general capability improvement unestablished.",
+    "sources": [
+      "selfplay-az",
+      "selfplay-openspiel",
+      "selfplay-spin-fine-tuning"
+    ],
+    "history": [],
+    "facets": [
+      {
+        "id": "proposer-solver",
+        "label": "Proposer and solver",
+        "state": "Absolute Zero uses one model in two roles. The proposer creates small program-reasoning problems and receives a learnability signal; the solver predicts answers checked by execution. A fixed external math or coding suite tests whether gains extend beyond the generated problems. Shared team rewards and graph-conditioned credit answer a separate question: which participant receives credit for a joint result?",
+        "source_ids": [
+          "selfplay-az",
+          "selfplay-team-credit",
+          "dagent-credit-record"
+        ]
+      },
+      {
+        "id": "held-out",
+        "label": "Held-out outcomes across iterations",
+        "state": "In SPIN Table 6, Zephyr-7B-based iterations 1 and 2 both scored 51.2% on BIG-Bench Hard formal fallacies, while the reported MT-Bench average moved from 6.65 to 6.78. The formal-fallacies score is few-shot chain-of-thought accuracy; MT-Bench uses a different scale. A rising aggregate can coexist with unchanged held-out success on a specific task. Report per-task scores, retained skills, sampling cost and the evaluation protocol at each checkpoint."
+      }
+    ]
   },
   {
     "id": "image-01",

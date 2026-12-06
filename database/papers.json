@@ -1110,7 +1110,8 @@
     "summary": "A model proposes tasks whose answers can be checked by executing small programs and learns to solve them. The authors evaluate on separate math and code benchmarks; performance on generated tasks alone would not demonstrate that transfer.",
     "kind": "preprint",
     "lanes": [
-      "training-04"
+      "training-04",
+      "training-09"
     ]
   },
   {
@@ -1195,6 +1196,34 @@
     "kind": "preprint",
     "lanes": [
       "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-1908-09453",
+    "date": "2019-08-26",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/1908.09453",
+    "url": "https://arxiv.org/abs/1908.09453",
+    "title": "OpenSpiel: A Framework for Reinforcement Learning in Games",
+    "summary": "Provides game rules, opponents and research runners. Its AlphaZero example defaults to tic-tac-toe, where two players alternate moves and terminal outcomes provide the learning signal.",
+    "kind": "preprint",
+    "lanes": [
+      "training-09"
+    ]
+  },
+  {
+    "id": "arxiv-2401-01335",
+    "date": "2024-01-02",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2401.01335",
+    "url": "https://arxiv.org/abs/2401.01335",
+    "title": "Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models",
+    "summary": "Each round uses earlier-model answers as alternatives to the original supervised demonstrations. The authors release generation and training scripts, data and iteration checkpoints.",
+    "kind": "preprint",
+    "lanes": [
+      "training-09"
     ]
   }
 ]

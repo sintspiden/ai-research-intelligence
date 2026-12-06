@@ -3023,5 +3023,35 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "training-09",
+    "title": "Self-play and automated capability improvement",
+    "reviewed_on": "2026-12-06",
+    "summary": "Self-play changes where training examples come from. In a game, the learner faces another policy and the rules determine the result. SPIN pairs fixed demonstrations with answers sampled from an earlier model. Absolute Zero generates new reasoning tasks and checks proposed answers through program execution. Progress against a changing opponent or task generator alone leaves general capability improvement unestablished.",
+    "tools": [
+      {
+        "id": "openspiel",
+        "name": "OpenSpiel",
+        "kind": "domain-suite",
+        "url": "https://github.com/google-deepmind/open_spiel",
+        "source": "https://arxiv.org/abs/1908.09453",
+        "purpose": "Provides game rules, opponents and research runners. Its AlphaZero example defaults to tic-tac-toe, where two players alternate moves and terminal outcomes provide the learning signal.",
+        "scope": "Compare policies against a fixed opponent pool and alternate seats. Returns in one ruleset establish game-specific performance; language-model transfer remains unmeasured.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "spin-fine-tuning",
+        "name": "SPIN · self-play fine-tuning",
+        "kind": "trainer",
+        "url": "https://github.com/uclaml/SPIN",
+        "source": "https://arxiv.org/abs/2401.01335",
+        "purpose": "Each round uses earlier-model answers as alternatives to the original supervised demonstrations. The authors release generation and training scripts, data and iteration checkpoints.",
+        "scope": "The demonstrations supply the preferred answers throughout training. Table 4 reports a six-task average of 58.14 for the Zephyr-7B SFT starting point and 63.16 at iteration 3; MMLU moved from 60.92 to 59.99 over the same interval.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
