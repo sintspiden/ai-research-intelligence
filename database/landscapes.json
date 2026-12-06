@@ -919,6 +919,36 @@
         "scope": "Research model and training recipe. The reported experiments use a shared 120B policy; no target-hardware fit or general team advantage has been established.",
         "source": "https://arxiv.org/abs/2611.32539",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "claude-teams",
+        "name": "Claude Code agent teams",
+        "kind": "workflow",
+        "url": "https://code.claude.com/docs/en/agent-teams",
+        "source": "https://code.claude.com/docs/en/sub-agents",
+        "purpose": "A lead coordinates separate sessions through a shared task list. Teammates can send findings directly to one another. Subagents instead report to their caller.",
+        "scope": "Experimental and disabled by default. A successful mailbox write confirms delivery to the inbox. Completion requires a checked result. Team resumption has documented limitations, and each active context consumes tokens.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "a2a",
+        "name": "Agent2Agent (A2A) protocol",
+        "kind": "interface",
+        "url": "https://a2a-protocol.org/latest/specification/",
+        "source": "https://a2a-protocol.org/latest/specification/",
+        "purpose": "Defines how clients and remote agents exchange messages, track task state and return artifacts across process boundaries.",
+        "scope": "Implementers choose task assignment, persistent storage and retry handling. A task status or delivered artifact alone cannot certify a downstream write or its correctness.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "agentradio",
+        "name": "AgentRadio",
+        "kind": "workflow",
+        "url": "https://github.com/Coral-Protocol/AgentRadio",
+        "source": "https://arxiv.org/abs/2607.28430",
+        "purpose": "Threads and background mention notifications let a specialist revise ongoing work in response to another worker’s evidence.",
+        "scope": "Coral Protocol released this research implementation. On SWE-Atlas QnA its authors report 62.1% for four agents versus 32.3% for one. The result combines the team protocol and additional workers; it does not isolate messaging under equal compute.",
+        "reviewed_on": "2026-12-06"
       }
     ],
     "milestones": [

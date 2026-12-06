@@ -846,5 +846,19 @@
       "multi-agent-systems"
     ],
     "summary": "Across 180 configurations, the authors compared single, independent, centralized, decentralized and hybrid systems with standardized tools and token budgets. Centralized coordination helped on a parallelizable workload, while all team variants lost ground on sequential planning."
+  },
+  {
+    "id": "arxiv-2607-28430",
+    "date": "2026-07-30",
+    "title": "AgentRadio: Passive Awareness for Long-Horizon Multi-Agent Collaboration",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2607.28430",
+    "url": "https://arxiv.org/abs/2607.28430",
+    "kind": "preprint",
+    "lanes": [
+      "multi-agent-systems"
+    ],
+    "summary": "Coding agents receive messages while they investigate a repository. Four agents using the authors’ five-phase protocol answered more SWE-Atlas questions correctly than one agent. The comparison leaves the contribution of extra compute unresolved."
   }
 ]
