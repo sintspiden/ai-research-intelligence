@@ -1382,7 +1382,16 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "harness-06",
+      "harness-01",
+      "harness-02",
+      "harness-08",
+      "harness-09",
+      "training-07",
+      "training-03",
+      "training-01"
+    ],
     "question": "Can a controlled evaluation test selective recall across sessions and stale-memory suppression?",
     "promotion": "Test selective recall across sessions and stale-memory suppression.",
     "status": "scoped-evidence",
@@ -1390,7 +1399,9 @@
     "state": "Choose by the failure you need to recover from. A durable checkpoint resumes an interrupted run. A cross-thread store recalls information for a later task. A temporal record preserves when a fact was true and which conversation supplied it. Test these separately: replay one interrupted turn, then ask about an original fact, its correction and a fact never supplied. Measure retrieval of the supporting turn separately from answer correctness and abstention. Record time until a correction becomes searchable, retrieval latency and per-turn tokens across extraction, embedding, reranking and answer generation.",
     "sources": [
       "memory-langgraph",
-      "memory-longmemeval"
+      "memory-longmemeval",
+      "hatchery-analysis",
+      "hatchery-source-check"
     ],
     "history": []
   },

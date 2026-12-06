@@ -1924,9 +1924,54 @@
         "purpose": "Released benchmark with multi-session histories, evidence sessions, knowledge updates, temporal questions and abstention cases. Use the same histories and answer budget across candidate systems.",
         "scope": "Score evidence retrieval and final answers separately. Correct retrieval with a wrong answer implicates a different component than missing the supporting turn. Benchmark scores alone do not establish durability, deletion behavior or production cost.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "tardigrade",
+        "name": "Tardigrade",
+        "kind": "runtime",
+        "url": "https://tardigrade.sh/",
+        "source": "https://tardigrade.sh/docs/concepts/libraries",
+        "purpose": "Persists original events for later session search and inspection.",
+        "scope": "The evaluated sessions index spans conversations. The proposed three-layer memory hierarchy has no end-to-end benchmark.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "clavia-memory-benchmarks",
+        "name": "Clavia agent-memory benchmark runners",
+        "kind": "workflow",
+        "url": "https://github.com/clavia-labs/agent-memory-benchmarks",
+        "source": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+        "purpose": "Compares searchable logs and memory systems across multiple task suites.",
+        "scope": "OpenAI-compatible generation is configurable. Official graders and readers can still depend on hosted services.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "clavia-memory-results",
+        "name": "Clavia agent-memory benchmark results",
+        "kind": "dataset",
+        "url": "https://huggingface.co/datasets/clavia-labs/agent-memory-benchmarks",
+        "source": "https://github.com/clavia-labs/agent-memory-benchmarks",
+        "purpose": "Publishes predictions, trajectories, grades and cost records for inspecting reported outcomes.",
+        "scope": "Reported results retain the original model, grading, tuning and cost-accounting conditions.",
+        "reviewed_on": "2026-12-06"
       }
     ],
-    "milestones": []
+    "milestones": [
+      {
+        "id": "searchable-session-logs",
+        "date": "2026-12-02",
+        "kind": "published-experiment",
+        "title": "Search over original session logs compared with dedicated memory systems",
+        "change": "The authors report 85.7% on 600 DolphinBench tasks for $4.73 and 79.8% on LongMemEval V2 small. Reflection added more reward for some tested models than others. Cost provenance and prompt tuning limit comparisons.",
+        "source": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+        "tools": [
+          "tardigrade",
+          "clavia-memory-benchmarks",
+          "clavia-memory-results",
+          "longmemeval"
+        ]
+      }
+    ]
   },
   {
     "schema_version": 1,

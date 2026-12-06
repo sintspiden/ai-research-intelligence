@@ -510,5 +510,15 @@
     "id": "scaling-agent-systems",
     "title": "Towards a Science of Scaling Agent Systems",
     "url": "https://arxiv.org/abs/2512.08296"
+  },
+  {
+    "id": "hatchery-analysis",
+    "title": "The bitter lesson for agent memory — analysis",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvYWdlbnQtbWVtb3J5Lm1k"
+  },
+  {
+    "id": "hatchery-source-check",
+    "title": "Agent memory — source verification",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvYWdlbnQtbWVtb3J5LXZlcmlmaWNhdGlvbi5tZA"
   }
 ]
