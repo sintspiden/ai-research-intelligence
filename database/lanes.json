@@ -3242,7 +3242,11 @@
       "anthropic-coordination",
       "avalon-rlcr",
       "anthropic-research-eval",
-      "scaling-agent-systems"
+      "scaling-agent-systems",
+      "avalon-weights",
+      "avalon-harness",
+      "dagent-credit-record",
+      "lightning-credit-record"
     ],
     "history": [],
     "facets": [
@@ -3254,7 +3258,7 @@
       {
         "id": "collective-rewards",
         "label": "Collective rewards and learned roles",
-        "state": "General Reasoning trained Avalon-M1-Mini (120B) across 147 environments. A lead and up to eight specialists share a policy, workspace and message board. RLCR applies a common advantage derived from the team outcome to all participants. A deadline rewards division of labor when it improves the result in time. This establishes a joint-training baseline without estimating individual credit."
+        "state": "Who gets credit when a team solves a problem? Avalon-M1 gives every participating agent the same advantage from the team outcome. The lead and specialists share model weights but keep separate contexts. On IMO-ProofBench-Advanced the authors report 23.8% with zero hires and 39.0% with up to eight hires using the same trained checkpoint. This varies the hiring budget at evaluation time; it does not isolate the effect of training with collective rewards. The separate 12-benchmark comparison estimates latency from token generation on the critical path. DAGent instead uses graph position to assign credit to executor rollouts and regularizes the planner for structural compliance. On three research benchmarks, the authors report a 3.0-point average Pass@1 gain for Qwen3-8B over same-budget outcome-only GRPO. That comparison combines both changes. Agent Lightning splits execution traces into training transitions so a trainer can assign credit at individual decisions. A transition label alone cannot establish which decision caused success. For a held-out math or software task, compare the same policy and verifier under equal total compute. Record per-task success, tokens across all workers and measured elapsed time including queues. Disable one credit component at a time and rerun the same tasks."
       },
       {
         "id": "evaluation",

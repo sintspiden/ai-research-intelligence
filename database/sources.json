@@ -520,5 +520,25 @@
     "id": "hatchery-source-check",
     "title": "Agent memory — source verification",
     "url": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvYWdlbnQtbWVtb3J5LXZlcmlmaWNhdGlvbi5tZA"
+  },
+  {
+    "id": "avalon-weights",
+    "title": "Avalon-M1-Mini weights and evaluation settings",
+    "url": "https://huggingface.co/GeneralReasoning/Avalon-M1-Mini"
+  },
+  {
+    "id": "avalon-harness",
+    "title": "Avalon organisation inference harness",
+    "url": "https://github.com/GeneralReasoning/avalon-harness"
+  },
+  {
+    "id": "dagent-credit-record",
+    "title": "DAGent · graph-conditioned executor credit",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-graph-planning-dagent"
+  },
+  {
+    "id": "lightning-credit-record",
+    "title": "Agent Lightning · transition-level training",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-graph-planning-agent-lightning"
   }
 ]

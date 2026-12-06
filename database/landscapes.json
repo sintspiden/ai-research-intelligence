@@ -916,7 +916,7 @@
         "kind": "research-method",
         "url": "https://www.gr.inc/releases/avalon-m1",
         "purpose": "Studies how organizations of agents learn a division of labor and peer review using a shared advantage signal.",
-        "scope": "Research model and training recipe. The reported experiments use a shared 120B policy; no target-hardware fit or general team advantage has been established.",
+        "scope": "The authors publish BF16 weights for Avalon-M1-Mini (120B total, 12B active per token) and an inference harness with hiring, messaging and shared artifacts. The paper describes training across 147 environments. Availability of the complete training data and a reproducible end-to-end training implementation remains unverified.",
         "source": "https://arxiv.org/abs/2611.32539",
         "reviewed_on": "2026-12-06"
       },
