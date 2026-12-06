@@ -1692,12 +1692,16 @@
     "related_capabilities": [
       "verification"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "formal-02",
+      "formal-03",
+      "formal-04"
+    ],
     "question": "Can a controlled evaluation translate a held-out requirement and reject a deliberately weakened executable specification?",
     "promotion": "Translate a held-out requirement and reject a deliberately weakened executable specification.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "Two studies evaluate natural-language specifications with executable checks; implementation conformance remains separate.",
+    "assessed": "2026-12-06",
+    "state": "Start with the behaviors a domain reviewer would accept or reject. “A reservation expires within two ticks” leaves decisions about the trigger, the clock, cancellation and the deadline tick. Label traces for expiry exactly at the deadline, one tick late, and cancellation just before expiry. A parser checks grammar. Agreement with those traces tests selected behaviors. Equivalence to a reference checks two formulas under shared semantics. None of these checks can recover a business rule omitted from both the prose and the reference. TLA+-Bench adds a separate execution check: 403 gold specifications have model-checked configurations, while 897 silver specifications have parsing evidence only. A verdict covers the named properties and configured state space.",
     "sources": [
       "nl-tla",
       "tlabench"

@@ -3183,5 +3183,58 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "formal-05",
+    "title": "Translating requirements into temporal specifications",
+    "summary": "Start with the behaviors a domain reviewer would accept or reject. “A reservation expires within two ticks” leaves decisions about the trigger, the clock, cancellation and the deadline tick. Label traces for expiry exactly at the deadline, one tick late, and cancellation just before expiry. A parser checks grammar. Agreement with those traces tests selected behaviors. Equivalence to a reference checks two formulas under shared semantics. None of these checks can recover a business rule omitted from both the prose and the reference.",
+    "reviewed_on": "2026-12-06",
+    "tools": [
+      {
+        "id": "fret",
+        "name": "NASA FRET / FRETish",
+        "kind": "workflow",
+        "url": "https://github.com/NASA-SW-VnV/fret",
+        "source": "https://ntrs.nasa.gov/citations/20200001989",
+        "purpose": "An author chooses scope, trigger and timing in a restricted grammar. FRET translates that requirement deterministically and shows a diagram, an explanation and interactive simulation.",
+        "scope": "The published semantic proof covers the formalized translation. Simulation lets a domain reviewer compare expected and observed verdicts on chosen traces. Selecting the right clock and predicates remains a requirements decision.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "nl2spec",
+        "name": "nl2spec",
+        "kind": "workflow",
+        "url": "https://github.com/realChrisHahn2/nl2spec",
+        "source": "https://arxiv.org/abs/2303.04864",
+        "purpose": "An open-source web prototype uses a language model to propose a temporal formula from open prose and map subformulas back to phrases. A user can add, edit or delete a mapping.",
+        "scope": "Phrase links expose choices such as whether “after” includes the trigger tick. They are model-generated explanations. Independent labeled traces or a reviewed reference are needed to evaluate the resulting behavior.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "fret-study",
+        "title": "A Compositional Proof Framework for FRETish Requirements",
+        "date": "2022-01-10",
+        "change": "The authors used PVS to prove that the studied FRETish translation preserves the defined meaning of structured requirements in temporal logic. A reviewer still decides whether the structured sentence captures the original request.",
+        "source": "https://arxiv.org/abs/2201.03641",
+        "kind": "research",
+        "tools": [
+          "fret"
+        ]
+      },
+      {
+        "id": "nl2spec-study",
+        "title": "nl2spec: Interactively Translating Unstructured Natural Language to Temporal Logics with Large Language Models",
+        "date": "2023-03-08",
+        "change": "The prototype links phrases in an unrestricted requirement to proposed temporal subformulas. A user can repair individual interpretations and regenerate the formula. The paper evaluates translations on user-study inputs.",
+        "source": "https://arxiv.org/abs/2303.04864",
+        "kind": "research",
+        "tools": [
+          "nl2spec"
+        ]
+      }
+    ]
   }
 ]

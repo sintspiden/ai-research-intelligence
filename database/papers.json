@@ -1281,5 +1281,33 @@
     "lanes": [
       "formal-04"
     ]
+  },
+  {
+    "id": "arxiv-2201-03641",
+    "date": "2022-01-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2201.03641",
+    "url": "https://arxiv.org/abs/2201.03641",
+    "title": "A Compositional Proof Framework for FRETish Requirements",
+    "summary": "The authors used PVS to prove that the studied FRETish translation preserves the defined meaning of structured requirements in temporal logic. A reviewer still decides whether the structured sentence captures the original request.",
+    "kind": "preprint",
+    "lanes": [
+      "formal-05"
+    ]
+  },
+  {
+    "id": "arxiv-2303-04864",
+    "date": "2023-03-08",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2303.04864",
+    "url": "https://arxiv.org/abs/2303.04864",
+    "title": "nl2spec: Interactively Translating Unstructured Natural Language to Temporal Logics with Large Language Models",
+    "summary": "The prototype links phrases in an unrestricted requirement to proposed temporal subformulas. A user can repair individual interpretations and regenerate the formula. The paper evaluates translations on user-study inputs.",
+    "kind": "preprint",
+    "lanes": [
+      "formal-05"
+    ]
   }
 ]
