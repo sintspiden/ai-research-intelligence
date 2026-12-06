@@ -31,5 +31,12 @@
         "graph-planning"
       ]
     }
+  ],
+  "owner_added_lanes": [
+    {
+      "section": "agentic",
+      "group": "training",
+      "id": "weight-space-programming"
+    }
   ]
 }

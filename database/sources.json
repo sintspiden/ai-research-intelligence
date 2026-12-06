@@ -540,5 +540,70 @@
     "id": "lightning-credit-record",
     "title": "Agent Lightning · transition-level training",
     "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-graph-planning-agent-lightning"
+  },
+  {
+    "id": "wsp-sparks",
+    "title": "Sparks · original experiments",
+    "url": "https://rikiyat.github.io/blog/weight-space-programming/"
+  },
+  {
+    "id": "wsp-platos-key",
+    "title": "Plato’s Key · activation swaps",
+    "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
+  },
+  {
+    "id": "wsp-weightcode",
+    "title": "WeightCode · author implementation",
+    "url": "https://github.com/Gen-Verse/WeightCode"
+  },
+  {
+    "id": "wsp-utd",
+    "title": "Platonic Task Arithmetic · author code",
+    "url": "https://github.com/jhpark-ai/Platonic-Task-Arithmetic"
+  },
+  {
+    "id": "wsp-ariadne",
+    "title": "Ariadne · implementation constraints",
+    "url": "https://github.com/apanariello4/merge-and-rebase/blob/main/docs/methods/ariadne.md"
+  },
+  {
+    "id": "wsp-edit-ready",
+    "title": "Edit-Ready Training · author project",
+    "url": "https://viscom.uni-ulm.de/publications/training-vision-models-for-llm-driven-weight-space-programming/"
+  },
+  {
+    "id": "wsp-trajectories",
+    "title": "Edit-Ready Training · public trajectory viewer",
+    "url": "https://huggingface.co/spaces/ropinski/wsp-trajectory-wall"
+  },
+  {
+    "id": "wsp-weightbench",
+    "title": "WeightBench · tasks and scorer",
+    "url": "https://github.com/Aayush-Marasini/WeightBench"
+  },
+  {
+    "id": "wsp-scope",
+    "title": "WSP-Scope · PDF-only project",
+    "url": "https://github.com/WSP-Scope/WSP-Scope-Project"
+  },
+  {
+    "id": "wsp-partial",
+    "title": "Khajavi replication · separate editor and sampling",
+    "url": "https://github.com/MatinKhajavi/Weight-Space-Programming"
+  },
+  {
+    "id": "wsp-openwsp",
+    "title": "OpenWSP · live edit and calibration",
+    "url": "https://github.com/openwsp/openwsp"
+  },
+  {
+    "id": "wsp-discovery",
+    "title": "Awesome Weight-Space Programming · discovery index",
+    "url": "https://github.com/brighterr/awesome-weight-space-programming"
+  },
+  {
+    "id": "wsp-tangent",
+    "title": "NeurIPS 2023 · tangent-space follow-up",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/d28077e5ff52034cd35b4aa15320caea-Paper-Conference.pdf"
   }
 ]

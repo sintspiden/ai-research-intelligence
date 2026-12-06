@@ -860,5 +860,173 @@
       "multi-agent-systems"
     ],
     "summary": "Coding agents receive messages while they investigate a repository. Four agents using the authors’ five-phase protocol answered more SWE-Atlas questions correctly than one agent. The comparison leaves the contribution of extra compute unresolved."
+  },
+  {
+    "id": "arxiv-2106-07682",
+    "date": "2021-06-14",
+    "title": "Revisiting Model Stitching to Compare Neural Representations",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2106.07682",
+    "url": "https://arxiv.org/abs/2106.07682",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "Model stitching learns an interface between parts of two networks and tests the joined model on a task. Compatibility depends on the interface and the chosen task."
+  },
+  {
+    "id": "arxiv-2209-04836",
+    "date": "2022-09-11",
+    "title": "Git Re-Basin: Merging Models modulo Permutation Symmetries",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2209.04836",
+    "url": "https://arxiv.org/abs/2209.04836",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "Git Re-Basin matches hidden-unit permutations before merging independently trained networks. It exploits symmetries within compatible architectures."
+  },
+  {
+    "id": "arxiv-2212-04089",
+    "date": "2022-12-08",
+    "title": "Editing Models with Task Arithmetic",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2212.04089",
+    "url": "https://arxiv.org/abs/2212.04089",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "Subtracting a base checkpoint from a fine-tuned checkpoint gives a task vector. Adding, scaling or subtracting compatible vectors changes task performance."
+  },
+  {
+    "id": "arxiv-2305-12827",
+    "date": "2023-05-22",
+    "title": "Task Arithmetic in the Tangent Space: Improved Editing of Pre-Trained Models",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2305.12827",
+    "url": "https://arxiv.org/abs/2305.12827",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "The NeurIPS follow-up studies task vectors in a linearized network. Its experiments connect task interference with the degree to which changes affect unrelated inputs."
+  },
+  {
+    "id": "arxiv-2301-05062",
+    "date": "2023-01-12",
+    "title": "Tracr: Compiled Transformers as a Laboratory for Interpretability",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2301.05062",
+    "url": "https://arxiv.org/abs/2301.05062",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "Tracr compiles restricted symbolic sequence programs into transformers with known computations. It supplies controlled cases for interpretability; compiling arbitrary learned behavior remains open."
+  },
+  {
+    "id": "arxiv-2602-12952",
+    "date": "2026-02-13",
+    "title": "Transporting Task Vectors across Different Architectures without Training",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2602.12952",
+    "url": "https://arxiv.org/abs/2602.12952",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "Theseus aligns observed intermediate activations and solves for a transported update across different widths. It requires calibration activations from both models."
+  },
+  {
+    "id": "arxiv-2605-28444",
+    "date": "2026-05-27",
+    "title": "Bilinear Coordinate Alignment for Training-Free Task-Vector Transfer",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2605.28444",
+    "url": "https://arxiv.org/abs/2605.28444",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "BiCo aligns both input activations and output gradients using calibration data and a forward-backward pass. It transfers task vectors without updating parameters during calibration."
+  },
+  {
+    "id": "arxiv-2608-16347",
+    "date": "2026-08-17",
+    "title": "Architecture-Dependent Causal Transfer of Activation States Across Large Language Models",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2608.16347",
+    "url": "https://arxiv.org/abs/2608.16347",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "Projected states supported above-chance retrieval for three decoder pairs, yet only Qwen2-0.5B to Phi-3-mini showed a significant causal output effect under the authors’ test."
+  },
+  {
+    "id": "arxiv-2610-00929",
+    "date": "2026-10-01",
+    "title": "Platonic Task Arithmetic",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.00929",
+    "url": "https://arxiv.org/abs/2610.00929",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "Universal Task Descriptors encode functional effects in a common shape. A least-squares last-layer edit or a trained target adapter retained 74–80% of the target-descriptor gain in the tested settings."
+  },
+  {
+    "id": "arxiv-2610-32581",
+    "date": "2026-10-23",
+    "title": "From Parameter Rebasin to Functional Transfer Across Heterogeneous Transformers",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.32581",
+    "url": "https://arxiv.org/abs/2610.32581",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "Ariadne Table 3 reports Qwen2.5 0.5B to 1.5B strict mean IFEval rising from 25.37 to 43.52, versus 32.64 for Theseus and 32.17 for BiCo. GSM8K gained about one point; this pair gives no cross-family guarantee."
+  },
+  {
+    "id": "arxiv-2611-18553",
+    "date": "2026-11-13",
+    "title": "WeightBench: Evaluating Language Models as Weight-Space Programmers",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.18553",
+    "url": "https://arxiv.org/abs/2611.18553",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "WeightBench tests 42 tasks across reading, fixing, writing, detecting impossible edits and data-free compression. Success on small policies coexisted with difficulty patching language models."
+  },
+  {
+    "id": "arxiv-2611-25476",
+    "date": "2026-11-19",
+    "title": "WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.25476",
+    "url": "https://arxiv.org/abs/2611.25476",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "A frozen model writes weight programs. Under matched examples, checks and retention constraints, the authors report ImageNet gains. Rerunning programs on five related ViTs retained gains where copying fixed deltas did poorly. First posted Nov 19 and revised Nov 26."
   }
 ]

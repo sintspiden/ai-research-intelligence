@@ -3347,5 +3347,86 @@
         "state": "Acyclicity permits a topological ordering. Existential success means some admissible execution reaches the goal. Universal validity requires every permitted schedule to preserve preconditions, side effects, resource limits and invariants and reach the goal. For example, labeling two separate cartons may commute. Omitting the edge from filling a carton to sealing it permits a second order that seals it empty, even though fill-then-seal passes. This is an illustrative counterexample."
       }
     ]
+  },
+  {
+    "id": "weight-space-programming",
+    "section": "agentic",
+    "group": "training",
+    "label": "Weight-Space Programming",
+    "origin": "owner-added",
+    "role": "research",
+    "related_capabilities": [],
+    "related_lanes": [
+      "harness-02",
+      "harness-09",
+      "training-06",
+      "training-07",
+      "formal-11",
+      "harness-13",
+      "frontier-07"
+    ],
+    "question": "Which edit preserves the desired behavior on a second checkpoint?",
+    "promotion": "Check target behavior and retention against matched baselines.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "The strongest portability evidence depends on what travels. WeightCode reruns programs on related vision transformers; Ariadne fits an update to paired activations; Plato’s Key transfers a temporary activation. Each requires a different artifact and a different test of retained behavior.",
+    "sources": [
+      "wsp-sparks",
+      "wsp-platos-key",
+      "wsp-weightcode",
+      "wsp-utd",
+      "wsp-ariadne",
+      "wsp-edit-ready",
+      "wsp-trajectories",
+      "wsp-weightbench",
+      "wsp-scope",
+      "wsp-partial",
+      "wsp-openwsp",
+      "wsp-discovery",
+      "wsp-tangent"
+    ],
+    "history": [],
+    "facets": [
+      {
+        "id": "direct",
+        "label": "Direct editing",
+        "state": "Sparks reports Qwen3.5-0.8B MATH-500 rising from 7.9% to 48.1% with matched sampling after 50 forward passes. The edit reduced repetitive reasoning in this checkpoint. Editor, sampling and scoring matter."
+      },
+      {
+        "id": "agent-edits",
+        "label": "Agent-authored editing",
+        "state": "WeightCode uses a frozen editor to write architecture-specific programs. The edited network subsequently runs without the editor. OpenWSP’s independent live edit reached 12.9% on MATH-500; evaluating the authors’ released edit in the same project gave 50.6%."
+      },
+      {
+        "id": "merging",
+        "label": "Merging and task arithmetic",
+        "state": "Task arithmetic combines differences relative to a compatible base. Git Re-Basin first matches permutation-equivalent units. The 2023 tangent-space paper is a separate follow-up to the December 2022 original."
+      },
+      {
+        "id": "alignment",
+        "label": "Representation alignment",
+        "state": "Model stitching tests an interface by running the joined network. Plato’s Key temporarily swapped aligned activations: across 20 pairs, median donor-answer transfer was 41% versus 55% for a recipient self-swap. This experiment leaves the weights unchanged."
+      },
+      {
+        "id": "patches",
+        "label": "Portable patches",
+        "state": "Separate a fixed delta, a program rerun against target weights, and a functional descriptor fitted on the target. Ariadne’s decoder implementation requires pairable calibration token rows and rejects mixture-of-experts decoders. Related dense checkpoints are the demonstrated scope of the cited Qwen comparison."
+      },
+      {
+        "id": "compilation",
+        "label": "Capability compilation",
+        "state": "Prospective design: express the desired behavior as a canonical intermediate representation (IR), then compile a target-specific edit. For a square invertible change of basis shared by inputs and outputs, ΔW_B = T ΔW_A T⁻¹. General layers need separate input and output alignments. Require held-out behavior and retention checks; replacing a repeatedly verified harness intervention is a hypothesis. Tracr establishes a restricted symbolic precedent."
+      },
+      {
+        "id": "edit-ready",
+        "label": "Edit-ready architectures",
+        "state": "Ulm’s authors rehearse closed-form edits during vision-model training and score held-out edit success, side effects and accuracy loss. Their project exposes a trajectory viewer; the publication describes the full testing framework and task release as forthcoming."
+      },
+      {
+        "id": "benchmarks",
+        "label": "Benchmarks",
+        "state": "Record the checkpoint, editable tensor format, editor, calibration passes, decoding settings, target improvement and retained behavior. WeightBench releases tasks and scoring code. WSP-Scope’s default branch contains a project PDF only. Support for editing native quantized deployment formats remains unverified."
+      }
+    ]
   }
 ]

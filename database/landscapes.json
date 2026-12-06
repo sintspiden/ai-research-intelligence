@@ -2692,5 +2692,94 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "lane_id": "weight-space-programming",
+    "schema_version": 1,
+    "title": "Weight-Space Programming",
+    "summary": "The strongest portability evidence depends on what travels. WeightCode reruns programs on related vision transformers; Ariadne fits an update to paired activations; Plato’s Key transfers a temporary activation. Each requires a different artifact and a different test of retained behavior.",
+    "reviewed_on": "2026-12-06",
+    "tools": [
+      {
+        "id": "weightcode",
+        "name": "WeightCode",
+        "kind": "research-method",
+        "url": "https://github.com/Gen-Verse/WeightCode",
+        "source": "https://github.com/Gen-Verse/WeightCode",
+        "purpose": "Generates executable weight-edit programs.",
+        "scope": "Programs operate on specific network structures; cross-ViT evidence concerns rerunning the program.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "utd",
+        "name": "Platonic Task Arithmetic",
+        "kind": "research-method",
+        "url": "https://github.com/jhpark-ai/Platonic-Task-Arithmetic",
+        "source": "https://github.com/jhpark-ai/Platonic-Task-Arithmetic",
+        "purpose": "Encodes functional changes in architecture-independent descriptors.",
+        "scope": "Target realization requires a last-layer solve or adapter optimization.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "ariadne",
+        "name": "Ariadne",
+        "kind": "research-method",
+        "url": "https://github.com/apanariello4/merge-and-rebase/blob/main/docs/methods/ariadne.md",
+        "source": "https://github.com/apanariello4/merge-and-rebase/blob/main/docs/methods/ariadne.md",
+        "purpose": "Fits transferred updates from calibrated model activations.",
+        "scope": "Paired decoder token rows required; MoE decoders unsupported.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "partial",
+        "name": "Khajavi replication",
+        "kind": "workflow",
+        "url": "https://github.com/MatinKhajavi/Weight-Space-Programming",
+        "source": "https://github.com/MatinKhajavi/Weight-Space-Programming",
+        "purpose": "Publishes independent Opus edits and separately rescores the original Astra edit.",
+        "scope": "Uses four MATH-500 samples per problem. Several original suites and the Gemma follow-up were omitted.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "openwsp",
+        "name": "OpenWSP",
+        "kind": "workflow",
+        "url": "https://github.com/openwsp/openwsp",
+        "source": "https://github.com/openwsp/openwsp",
+        "purpose": "Tracks live edit attempts and calibration of released edits.",
+        "scope": "Independent partial replication; substantial gap between newly generated and released edits.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "weightbench",
+        "name": "WeightBench",
+        "kind": "comparison-benchmark",
+        "url": "https://github.com/Aayush-Marasini/WeightBench",
+        "source": "https://github.com/Aayush-Marasini/WeightBench",
+        "purpose": "Provides a task registry, evaluation harness and leaderboard.",
+        "scope": "Compare common tasks and retain the tested model and task-count denominator.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "sparks",
+        "date": "2026-11-02",
+        "title": "Direct edit reduces repetitive reasoning",
+        "change": "Sparks reports Qwen3.5-0.8B MATH-500 rising from 7.9% to 48.1% with matched sampling after 50 forward passes. The edit reduced repetitive reasoning in this checkpoint. Editor, sampling and scoring matter.",
+        "source": "https://rikiyat.github.io/blog/weight-space-programming/",
+        "kind": "published-experiment",
+        "tools": []
+      },
+      {
+        "id": "platos-key",
+        "date": "2026-11-25",
+        "title": "Temporary activation swaps across models",
+        "change": "Model stitching tests an interface by running the joined network. Plato’s Key temporarily swapped aligned activations: across 20 pairs, median donor-answer transfer was 41% versus 55% for a recipient self-swap. This experiment leaves the weights unchanged.",
+        "source": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+        "kind": "published-experiment",
+        "tools": []
+      }
+    ]
   }
 ]

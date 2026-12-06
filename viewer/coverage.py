@@ -41,6 +41,13 @@ def load(root, approved, records):
             expected[lane_id] = section["id"], addition["id"], lane["label"]
             labels.append(lane["label"])
         section["groups"].append(dict(id=addition["id"], label=addition["label"], items=labels))
+    for addition in data["coverage-schema"].get("owner_added_lanes", []):
+        section = next(s for s in sections if s["id"] == addition["section"])
+        group = next(g for g in section["groups"] if g["id"] == addition["group"])
+        lane_id = addition["id"]
+        lane = lanes[lane_id]
+        require(lane_id not in expected and lane.get("origin") == "owner-added", "Invalid added lane")
+        expected[lane_id] = section["id"], group["id"], lane["label"]
     require(set(expected)==set(lanes), "Missing or unexpected original path")
     for k,l in lanes.items():
         require((l["section"],l["group"],l["label"])==expected[k], "Incorrect crosswalk: "+k)
