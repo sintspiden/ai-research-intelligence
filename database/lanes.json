@@ -1720,13 +1720,22 @@
     "related_capabilities": [
       "verification"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "formal-01",
+      "formal-04",
+      "formal-05",
+      "formal-07"
+    ],
     "question": "Can a controlled evaluation check generated implementation traces independently against the source specification?",
     "promotion": "Check generated implementation traces independently against the source specification.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "For a sorting routine, ordered output alone admits an empty result for every input. An independently reviewed contract can also require preservation of every input element and its multiplicity. Freeze that contract before synthesis. Compilation checks language rules, tests exercise particular inputs, and a checked proof covers the encoded claim for all inputs satisfying its preconditions. Full functional correctness also needs an adequate contract and termination where required. The assurance boundary includes the checker, accepted axioms and primitive specifications; deployment adds the compiler and runtime.",
+    "sources": [
+      "synquid-study",
+      "clover-study",
+      "verina-study"
+    ],
     "history": []
   },
   {

@@ -1309,5 +1309,47 @@
     "lanes": [
       "formal-05"
     ]
+  },
+  {
+    "id": "arxiv-1510-08419",
+    "date": "2015-10-28",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/1510.08419",
+    "url": "https://arxiv.org/abs/1510.08419",
+    "title": "Program Synthesis from Polymorphic Refinement Types",
+    "summary": "Synquid searches for recursive programs satisfying a supplied refinement type. The authors synthesized sorting and balanced-tree routines from typed components within the supported refinement logic.",
+    "kind": "preprint",
+    "lanes": [
+      "formal-06"
+    ]
+  },
+  {
+    "id": "arxiv-2310-17807",
+    "date": "2023-10-26",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2310.17807",
+    "url": "https://arxiv.org/abs/2310.17807",
+    "title": "Clover: Closed-Loop Verifiable Code Generation",
+    "summary": "Clover compares Dafny code, annotations and English descriptions. The authors report up to 87% acceptance on correct textbook examples and no false accepts among the incorrect examples tested.",
+    "kind": "preprint",
+    "lanes": [
+      "formal-06"
+    ]
+  },
+  {
+    "id": "arxiv-2505-23135",
+    "date": "2025-05-29",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2505.23135",
+    "url": "https://arxiv.org/abs/2505.23135",
+    "title": "VERINA: Benchmarking Verifiable Code Generation",
+    "summary": "The 189-task Lean collection separates code, contract and proof generation. In v3, every general-purpose model evaluated scored below 4.9% pass@1 on proof generation.",
+    "kind": "preprint",
+    "lanes": [
+      "formal-06"
+    ]
   }
 ]

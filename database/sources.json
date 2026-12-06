@@ -844,5 +844,20 @@
     "id": "robot-report",
     "title": "ROBOT · ontology quality reports",
     "url": "https://robot.obolibrary.org/report.html"
+  },
+  {
+    "id": "synquid-study",
+    "url": "https://arxiv.org/abs/1510.08419",
+    "title": "Program Synthesis from Polymorphic Refinement Types"
+  },
+  {
+    "id": "clover-study",
+    "url": "https://arxiv.org/abs/2310.17807",
+    "title": "Clover: Closed-Loop Verifiable Code Generation"
+  },
+  {
+    "id": "verina-study",
+    "url": "https://arxiv.org/abs/2505.23135",
+    "title": "VERINA: Benchmarking Verifiable Code Generation"
   }
 ]

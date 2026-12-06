@@ -3236,5 +3236,79 @@
         ]
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "formal-06",
+    "title": "Generating implementations against formal contracts",
+    "summary": "For a sorting routine, ordered output alone admits an empty result for every input. An independently reviewed contract can also require preservation of every input element and its multiplicity. Freeze that contract before synthesis. Compilation checks language rules, tests exercise particular inputs, and a checked proof covers the encoded claim for all inputs satisfying its preconditions. Full functional correctness also needs an adequate contract and termination where required. The assurance boundary includes the checker, accepted axioms and primitive specifications; deployment adds the compiler and runtime.",
+    "reviewed_on": "2026-12-06",
+    "tools": [
+      {
+        "id": "synquid",
+        "name": "Synquid",
+        "url": "https://github.com/nadia-polikarpova/synquid",
+        "source": "https://arxiv.org/abs/1510.08419",
+        "kind": "generator",
+        "purpose": "MIT-licensed synthesizer for fixed contracts. The search decomposes the target type and uses refinement checks to rule out unsuitable component combinations.",
+        "scope": "The author supplies the target type, measures and component contracts. Omitting a behavior from the type leaves it unconstrained.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "clover",
+        "name": "Clover / CloverBench",
+        "url": "https://github.com/stanford-centaur/Clover",
+        "source": "https://arxiv.org/abs/2310.17807",
+        "kind": "domain-suite",
+        "purpose": "MIT-licensed checker and example corpus. Dafny checks formal obligations, while model-assisted comparisons examine agreement with descriptions.",
+        "scope": "A mutually consistent trio can share the same misunderstanding. The observed false-accept count applies to the tested cases.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "verina",
+        "name": "VERINA",
+        "url": "https://github.com/sunblaze-ucb/verina",
+        "source": "https://arxiv.org/abs/2505.23135",
+        "kind": "domain-suite",
+        "purpose": "Apache-2.0 repository with Lean tasks, reference implementations, contracts and tests. CodeGen tests behavior on examples, SpecGen evaluates candidate conditions, and ProofGen checks a proof relating code to a contract.",
+        "scope": "Its end-to-end setting starts from prose and generates both code and a specification, yet requires a proof against the reference specification. This prevents a self-authored weak contract from earning verification credit.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "synquid-publication",
+        "date": "2015-10-28",
+        "title": "Program Synthesis from Polymorphic Refinement Types",
+        "source": "https://arxiv.org/abs/1510.08419",
+        "tools": [
+          "synquid"
+        ],
+        "kind": "research",
+        "change": "Synquid searches for recursive programs satisfying a supplied refinement type. The authors synthesized sorting and balanced-tree routines from typed components within the supported refinement logic."
+      },
+      {
+        "id": "clover-publication",
+        "date": "2023-10-26",
+        "title": "Clover: Closed-Loop Verifiable Code Generation",
+        "source": "https://arxiv.org/abs/2310.17807",
+        "tools": [
+          "clover"
+        ],
+        "kind": "research",
+        "change": "Clover compares Dafny code, annotations and English descriptions. The authors report up to 87% acceptance on correct textbook examples and no false accepts among the incorrect examples tested."
+      },
+      {
+        "id": "verina-publication",
+        "date": "2025-05-29",
+        "title": "VERINA: Benchmarking Verifiable Code Generation",
+        "source": "https://arxiv.org/abs/2505.23135",
+        "tools": [
+          "verina"
+        ],
+        "kind": "research",
+        "change": "First preprint of the modular Lean benchmark for implementation, specification and proof generation."
+      }
+    ]
   }
 ]
