@@ -3229,7 +3229,9 @@
     "state": "Two developments answer different engineering questions. Anthropic describes how to organize agents around the dependencies in a task. Avalon-M1 studies whether a team can learn to coordinate when its members share a single reward. Compare either approach with one agent and with independent attempts under a matched budget: useful parallel work must pay for communication, duplicated effort and review.",
     "sources": [
       "anthropic-coordination",
-      "avalon-rlcr"
+      "avalon-rlcr",
+      "anthropic-research-eval",
+      "scaling-agent-systems"
     ],
     "history": [],
     "facets": [
@@ -3246,7 +3248,7 @@
       {
         "id": "evaluation",
         "label": "Coordination gains, cost and latency",
-        "state": "On IMO-ProofBench-Advanced the authors report 23.8% for single-agent execution and 39.0% with up to eight hires. Across 12 benchmarks, average scores were similar at roughly one-third the derived latency of token-matched single-agent execution. Derived latency is a modeled comparison; actual elapsed time, coordination failures and cost on another serving stack remain open."
+        "state": "Compare one agent, independent attempts, and a communicating team on identical unseen tasks with the same model, tools, total token budget and worker limit. Charge the team for messages and synthesis. Charge independent attempts for their selector: predeclare majority vote for checkable answers, or select with a verifier that cannot see the hidden test. Counting any correct attempt gives an oracle upper bound. Score the single submitted answer independently. Record paired wins and losses, shared wrong answers, actual token usage, prices if known, and elapsed time including queues and selection. Google’s scaling study found team performance fell on sequential planning despite gains on some parallel tasks. Avalon-M1 reports 23.8% single-agent versus 39.0% with up to eight hires on IMO-ProofBench-Advanced. Across 12 benchmarks its comparable average score at about one-third the token-matched baseline’s derived latency is a modeled comparison. OrchBench instead simulates assignments on a supplied task graph. See the paper table and dated evaluations for each comparison’s scope."
       }
     ]
   },

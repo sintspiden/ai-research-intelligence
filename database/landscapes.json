@@ -930,6 +930,24 @@
         "change": "The guide connects task dependencies to verifier loops, delegated subtasks, teams, event routing and shared state. It provides design guidance rather than comparative benchmark scores.",
         "source": "https://claude.com/resources/articles/multi-agent-coordination-patterns",
         "tools": []
+      },
+      {
+        "id": "research-eval",
+        "date": "2025-06-13",
+        "kind": "published-experiment",
+        "title": "Breadth-first research with a lead and specialists",
+        "change": "Anthropic reports a 90.2% improvement over a single Opus 4 agent on its internal research evaluation using an Opus 4 lead and Sonnet 4 specialists. Its separate estimate of roughly 15 times ordinary chat token use describes system cost relative to chat. The study does not isolate a fixed-budget coordination benefit.",
+        "source": "https://www.anthropic.com/research/multi-agent-research-system",
+        "tools": []
+      },
+      {
+        "id": "scaling-eval",
+        "date": "2025-12-09",
+        "kind": "published-experiment",
+        "title": "Coordination compared under standardized budgets",
+        "change": "Across four benchmarks and three model families, all team variants scored 39–70% lower on sequential reasoning in the reported comparison. The same architectures behaved differently on parallelizable work. These relative changes concern the sampled tasks and models.",
+        "source": "https://arxiv.org/abs/2512.08296",
+        "tools": []
       }
     ]
   },

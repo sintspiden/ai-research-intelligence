@@ -644,7 +644,8 @@
     "url": "https://arxiv.org/abs/2607.25656",
     "kind": "preprint",
     "lanes": [
-      "graph-planning"
+      "graph-planning",
+      "multi-agent-systems"
     ],
     "summary": "Supplies a DAG and agent/context budgets. The planner assigns work and handoffs. A deterministic simulator measures quality, makespan and tokens. Paper reports r=0.816 against Claude Code execution scores using 1.3% of the tokens and 10.3% of the wall time in that validation. Graph induction and semantic correctness were outside the comparison."
   },
@@ -831,5 +832,19 @@
       "harness-02"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2512-08296",
+    "date": "2025-12-09",
+    "title": "Towards a Science of Scaling Agent Systems",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2512.08296",
+    "url": "https://arxiv.org/abs/2512.08296",
+    "kind": "preprint",
+    "lanes": [
+      "multi-agent-systems"
+    ],
+    "summary": "Across 180 configurations, the authors compared single, independent, centralized, decentralized and hybrid systems with standardized tools and token budgets. Centralized coordination helped on a parallelizable workload, while all team variants lost ground on sequential planning."
   }
 ]
