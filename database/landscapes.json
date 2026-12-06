@@ -290,7 +290,7 @@
     "schema_version": 1,
     "lane_id": "runtimes-01",
     "title": "Local inference engines",
-    "reviewed_on": "2026-12-05",
+    "reviewed_on": "2026-12-06",
     "summary": "Choose by reproducible workload and backend support; a build matrix does not make throughput comparable.",
     "tools": [
       {
@@ -332,6 +332,16 @@
         "scope": "Hierarchy is a distinct feature from numerically compressing an on-device KV cache.",
         "source": "https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/hicache.mdx",
         "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "decodrs",
+        "name": "Decodrs",
+        "kind": "runtime",
+        "url": "https://github.com/lingster/decodrs",
+        "purpose": "Rust GGUF server with hand-written PTX. It requires the NVIDIA driver and runs without CUDA runtime libraries. Its Qwen3.8-Flash-Next GSQ-RCO Q2_0 and Coder ports split one model across two cards. The Inkling-2-Mini UD-Q4_K_XL scheduler can run one replica per RTX 3090. Qwen4-35B-A3B support is provisional (UD-IQ4_XS or NVFP4).",
+        "scope": "For Qwen4 NVFP4 with DFlash2, the author reports 122.1 tokens/s overall over PCIe Gen4 x8 (up to 142.9 on math, 100–112 on plain text). The 13.18 GiB counts GPU weights including the draft. Expert-cache misses read host RAM. Peak VRAM, RTX 5060 Ti performance on Gen3 x4 and occupied 256k Q8 capacity remain unverified. In one OpenCode game run per server, Decodrs took 335 s across 49 requests and generated 44,235 tokens. The llama.cpp run took 588 s across 37 requests and generated 21,509 tokens. Only syntax was checked, so the different workloads leave coding quality and matched speed unresolved.",
+        "source": "https://github.com/lingster/decodrs/blob/4606b8310fb4013035fc9767050d6e68d9fe1b99/README.md",
+        "reviewed_on": "2026-12-06"
       }
     ],
     "milestones": []
