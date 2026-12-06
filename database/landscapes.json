@@ -2459,5 +2459,65 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-01",
+    "title": "Agent harness architecture",
+    "reviewed_on": "2026-12-06",
+    "summary": "Trace one proposed source edit through four boundaries: the controller selects a model, the model requests an edit, the host decides whether to permit it, and an executor performs it in a particular workspace. A transcript can preserve the request and result while the filesystem changes independently. For a reviewable workflow, bind human approval to the proposed revision and verify the resulting diff. A compatible model endpoint establishes connectivity; tool-call fidelity, cancellation and recovery still need separate checks.",
+    "tools": [
+      {
+        "id": "opencode",
+        "name": "OpenCode",
+        "kind": "runtime",
+        "url": "https://github.com/anomalyco/opencode/tree/v2.4.5",
+        "source": "https://github.com/anomalyco/opencode/tree/v2.4.5",
+        "purpose": "A session controller coordinates provider calls and tool requests. Configured permission rules can allow, deny or ask about an operation. Custom provider configuration can point to a compatible model endpoint.",
+        "scope": "Upstream v2.4.5. A permission prompt is a host decision; filesystem and process isolation depend on the executor. Session history supports continuation but cannot roll back a completed edit.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "deepseek-harness",
+        "name": "DeepSeek Harness",
+        "kind": "runtime",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.2.3-alpha.4",
+        "source": "https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.2.3-alpha.4",
+        "purpose": "DeepSeek’s public-preview harness composes services and capabilities as Cordis plugins. The plugin boundary matters when choosing which tools are available to a session.",
+        "scope": "Tagged alpha source. Record the actual plugin set and host privileges when comparing deployments. A common plugin interface alone establishes neither isolated execution nor mandatory human approval.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "pi",
+        "name": "Pi coding agent and agent core",
+        "kind": "runtime",
+        "url": "https://github.com/earendil-works/pi/tree/v1.8.0/packages",
+        "source": "https://github.com/earendil-works/pi/tree/v1.8.0/packages",
+        "purpose": "Separates provider communication, the tool-calling agent loop and the coding frontend into packages. The host chooses tools and extensions; the coding agent maintains a session history.",
+        "scope": "Upstream v1.8.0. A custom provider can connect a compatible endpoint. Review controls and process containment depend on the embedding application and its extensions. Session continuity is distinct from restoring workspace files.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "openhands",
+        "name": "OpenHands Software Agent SDK",
+        "kind": "runtime",
+        "url": "https://github.com/OpenHands/software-agent-sdk/tree/v1.66.0",
+        "source": "https://github.com/OpenHands/software-agent-sdk/tree/v1.66.0",
+        "purpose": "Separates agent configuration and model access from a conversation’s events and workspace. A local or remote workspace determines where tool actions actually run; confirmation policies can interrupt proposed actions for review.",
+        "scope": "Upstream v1.66.0. The application must supply the confirmation policy and handle its decision. Inspect the selected workspace and its containment settings before attributing isolation to the SDK.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "mini-swe-agent",
+        "name": "mini-swe-agent",
+        "kind": "runtime",
+        "url": "https://github.com/SWE-agent/mini-swe-agent/tree/v2.4.6",
+        "source": "https://github.com/SWE-agent/mini-swe-agent/tree/v2.4.6",
+        "purpose": "A compact controller passes a linear message trajectory to the model and receives observations from an environment adapter. Each shell action starts separately; files can persist even though shell variables do not.",
+        "scope": "Upstream v2.4.6 offers local and container environments. Model adapters, execution environment and human review are independent choices. A saved trajectory supports inspection; replaying text does not recreate the workspace.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

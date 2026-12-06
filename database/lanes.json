@@ -1220,13 +1220,15 @@
       "delivery"
     ],
     "related_lanes": [
-      "harness-02"
+      "harness-02",
+      "harness-03",
+      "harness-06"
     ],
     "question": "Can a controlled evaluation replay a fixed workload through documented controller and state boundaries?",
     "promotion": "Replay a fixed workload through documented controller and state boundaries.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "FreeHand studies how harness value depends on model capability; transfer to a local controller needs a matched trial.",
+    "assessed": "2026-12-06",
+    "state": "Trace one proposed source edit through four boundaries: the controller selects a model, the model requests an edit, the host decides whether to permit it, and an executor performs it in a particular workspace. A transcript can preserve the request and result while the filesystem changes independently. For a reviewable workflow, bind human approval to the proposed revision and verify the resulting diff. A compatible model endpoint establishes connectivity; tool-call fidelity, cancellation and recovery still need separate checks.",
     "sources": [
       "freehand"
     ],
