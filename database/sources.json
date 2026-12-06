@@ -744,5 +744,10 @@
     "id": "distillation-steering",
     "title": "Related · small-to-large post-training transfer",
     "url": "https://sintspiden.github.io/ai-research-intelligence/#lane-weight-space-programming-small-to-large-transfer"
+  },
+  {
+    "id": "peft-harness-hub",
+    "title": "Harness Hub · model and harness pairings",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-harness-01-harness-hub"
   }
 ]

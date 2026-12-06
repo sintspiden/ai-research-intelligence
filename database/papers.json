@@ -86,7 +86,7 @@
     "date_source": "https://arxiv.org/abs/2106.09685",
     "title": "LoRA: Low-Rank Adaptation of Large Language Models",
     "url": "https://arxiv.org/abs/2106.09685",
-    "summary": "LoRA freezes model weights and learns small low-rank updates, reducing trainable parameters in language-model experiments. Image adapter quality needs separate evidence.",
+    "summary": "LoRA learns low-rank changes to frozen weights. For GPT-3 175B, the authors report 10,000 times fewer trainable parameters and three times lower GPU memory than full Adam fine-tuning. These factors describe that setup; image adapter quality needs separate evidence.",
     "lanes": [
       "training-06"
     ],
@@ -1125,6 +1125,20 @@
     "kind": "preprint",
     "lanes": [
       "training-05"
+    ]
+  },
+  {
+    "id": "arxiv-2305-14314",
+    "date": "2023-05-23",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2305.14314",
+    "url": "https://arxiv.org/abs/2305.14314",
+    "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+    "summary": "QLoRA combines a frozen 4-bit base, low-rank adapters, double quantization and paged optimizers. The authors fine-tuned a 65B model on one GPU reported as 48 GB. That measurement does not predict peak memory for another sequence length, architecture or backend.",
+    "kind": "preprint",
+    "lanes": [
+      "training-06"
     ]
   }
 ]

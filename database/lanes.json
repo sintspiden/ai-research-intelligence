@@ -1991,16 +1991,30 @@
     "label": "LoRA and parameter-efficient training",
     "role": "research",
     "related_capabilities": [],
-    "related_lanes": [],
+    "related_lanes": [
+      "weight-space-programming",
+      "harness-01",
+      "training-05"
+    ],
     "question": "Can a controlled evaluation report trainable parameters, peak training memory and held-out quality?",
     "promotion": "Report trainable parameters, peak training memory and held-out quality.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "PEFT documents low-rank adapter training. Exact training peak and held-out performance depend on workload.",
+    "assessed": "2026-12-06",
+    "state": "LoRA freezes the base and learns low-rank changes in selected layers. QLoRA stores the frozen base in a training-supported 4-bit format and backpropagates into higher-precision adapters. The base still participates in the forward and backward computation. Optimizer state for trainable parameters, activations and temporary buffers also contribute to peak memory; sequence length and microbatch size matter.",
     "sources": [
-      "peft"
+      "peft",
+      "distillation-trl-record",
+      "distillation-steering",
+      "peft-harness-hub"
     ],
-    "history": []
+    "history": [],
+    "facets": [
+      {
+        "id": "export",
+        "label": "Adapter export and serving",
+        "state": "An adapter checkpoint stores the learned update and its configuration. Record the exact base revision, target modules, rank and tokenizer. Serving requires a compatible runtime and base, or a supported merge followed by conversion. An inference-only GGUF file establishes neither a training kernel nor equivalence after quantization. Compare held-out behavior before and after export."
+      }
+    ]
   },
   {
     "id": "training-07",

@@ -2913,5 +2913,45 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "training-06",
+    "title": "LoRA and parameter-efficient training",
+    "reviewed_on": "2026-12-06",
+    "summary": "LoRA freezes the base and learns low-rank changes in selected layers. QLoRA stores the frozen base in a training-supported 4-bit format and backpropagates into higher-precision adapters. The base still participates in the forward and backward computation. Optimizer state for trainable parameters, activations and temporary buffers also contribute to peak memory; sequence length and microbatch size matter.",
+    "tools": [
+      {
+        "id": "peft",
+        "name": "Hugging Face PEFT",
+        "kind": "trainer",
+        "url": "https://github.com/huggingface/peft",
+        "source": "https://huggingface.co/docs/trl/peft_integration",
+        "purpose": "PEFT selects the trainable adapter parameters. A TRL trainer supplies the objective, examples and optimization loop. The same adapter mechanism can therefore support different training objectives.",
+        "scope": "A smaller trainable parameter count reduces gradient and optimizer storage. Frozen base weights and sequence-dependent activations still need memory. Rank alone cannot predict peak usage or task quality.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "axolotl",
+        "name": "Axolotl",
+        "kind": "trainer",
+        "url": "https://github.com/axolotl-ai-cloud/axolotl",
+        "source": "https://docs.axolotl.ai/docs/support-matrix.html",
+        "purpose": "Configuration-based training recipes expose LoRA, QLoRA and sharded QLoRA. Its support matrix identifies which parallelism and quantization choices can be combined.",
+        "scope": "The reviewed matrix blocks tensor parallelism with LoRA/QLoRA except on native NVFP4 bases. CUDA-specific kernels have device and software requirements. Pin the recipe and release before interpreting a supported combination.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "unsloth",
+        "name": "Unsloth",
+        "kind": "trainer",
+        "url": "https://github.com/unslothai/unsloth",
+        "source": "https://unsloth.ai/docs/get-started/install/amd",
+        "purpose": "Provides optimized model training paths and worked adapter recipes. The AMD guide includes a Qwen3-14B example and documents Radeon and Instinct targets.",
+        "scope": "The reviewed AMD path requires ROCm 6.0 or newer and matching ROCm PyTorch and Triton; the NVIDIA CUDA build and CUDA-only xformers package are different dependencies. A text recipe does not qualify a vision encoder, longer context or arbitrary quantized base.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
