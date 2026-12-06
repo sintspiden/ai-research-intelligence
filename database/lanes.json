@@ -1941,14 +1941,48 @@
     "label": "Distillation",
     "role": "research",
     "related_capabilities": [],
-    "related_lanes": [],
+    "related_lanes": [
+      "training-02",
+      "training-03",
+      "weight-space-programming"
+    ],
     "question": "Can a controlled evaluation measure student quality and inference cost against its teacher and untrained baseline?",
     "promotion": "Measure student quality and inference cost against its teacher and untrained baseline.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
-    "history": []
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "Distillation changes student weights so the student can later answer alone. Sampled teacher answers provide text targets; teacher probabilities also reveal which alternatives the teacher considered. Whose prefix the teacher scores matters: a fixed trace can miss errors the student encounters during its own rollout. Combining predictions at inference still requires the contributing models and produces no trained student.",
+    "sources": [
+      "distillation-sft",
+      "distillation-trl",
+      "distillation-steering"
+    ],
+    "history": [],
+    "facets": [
+      {
+        "id": "sampled-responses",
+        "label": "Sampled teacher responses",
+        "state": "With text-only access, store prompt and teacher response, tokenize with the student’s tokenizer and supervise the response tokens. Student and teacher can use different vocabularies. A sampled answer hides alternative-token probabilities; trace coverage and the quality of the selected answers limit the signal.",
+        "source_ids": [
+          "distillation-sft",
+          "distillation-trl-record"
+        ]
+      },
+      {
+        "id": "student-rollouts",
+        "label": "Student rollouts and teacher scoring",
+        "state": "TRL’s DistillationTrainer generates student completions and compares full teacher and student next-token distributions on those prefixes with a chunked divergence loss. Token positions and vocabulary entries must correspond, or a separate alignment method is needed. Teacher queries on new student prefixes add inference cost. TRL also documents GKDTrainer separately in its experimental namespace.",
+        "source_ids": [
+          "distillation-trl",
+          "distillation-gkd",
+          "distillation-trl-record"
+        ]
+      },
+      {
+        "id": "evaluation",
+        "label": "What the student retains",
+        "state": "Compare the original student, trained student and teacher on held-out math answers and independently tested code. Break out novel task families, errors after student-generated prefixes, and regressions outside the training mix. Report teacher generation and scoring, student sampling and updates, stored traces or logits, and student-only inference cost. Prompt counts alone do not establish matched compute."
+      }
+    ]
   },
   {
     "id": "training-06",

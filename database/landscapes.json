@@ -2883,5 +2883,35 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "training-05",
+    "title": "Distillation",
+    "summary": "Distillation changes student weights so the student can later answer alone. Sampled teacher answers provide text targets; teacher probabilities also reveal which alternatives the teacher considered. Whose prefix the teacher scores matters: a fixed trace can miss errors the student encounters during its own rollout. Combining predictions at inference still requires the contributing models and produces no trained student.",
+    "reviewed_on": "2026-12-06",
+    "tools": [
+      {
+        "id": "distillkit",
+        "name": "Arcee DistillKit",
+        "kind": "trainer",
+        "url": "https://github.com/arcee-ai/DistillKit",
+        "source": "https://github.com/arcee-ai/DistillKit#online-vs-offline-distillation",
+        "purpose": "Matches student predictions to teacher distributions. Online mode computes teacher scores during training. Offline mode captures scores first and reuses them across training runs.",
+        "scope": "Dense cached scores grow with token count and vocabulary size. Sparse top-k targets reduce storage and omit tail information. Online scoring trades cache storage for teacher compute alongside student updates. Online scoring by itself does not imply student-generated prefixes.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "tinker-distillation",
+        "name": "Tinker distillation recipes",
+        "kind": "trainer",
+        "url": "https://tinker-docs.thinkingmachines.ai/cookbook/recipes/distillation/",
+        "source": "https://thinkingmachines.ai/blog/on-policy-distillation/",
+        "purpose": "Hosted training recipes separate fixed teacher demonstrations from teacher feedback on the student’s own generations.",
+        "scope": "In the authors’ math study, on-policy training starting from their 400k-prompt supervised checkpoint reached 70% on AIME 2024 after about 150 additional steps. This includes prior supervised preparation and gives no matched local memory or cost estimate.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

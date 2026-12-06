@@ -719,5 +719,30 @@
     "id": "curriculum-envopt-link",
     "title": "EnvOpt · existing environment construction record",
     "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-training-01-envopt"
+  },
+  {
+    "id": "distillation-sft",
+    "title": "TRL · completion-only supervision",
+    "url": "https://huggingface.co/docs/trl/v1.19.0/en/sft_trainer"
+  },
+  {
+    "id": "distillation-trl",
+    "title": "TRL · DistillationTrainer",
+    "url": "https://huggingface.co/docs/trl/v1.19.0/en/distillation_trainer"
+  },
+  {
+    "id": "distillation-gkd",
+    "title": "TRL · experimental GKDTrainer",
+    "url": "https://huggingface.co/docs/trl/v1.19.0/en/gkd_trainer"
+  },
+  {
+    "id": "distillation-trl-record",
+    "title": "Hugging Face TRL · catalogue record",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-training-01-trl"
+  },
+  {
+    "id": "distillation-steering",
+    "title": "Related · small-to-large post-training transfer",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#lane-weight-space-programming-small-to-large-transfer"
   }
 ]
