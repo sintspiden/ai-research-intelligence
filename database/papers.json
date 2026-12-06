@@ -1225,5 +1225,61 @@
     "lanes": [
       "training-09"
     ]
+  },
+  {
+    "id": "arxiv-2406-07222",
+    "date": "2024-06-11",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2406.07222",
+    "url": "https://arxiv.org/abs/2406.07222",
+    "title": "Reliable Evaluation and Benchmarks for Statement Autoformalization",
+    "summary": "The EMNLP 2025 version compares candidate statements with reviewed references using BEq+. ProofNetVerif supplies 3,752 labeled examples for checking the metric, while RLM25 tests translation on 619 research-level pairs.",
+    "kind": "preprint",
+    "lanes": [
+      "formal-04"
+    ]
+  },
+  {
+    "id": "arxiv-2505-02735",
+    "date": "2025-05-05",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2505.02735",
+    "url": "https://arxiv.org/abs/2505.02735",
+    "title": "FormalMATH: Benchmarking Formal Mathematical Reasoning of Large Language Models",
+    "summary": "Model review and attempts to disprove generated claims filter candidates before expert review. The resulting 5,560 Lean problems measure downstream proving success separately from statement fidelity.",
+    "kind": "preprint",
+    "lanes": [
+      "formal-04"
+    ]
+  },
+  {
+    "id": "arxiv-2606-14867",
+    "date": "2026-06-12",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2606.14867",
+    "url": "https://arxiv.org/abs/2606.14867",
+    "title": "Evaluating the Robustness of Proof Autoformalization in Lean 4",
+    "summary": "Across seven systems, paraphrases changed proof success and local changes to an informal step often disappeared in translation. The October revision tests these effects on miniF2F and MATH-500.",
+    "kind": "preprint",
+    "lanes": [
+      "formal-04"
+    ]
+  },
+  {
+    "id": "arxiv-2611-33165",
+    "date": "2026-10-04",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.33165",
+    "url": "https://arxiv.org/abs/2611.33165",
+    "title": "AutoformBench: A Lean Formalization Benchmark for Advanced Mathematics",
+    "summary": "Mathematicians supplied audited Lean statements for 341 tasks from 24 sources. In the paired Opus 5 ablation, 204/341 tasks succeeded with textbook material and 200/341 without it. Both conditions supplied the target statement.",
+    "kind": "preprint",
+    "lanes": [
+      "formal-04"
+    ]
   }
 ]

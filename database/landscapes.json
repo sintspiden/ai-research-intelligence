@@ -3143,5 +3143,45 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "formal-04",
+    "title": "Mathematical autoformalization",
+    "reviewed_on": "2026-12-06",
+    "summary": "A Lean statement can elaborate even when a translator drops a hypothesis or changes a quantifier. Compare the candidate with an independently reviewed target in both directions: a one-way implication can admit a stronger or weaker claim. Failed automated proof search leaves equivalence unresolved. A reviewer must still compare the reference with the original mathematics. Once the statement is settled, kernel-check its proof under the declared axioms. To assess fidelity to an informal argument, inspect the correspondence between its steps and the formal derivation: a different proof can reach exactly the same conclusion.",
+    "tools": [
+      {
+        "id": "rlmeval",
+        "name": "RLMEval / RLM25",
+        "kind": "domain-suite",
+        "url": "https://github.com/augustepoiroux/RLMEval",
+        "source": "https://aclanthology.org/2025.emnlp-main.907/",
+        "purpose": "Public evaluation code separates generating a statement from completing its proof. ProofNet# corrects undergraduate reference statements. RLM25 draws on six research formalizations.",
+        "scope": "BEq+ checks agreement with a formal reference. Independent review of definitions, domains and hypotheses still determines whether the reference captures the prose.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "formalmath",
+        "name": "FormalMATH",
+        "kind": "domain-suite",
+        "url": "https://sphere-ai-lab.github.io/FormalMATH/",
+        "source": "https://arxiv.org/abs/2505.02735",
+        "purpose": "A human-reviewed Lean problem collection built with statement generation, semantic screening and attempted disproof.",
+        "scope": "The authors retained 72.09% of candidates before manual verification. That fraction measures filter yield. It gives no accuracy estimate for unreviewed statements.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "autoformbench",
+        "name": "AutoformBench",
+        "kind": "domain-suite",
+        "url": "https://github.com/facebookresearch/autoformbench",
+        "source": "https://arxiv.org/html/2611.33165v1",
+        "purpose": "Released Lean workspaces and evaluation code for constructing proofs and missing supporting lemmas around expert-written targets.",
+        "scope": "A checked solution can follow a different route from the supplied argument. The score counts solved formal targets. Assess argument fidelity separately by tracing steps or changing an informal step and examining its translation.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
