@@ -2579,5 +2579,25 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-04",
+    "title": "Multi-agent collaboration and specialization",
+    "reviewed_on": "2026-12-06",
+    "summary": "For a documentation change, let a coordinator own the final response and a specialist propose an edit. Give the specialist a fresh context containing the base revision, allowed files, acceptance criterion and relevant excerpts. Ask it to return a candidate commit, the check it ran, the observed result and any open issue. When a specialist acts as a tool, control returns to the coordinator. A handoff transfers conversation ownership: record who is responsible for the next decision. Neither route grants write or release permission. The host controls those permissions independently.",
+    "tools": [
+      {
+        "id": "git-worktree",
+        "name": "Git linked worktrees",
+        "kind": "workflow",
+        "url": "https://github.com/git/git/blob/v2.50.0/Documentation/git-worktree.adoc",
+        "source": "https://github.com/git/git/blob/v2.50.0/Documentation/git-worktree.adoc",
+        "purpose": "Give each proposed change its own local working directory, HEAD and index. A reviewer can inspect each branch’s diff against the common base before integrating the accepted edits.",
+        "scope": "Git v2.50.0 documentation. Worktrees share repository objects and most refs. They separate checked-out files; filesystem permissions, agent context, process isolation and release credentials remain host responsibilities.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
