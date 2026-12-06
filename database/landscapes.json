@@ -2729,6 +2729,18 @@
         "purpose": "Give each proposed change its own local working directory, HEAD and index. A reviewer can inspect each branch’s diff against the common base before integrating the accepted edits.",
         "scope": "Git v2.50.0 documentation. Worktrees share repository objects and most refs. They separate checked-out files; filesystem permissions, agent context, process isolation and release credentials remain host responsibilities.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "beads",
+        "name": "Beads",
+        "kind": "workflow",
+        "url": "https://github.com/gastownhall/beads",
+        "source": "https://www.yegge.ai/gastown",
+        "reviewed_on": "2026-12-06",
+        "purpose": "A standalone Dolt-backed tracker keeps tasks, dependencies and ownership available across agent handoffs. An agent can read ready work as JSON, select a task with no open blockers and atomically set its assignee and in-progress status.",
+        "scope": "Embedded mode permits one writer; server mode supports concurrent writers. The claim covers the task record. Separate mechanisms isolate files in Git worktrees, schedule workers, prevent duplicate side effects and verify deliverables before release. Steve Yegge dates Beads to October 2025 and Gas Town, built on it, to January 2026.",
+        "documentation": "https://github.com/gastownhall/beads/blob/main/docs/multi-agent/coordination.md",
+        "related_facet": "lane-multi-agent-systems-coordination"
       }
     ],
     "milestones": []
