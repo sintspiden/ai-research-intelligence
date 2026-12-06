@@ -1084,5 +1084,33 @@
       "weight-space-programming"
     ],
     "summary": "Cross-LoRA projects an already-trained donor adapter using base weights and alignment, without fresh transfer data. Gemma ARC-c rose from .7144 to .7520 (.7355 with direct tuning), while Qwen 3B HellaSwag slipped from .6040 to .6028. The reported 8 GB GPU and roughly 20 minutes cover transfer only. The paper specifies the algorithm; a public implementation remains unverified."
+  },
+  {
+    "id": "arxiv-2012-02096",
+    "date": "2020-12-03",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2012.02096",
+    "url": "https://arxiv.org/abs/2012.02096",
+    "title": "Emergent Complexity and Zero-shot Transfer via Unsupervised Environment Design",
+    "summary": "PAIRED rewards a level designer for producing a gap between two students’ returns. Zero-shot navigation tests assess transfer to unseen mazes within the task domain.",
+    "kind": "preprint",
+    "lanes": [
+      "training-04"
+    ]
+  },
+  {
+    "id": "arxiv-2505-03335",
+    "date": "2025-05-06",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2505.03335",
+    "url": "https://arxiv.org/abs/2505.03335",
+    "title": "Absolute Zero: Reinforced Self-play Reasoning with Zero Data",
+    "summary": "A model proposes tasks whose answers can be checked by executing small programs and learns to solve them. The authors evaluate on separate math and code benchmarks; performance on generated tasks alone would not demonstrate that transfer.",
+    "kind": "preprint",
+    "lanes": [
+      "training-04"
+    ]
   }
 ]

@@ -2853,5 +2853,35 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "training-04",
+    "title": "Automated curriculum generation",
+    "summary": "A curriculum changes which tasks the learner sees next. Robust PLR revisits selected levels; ACCEL edits promising levels; PAIRED trains a level designer from differences in student performance. Absolute Zero lets a language model propose and solve verifiable reasoning problems. EnvOpt uses recurring failures to construct new executable environments. Judge progress on independently chosen task families with a frozen verifier. Count generation and validation costs as well as learner updates: replay cycles and gradient steps can differ.",
+    "reviewed_on": "2026-12-06",
+    "tools": [
+      {
+        "id": "dcd",
+        "name": "DCD · level design and replay",
+        "kind": "research-method",
+        "url": "https://github.com/facebookresearch/dcd",
+        "source": "https://accelagent.github.io/",
+        "purpose": "Compare replay against generation in one research codebase. Robust PLR prioritizes stored levels for further learning. ACCEL mutates selected levels to generate nearby challenges. PAIRED instead learns which levels to generate from a performance gap.",
+        "scope": "The archived repository includes MiniGrid maze and CarRacing configurations with out-of-distribution evaluation levels. Navigation success and driving return measure different behaviors. Neither measures language-model reasoning.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "absolute-zero",
+        "name": "Absolute Zero Reasoner",
+        "kind": "research-method",
+        "url": "https://github.com/LeapLabTHU/Absolute-Zero-Reasoner",
+        "source": "https://arxiv.org/abs/2505.03335",
+        "purpose": "In proposer and solver roles, one model generates deduction, induction and abduction tasks involving small programs. Execution validates tasks and answers; solver performance helps set the proposer’s difficulty signal.",
+        "scope": "The authors release code, checkpoints and logs and report separate math and coding evaluations. The curriculum depends on the starting model and execution-based verifier. Its scores leave transfer to unrelated software tasks open.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

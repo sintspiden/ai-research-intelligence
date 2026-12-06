@@ -709,5 +709,15 @@
     "id": "verifiers-weighted-judge",
     "title": "Verifiers · pinned weighted rubric judge",
     "url": "https://github.com/PrimeIntellect-ai/verifiers/blob/5c808147cee124ef1b87dfe4b1b1985f1cff63fb/verifiers/v1/judges/rubric.py"
+  },
+  {
+    "id": "curriculum-dcd",
+    "title": "DCD · released methods and evaluation environments",
+    "url": "https://github.com/facebookresearch/dcd"
+  },
+  {
+    "id": "curriculum-envopt-link",
+    "title": "EnvOpt · existing environment construction record",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-training-01-envopt"
   }
 ]

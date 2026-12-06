@@ -1916,14 +1916,21 @@
     "label": "Automated curriculum generation",
     "role": "research",
     "related_capabilities": [],
-    "related_lanes": [],
+    "related_lanes": [
+      "training-01",
+      "training-02",
+      "training-03",
+      "training-09"
+    ],
     "question": "Can a controlled evaluation compare adaptive ordering with a fixed curriculum under equal training compute?",
     "promotion": "Compare adaptive ordering with a fixed curriculum under equal training compute.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "EnvOpt constructs new training environments from observed failures. A matched comparison against a fixed curriculum on local tasks is open.",
+    "assessed": "2026-12-06",
+    "state": "A curriculum changes which tasks the learner sees next. Robust PLR revisits selected levels; ACCEL edits promising levels; PAIRED trains a level designer from differences in student performance. Absolute Zero lets a language model propose and solve verifiable reasoning problems. EnvOpt uses recurring failures to construct new executable environments. Judge progress on independently chosen task families with a frozen verifier. Count generation and validation costs as well as learner updates: replay cycles and gradient steps can differ.",
     "sources": [
-      "envopt"
+      "envopt",
+      "curriculum-dcd",
+      "curriculum-envopt-link"
     ],
     "history": []
   },
