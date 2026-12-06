@@ -19,5 +19,6 @@
   "database/papers.json": "dcf381c965597be6f83ceafa56d4fccabfaaeb091e713e3e3d8792e599610b27",
   "database/landscapes.json": "eb29fc9015c98755aad7b75da34a145fb402073af672dfdfe15d7b0f0edd8e43",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
-  "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c"
+  "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
+  "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206"
 }
