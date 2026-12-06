@@ -1525,13 +1525,19 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "harness-01",
+      "harness-05",
+      "harness-13"
+    ],
     "question": "Can a controlled evaluation trace one requirement through implementation, independent verification and release gates?",
     "promotion": "Trace one requirement through implementation, independent verification and release gates.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-06",
+    "state": "Follow one requirement all the way to the release. Suppose a second import of the same invoice must leave exactly one record. Put that rule in the spec, keep an independently reviewed double-import fixture, and let the agent propose a patch. Review the diff against its base commit. Record the exact commit tested, fixture result and digest of the built artifact. If merging changes the tested tree, repeat the affected checks. A release approver can then identify precisely which artifact is cleared to ship. Passing the fixture establishes that scenario; other inputs and omitted requirements remain open.",
+    "sources": [
+      "factory-spec-kit"
+    ],
     "history": []
   },
   {

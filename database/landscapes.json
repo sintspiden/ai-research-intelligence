@@ -2519,5 +2519,65 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-14",
+    "title": "Agentic software factory architectures",
+    "reviewed_on": "2026-12-06",
+    "summary": "Follow one requirement all the way to the release. Suppose a second import of the same invoice must leave exactly one record. Put that rule in the spec, keep an independently reviewed double-import fixture, and let the agent propose a patch. Review the diff against its base commit. Record the exact commit tested, fixture result and digest of the built artifact. If merging changes the tested tree, repeat the affected checks. A release approver can then identify precisely which artifact is cleared to ship. Passing the fixture establishes that scenario; other inputs and omitted requirements remain open.",
+    "tools": [
+      {
+        "id": "spec-kit",
+        "name": "GitHub Spec Kit",
+        "kind": "workflow",
+        "url": "https://github.com/github/spec-kit/tree/v1.4.8",
+        "source": "https://github.com/github/spec-kit/tree/v1.4.8",
+        "purpose": "Turns a feature description into repository artifacts for specification, implementation planning and tasks. Reviewers can compare the proposed patch against the same versioned acceptance scenarios that guided the agent.",
+        "scope": "Released open-source toolkit, v1.4.8. The selected coding agent supplies model access and edits. Finishing the task list provides a handoff for review; correctness and deployment authority require separate gates.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "openspec",
+        "name": "OpenSpec",
+        "kind": "workflow",
+        "url": "https://github.com/Fission-AI/OpenSpec/tree/v2.3.0",
+        "source": "https://github.com/Fission-AI/OpenSpec/tree/v2.3.0",
+        "purpose": "Organizes work around a proposed change to an existing specification. The change records its proposal, specification deltas and tasks; archiving an accepted change preserves its history alongside the updated specification.",
+        "scope": "Released open-source toolkit, v2.3.0. This suits review of what an existing product will gain, lose or change. A structurally valid proposal still needs behavioral evidence for its implementation.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "kiro",
+        "name": "Kiro specs",
+        "kind": "workflow",
+        "url": "https://kiro.dev/docs/specs/",
+        "source": "https://kiro.dev/docs/specs/",
+        "purpose": "Kiro’s feature-spec workflow keeps requirements, design and implementation tasks as editable project files. A reviewer can correct an acceptance criterion before an agent acts on the generated task list.",
+        "scope": "Documented vendor client and service workflow. Repository files remain reviewable outside the editor. Access to the product, model execution and approval to ship each have their own requirements.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "branch-protection",
+        "name": "GitHub protected branches",
+        "kind": "workflow",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+        "source": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+        "purpose": "Repository rules can require status checks and approving reviews before merge. Dismissal of stale approvals can require review again when the diff changes. Link each check result to the revision it actually evaluated.",
+        "scope": "Hosted enforcement depends on the configured branch rules, bypass permissions and check producers. A green status establishes only what its underlying check covered.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "deployment-environments",
+        "name": "GitHub Actions deployment environments",
+        "kind": "workflow",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+        "source": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+        "purpose": "A job targeting a protected environment waits for applicable protection rules. Required reviewers can hold deployment after merge while they inspect the build and acceptance evidence.",
+        "scope": "Hosted feature availability depends on plan and repository visibility. The workflow must bind its deployment to the reviewed artifact digest. Approving a job that later rebuilds from a moving reference leaves the shipped bytes uncertain.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

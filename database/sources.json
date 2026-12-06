@@ -495,5 +495,10 @@
     "id": "pact-contract-verification",
     "title": "Pact consumer and provider verification",
     "url": "https://docs.pact.io/getting_started/how_pact_works"
+  },
+  {
+    "id": "factory-spec-kit",
+    "title": "Spec Kit v1.4.8",
+    "url": "https://github.com/github/spec-kit/tree/v1.4.8"
   }
 ]
