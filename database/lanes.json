@@ -1828,14 +1828,17 @@
     "label": "Verifiable reward functions",
     "role": "research",
     "related_capabilities": [],
-    "related_lanes": [],
+    "related_lanes": [
+      "formal-11"
+    ],
     "question": "Can a controlled evaluation challenge the reward with invalid solutions that satisfy superficial checks?",
     "promotion": "Challenge the reward with invalid solutions that satisfy superficial checks.",
     "status": "scoped-evidence",
     "assessed": "2026-12-05",
-    "state": "A verifier can drive the reward signal. Its resistance to shortcuts and agreement with independent correctness checks remain open.",
+    "state": "A verifier can drive the reward signal. Its resistance to shortcuts and agreement with independent correctness checks remain open. Kian Kyars’s textbook Reinforcement Learning from Verifiable Rewards distinguishes scoring a final outcome from rewarding intermediate steps. It compares programmatic, learned and hybrid verifiers and explains how test-time search can amplify a misleading score. Its practical verifier checklist helps readers define what earns credit and check for reward hacking. The author announced v0 on April 16, 2026, released v1 on September 26, and revised Chapter 1 on October 9.",
     "sources": [
-      "verl"
+      "verl",
+      "kyars-rlvr-book"
     ],
     "history": []
   },

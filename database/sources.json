@@ -605,5 +605,29 @@
     "id": "wsp-tangent",
     "title": "NeurIPS 2023 · tangent-space follow-up",
     "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/d28077e5ff52034cd35b4aa15320caea-Paper-Conference.pdf"
+  },
+  {
+    "id": "kyars-rlvr-book",
+    "title": "Reinforcement Learning from Verifiable Rewards — Kian Kyars (textbook)",
+    "url": "https://rlvrbook.com/",
+    "author": "Kian Kyars",
+    "repository": "https://github.com/kiankyars/rlvrbook",
+    "changelog": "https://rlvrbook.com/#changelog",
+    "checklist": "https://rlvrbook.com/appendices/b-practical-verifier-design-checklist.html",
+    "versions": [
+      {
+        "date": "2026-04-16",
+        "label": "v0 announced"
+      },
+      {
+        "date": "2026-09-26",
+        "label": "v1 released"
+      },
+      {
+        "date": "2026-10-09",
+        "label": "Chapter 1 revised and domain map removed"
+      }
+    ],
+    "resource_type": "textbook"
   }
 ]
