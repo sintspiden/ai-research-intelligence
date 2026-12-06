@@ -804,5 +804,45 @@
     "id": "selfplay-spin-fine-tuning",
     "title": "SPIN · self-play fine-tuning · author repository",
     "url": "https://github.com/uclaml/SPIN"
+  },
+  {
+    "id": "ontology-guide",
+    "title": "Machine-readable ontologies · detailed guide and vocabulary map",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbWFjaGluZS1yZWFkYWJsZS1vbnRvbG9naWVzLm1k"
+  },
+  {
+    "id": "ontology-rdf",
+    "title": "RDF identifiers and triples",
+    "url": "https://www.w3.org/TR/rdf-primer/"
+  },
+  {
+    "id": "ontology-owl",
+    "title": "OWL semantics and inference",
+    "url": "https://www.w3.org/TR/owl2-primer/"
+  },
+  {
+    "id": "ontology-skos",
+    "title": "SKOS concept schemes",
+    "url": "https://www.w3.org/TR/skos-reference/"
+  },
+  {
+    "id": "ontology-query",
+    "title": "SPARQL queries",
+    "url": "https://www.w3.org/TR/sparql11-query/"
+  },
+  {
+    "id": "ontology-entailment",
+    "title": "SPARQL entailment regimes",
+    "url": "https://www.w3.org/TR/sparql11-entailment/"
+  },
+  {
+    "id": "ontology-shape-draft",
+    "title": "SHACL 1.2 Core · draft",
+    "url": "https://www.w3.org/TR/shacl12-core/"
+  },
+  {
+    "id": "robot-report",
+    "title": "ROBOT · ontology quality reports",
+    "url": "https://robot.obolibrary.org/report.html"
   }
 ]

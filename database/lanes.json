@@ -1634,14 +1634,26 @@
     "related_capabilities": [
       "verification"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "formal-02",
+      "formal-07",
+      "graph-planning"
+    ],
     "question": "Can a controlled evaluation validate well-formed domain examples and reject incompatible vocabulary uses?",
     "promotion": "Validate well-formed domain examples and reject incompatible vocabulary uses.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "SHACL validates graph shapes. A valid vocabulary instance does not establish temporal invariants.",
+    "assessed": "2026-12-06",
+    "state": "Choose the check that matches the claim. OWL can entail relationships even when a submitted graph omits a value. SHACL can require that value in the validation graph. SPARQL fixtures check the answers a consumer sees. Whether two concurrent reservations can overbook stock requires a separate model of state transitions.",
     "sources": [
-      "shacl"
+      "ontology-guide",
+      "shacl",
+      "ontology-rdf",
+      "ontology-owl",
+      "ontology-skos",
+      "ontology-query",
+      "ontology-entailment",
+      "ontology-shape-draft",
+      "robot-report"
     ],
     "history": []
   },

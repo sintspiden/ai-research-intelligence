@@ -3053,5 +3053,85 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "formal-03",
+    "title": "Machine-readable ontologies",
+    "reviewed_on": "2026-12-06",
+    "summary": "Choose the check that matches the claim. OWL can entail relationships even when a submitted graph omits a value. SHACL can require that value in the validation graph. SPARQL fixtures check the answers a consumer sees. Whether two concurrent reservations can overbook stock requires a separate model of state transitions.",
+    "tools": [
+      {
+        "id": "protege",
+        "name": "Protégé",
+        "kind": "workflow",
+        "url": "https://protege.stanford.edu/",
+        "source": "https://protege.stanford.edu/",
+        "purpose": "Author and inspect OWL classes, properties and axioms.",
+        "scope": "Editor and reasoner views help review meaning; explicit input completeness needs separate fixtures.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "ontoexplorer",
+        "name": "OntoExplorer",
+        "kind": "catalog",
+        "url": "https://github.com/MaastrichtU-IDS/ontoexplorer",
+        "source": "https://github.com/MaastrichtU-IDS/ontoexplorer/blob/27167ad2521fe252399746d6f29682bf5c27aac8/README.md",
+        "purpose": "Ingests versioned ontologies and exposes metadata and content SPARQL. Oxigraph stores asserted and inferred content. Reasoning supplies classifications and justifications; federated search retains source identity.",
+        "scope": "The pinned revision provides a read-only OLS4-compatible API. Its catalogue uses multiple services including Postgres, Redis and reasoning workers. Release gates and application semantics remain separate.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "pyshacl",
+        "name": "pySHACL",
+        "kind": "verifier",
+        "url": "https://github.com/RDFLib/pySHACL",
+        "source": "https://www.w3.org/TR/shacl/",
+        "purpose": "Validates an RDF data graph against a shapes graph in a Python workflow and returns a conformance report.",
+        "scope": "Specify inference options and supported extensions when comparing results.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "jena-shacl",
+        "name": "Apache Jena SHACL",
+        "kind": "verifier",
+        "url": "https://jena.apache.org/documentation/shacl/index.html",
+        "source": "https://jena.apache.org/documentation/shacl/index.html",
+        "purpose": "Checks shapes against RDF graphs in the Jena ecosystem.",
+        "scope": "Use the same shapes, graph and inference assumptions when comparing validators.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "robot",
+        "name": "ROBOT",
+        "kind": "verifier",
+        "url": "https://robot.obolibrary.org/reason.html",
+        "source": "https://robot.obolibrary.org/verify.html",
+        "purpose": "Runs OWL reasoning and query-based verification. Its report command summarizes ontology quality checks for release review.",
+        "scope": "A failed query check, an unsatisfiable class and a SHACL violation identify different problems.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "ols",
+        "name": "Ontology Lookup Service",
+        "kind": "directory",
+        "url": "https://www.ebi.ac.uk/ols4/about",
+        "source": "https://www.ebi.ac.uk/ols4/about",
+        "purpose": "Search and browse ontology terms and their source vocabularies.",
+        "scope": "Discovery does not pin imports or confer authority on a mapping.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "obo",
+        "name": "OBO Foundry",
+        "kind": "catalog",
+        "url": "https://obofoundry.org/about-OBO-Foundry.html",
+        "source": "https://obofoundry.org/about-OBO-Foundry.html",
+        "purpose": "Find community-governed domain ontologies and their stated scope and principles.",
+        "scope": "Review individual releases and licenses before selecting terms.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
