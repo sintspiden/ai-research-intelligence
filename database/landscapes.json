@@ -2558,7 +2558,7 @@
     "lane_id": "harness-01",
     "title": "Agent harness architecture",
     "reviewed_on": "2026-12-06",
-    "summary": "Trace one proposed source edit through four boundaries: the controller selects a model, the model requests an edit, the host decides whether to permit it, and an executor performs it in a particular workspace. A transcript can preserve the request and result while the filesystem changes independently. For a reviewable workflow, bind human approval to the proposed revision and verify the resulting diff. A compatible model endpoint establishes connectivity; tool-call fidelity, cancellation and recovery still need separate checks.",
+    "summary": "Trace one proposed source edit through four boundaries: the controller selects a model, the model requests an edit, the host decides whether to permit it, and an executor performs it in a particular workspace. A transcript can preserve the request and result while the filesystem changes independently. For a reviewable workflow, bind human approval to the proposed revision and verify the resulting diff. A compatible model endpoint establishes connectivity; tool-call fidelity, cancellation and recovery still need separate checks. Harness Hub tests whether changing model weights improves behavior inside a fixed harness. Commonplace traces which component controls an action, where evidence persists and who owns verification or recovery. Its directory includes Autogenesis, Claude Code dynamic workflows, Compound Engineering, Fractal and Exo, with GBrain in the historical archive. A design hypothesis is to classify a failure, select interventions compatible with the affected component, evaluate each under matched conditions, and remove scaffolding only after held-out regression checks pass.",
     "tools": [
       {
         "id": "opencode",
@@ -2608,6 +2608,46 @@
         "source": "https://github.com/SWE-agent/mini-swe-agent/tree/v2.4.6",
         "purpose": "A compact controller passes a linear message trajectory to the model and receives observations from an environment adapter. Each shell action starts separately; files can persist even though shell variables do not.",
         "scope": "Upstream v2.4.6 offers local and container environments. Model adapters, execution environment and human review are independent choices. A saved trajectory supports inspection; replaying text does not recreate the workspace.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "harness-hub",
+        "name": "Harness Hub",
+        "kind": "catalog",
+        "url": "https://huggingface.co/harness-hub",
+        "source": "https://huggingface.co/blog/harness-adapters-at-scale",
+        "purpose": "Matches model adapters to a deployed harness. The Qwen recipe keeps the harness in the rollout loop, records generated tokens through a proxy and uses TRL AsyncGRPO with LoRA on Harbor tasks served by OpenEnv.",
+        "scope": "Released pairings include Qwen3.8-27B with Pi, Hermes and OpenCode, Inkling-2-Mini with Pi, and LFM and TwIL variants. Serving requires a compatible base, runtime and harness. These runs do not establish QLoRA parity or justify removing harness checks.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "qwen-super-adapter",
+        "name": "Qwen3.8-27B Super Adapter",
+        "kind": "research-method",
+        "url": "https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter",
+        "source": "https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter#evaluation-trajectories",
+        "purpose": "Combines three rank-32 specialists on the same base into one rank-96 adapter. With thinking on, the authors report mean pass@1 rising from 55.5% to 63.5% across three harnesses and two benchmarks.",
+        "scope": "Terminal-Bench 2.1 helped select the merge coefficient using earlier checkpoints; SWE-bench Pro was held out from that choice. Each specialist recipe used two B200s, one for serving and one for training. The GGUF conversion has no corresponding benchmark.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "inkling-pi",
+        "name": "Inkling-2-Mini Pi adapter",
+        "kind": "research-method",
+        "url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
+        "source": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted#training",
+        "purpose": "On Terminal-Bench 2.1, Pi avg@3 rose from 44.2% to 56.9% with one hour per task. With four hours it rose from 58.1% to 61.0%; the card reports this difference as statistically insignificant.",
+        "scope": "At four hours, the 33 tasks both configurations solved on all three attempts used 38% fewer output tokens with the adapter. The subset and time limit matter when comparing efficiency.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "commonplace",
+        "name": "Commonplace · Agentic Systems",
+        "kind": "directory",
+        "url": "https://zby.github.io/commonplace/agentic-systems/index.html",
+        "source": "https://zby.github.io/commonplace/agentic-systems/methods.html",
+        "purpose": "Indexes architecture through four lenses: Agent Memory, Runtime & Control, Knowledge & Verification, and Workflow & Recovery. Use the source register to locate a revision, the topic routes to compare mechanisms, and the retained evidence to distinguish observed behavior from a documented affordance.",
+        "scope": "The November 9, 2026 memory synthesis fixes 243 analyses at bf2da04db: 225 code-grounded and 18 documentation-grounded. It releases a memory CSV and typed Markdown records with YAML metadata. The snapshot reports no causally supported finding. Its counts do not establish exhaustive coverage of the other lenses or a formal ontology.",
         "reviewed_on": "2026-12-06"
       }
     ],

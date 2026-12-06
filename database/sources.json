@@ -629,5 +629,40 @@
       }
     ],
     "resource_type": "textbook"
+  },
+  {
+    "id": "hub-recipe",
+    "title": "Harness Hub · training recipe",
+    "url": "https://huggingface.co/blog/harness-adapters-at-scale"
+  },
+  {
+    "id": "hub-tasks",
+    "title": "UltraTerminal · coding, knowledge-work and business-automation Harbor bundles",
+    "url": "https://huggingface.co/datasets/harness-hub/UltraTerminal"
+  },
+  {
+    "id": "hub-traces",
+    "title": "Harness Hub · released evaluation trajectories",
+    "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories"
+  },
+  {
+    "id": "cp-source",
+    "title": "Commonplace · author repository",
+    "url": "https://github.com/zby/commonplace"
+  },
+  {
+    "id": "cp-register",
+    "title": "Commonplace · current analysis register",
+    "url": "https://zby.github.io/commonplace/agentic-system-analyses/current-analyses.html"
+  },
+  {
+    "id": "cp-memory",
+    "title": "Commonplace · frozen memory synthesis",
+    "url": "https://zby.github.io/commonplace/agentic-systems/comparisons/memory/agent-memory-landscape.html"
+  },
+  {
+    "id": "cp-matrix",
+    "title": "Commonplace · pinned memory matrix",
+    "url": "https://github.com/zby/commonplace/blob/bf2da04db03fb4cb60be52d1bb04e638a79eda79/kb/agentic-systems/comparisons/memory/memory-systems.csv"
   }
 ]

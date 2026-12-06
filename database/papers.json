@@ -1028,5 +1028,19 @@
       "weight-space-programming"
     ],
     "summary": "A frozen model writes weight programs. Under matched examples, checks and retention constraints, the authors report ImageNet gains. Rerunning programs on five related ViTs retained gains where copying fixed deltas did poorly. First posted Nov 19 and revised Nov 26."
+  },
+  {
+    "id": "arxiv-2610-01235",
+    "date": "2026-10-01",
+    "title": "Harness Annealing: Learning to Act with Less External Control",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.01235",
+    "url": "https://arxiv.org/abs/2610.01235",
+    "kind": "preprint",
+    "lanes": [
+      "harness-01"
+    ],
+    "summary": "The authors trained with progressively weaker external control and evaluated checkpoints under four deployment harnesses. Selected 9B and 35B checkpoints with tools alone approached their respective starting models with full support on software question answering. Further withdrawal did not consistently help."
   }
 ]
