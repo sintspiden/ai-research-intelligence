@@ -1842,18 +1842,50 @@
     "role": "research",
     "related_capabilities": [],
     "related_lanes": [
-      "formal-11"
+      "formal-11",
+      "formal-01",
+      "training-01",
+      "harness-13"
     ],
     "question": "Can a controlled evaluation challenge the reward with invalid solutions that satisfy superficial checks?",
     "promotion": "Challenge the reward with invalid solutions that satisfy superficial checks.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
+    "assessed": "2026-12-06",
     "state": "A verifier can drive the reward signal. Its resistance to shortcuts and agreement with independent correctness checks remain open. Kian Kyars’s textbook Reinforcement Learning from Verifiable Rewards distinguishes scoring a final outcome from rewarding intermediate steps. It compares programmatic, learned and hybrid verifiers and explains how test-time search can amplify a misleading score. Its practical verifier checklist helps readers define what earns credit and check for reward hacking. The author announced v0 on April 16, 2026, released v1 on September 26, and revised Chapter 1 on October 9.",
     "sources": [
       "verl",
       "kyars-rlvr-book"
     ],
-    "history": []
+    "history": [],
+    "facets": [
+      {
+        "id": "proof",
+        "label": "Formal proof acceptance",
+        "state": "Lean’s kernel checks a proof term against a precise theorem in a particular environment. Report the statement, assumptions and axioms on which the result depends. A proof of a weaker statement can be completely valid while leaving the intended requirement unresolved.",
+        "source_ids": [
+          "reward-lean",
+          "lean-axioms"
+        ]
+      },
+      {
+        "id": "outcome",
+        "label": "Software outcome checks",
+        "state": "A Harbor task can run a verifier against the completed workspace and record a reward alongside verifier artifacts. For an inventory update, checking the final balance and the persisted transaction checks more than parsing a success message. Passing the selected cases establishes those outcomes only. Retain the task revision, assertion results and evidence for each score.",
+        "source_ids": [
+          "reward-harbor",
+          "harbor-task-format"
+        ]
+      },
+      {
+        "id": "process",
+        "label": "Process rubrics",
+        "state": "Prime Intellect’s Verifiers can combine criterion verdicts into a weighted score. A trace rubric can distinguish a correct intermediate decision from a lucky final answer, but its result depends on the criteria and the judge. Keep criterion scores separate from deterministic final-state checks and compare disagreements against independently labeled cases.",
+        "source_ids": [
+          "reward-verifiers",
+          "verifiers-weighted-judge"
+        ]
+      }
+    ]
   },
   {
     "id": "training-03",

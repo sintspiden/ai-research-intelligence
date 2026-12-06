@@ -679,5 +679,35 @@
     "id": "orthogonal-code",
     "title": "Few-shot orthogonal alignment · author code",
     "url": "https://github.com/kawakera-lab/CrossModelTransfer"
+  },
+  {
+    "id": "reward-lean",
+    "title": "Lean · existing checker record",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-formal-01-lean"
+  },
+  {
+    "id": "lean-axioms",
+    "title": "Lean reference · inspecting axiom dependencies",
+    "url": "https://lean-lang.org/doc/reference/latest/Axioms/"
+  },
+  {
+    "id": "reward-harbor",
+    "title": "Harbor · existing runtime record",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-training-01-harbor"
+  },
+  {
+    "id": "harbor-task-format",
+    "title": "Harbor · task and verifier contract",
+    "url": "https://www.harborframework.com/docs/tasks"
+  },
+  {
+    "id": "reward-verifiers",
+    "title": "Verifiers · existing environment record",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-training-01-verifiers"
+  },
+  {
+    "id": "verifiers-weighted-judge",
+    "title": "Verifiers · pinned weighted rubric judge",
+    "url": "https://github.com/PrimeIntellect-ai/verifiers/blob/5c808147cee124ef1b87dfe4b1b1985f1cff63fb/verifiers/v1/judges/rubric.py"
   }
 ]

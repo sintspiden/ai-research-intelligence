@@ -2833,5 +2833,25 @@
         "tools": []
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "training-02",
+    "title": "Verifiable reward functions",
+    "reviewed_on": "2026-12-06",
+    "summary": "Choose the reward by the claim it must support. Math-Verify compares extracted answers, Lean checks a formal proof, Harbor records the outcome of task-specific software checks, and a Verifiers rubric grades stated criteria. Keep extraction failures, wrong answers, failed assertions and judge disagreements distinguishable. Kian Kyars’s textbook Reinforcement Learning from Verifiable Rewards distinguishes scoring a final outcome from rewarding intermediate steps. It compares programmatic, learned and hybrid verifiers and explains how test-time search can amplify a misleading score. Its practical verifier checklist helps readers define what earns credit and check for reward hacking. The author announced v0 on April 16, 2026, released v1 on September 26, and revised Chapter 1 on October 9.",
+    "tools": [
+      {
+        "id": "math-verify",
+        "name": "Hugging Face Math-Verify",
+        "kind": "verifier",
+        "url": "https://github.com/huggingface/Math-Verify",
+        "source": "https://github.com/huggingface/Math-Verify#extraction-targets",
+        "reviewed_on": "2026-12-06",
+        "purpose": "Extracts a configured answer type from a reference and a model response, normalizes mathematical expressions and compares them for equivalence. Equivalent forms such as one half and two quarters can receive the same final-answer reward.",
+        "scope": "The extraction target and supported symbolic forms affect the result. Track parse failures separately from mathematical mismatches. An accepted answer supplies no check of the explanation or proof that produced it."
+      }
+    ],
+    "milestones": []
   }
 ]
