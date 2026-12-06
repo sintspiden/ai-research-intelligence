@@ -764,5 +764,25 @@
     "id": "cl-trace",
     "title": "TRACE · author repository",
     "url": "https://github.com/BeyonderXX/TRACE"
+  },
+  {
+    "id": "posttraining-peft",
+    "title": "PEFT · adapter training",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-training-06-peft"
+  },
+  {
+    "id": "posttraining-prime",
+    "title": "Prime RL · trainer record",
+    "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-training-01-prime-rl"
+  },
+  {
+    "id": "posttraining-grpo",
+    "title": "TRL · generation placement",
+    "url": "https://huggingface.co/docs/trl/v1.19.0/en/grpo_trainer"
+  },
+  {
+    "id": "prime-staleness",
+    "title": "Prime RL · versioned rollout and staleness design",
+    "url": "https://github.com/PrimeIntellect-ai/prime-rl/blob/1d67a81c959d197d376b9567b54de4ddc6288ac6/docs/algorithms.md"
   }
 ]

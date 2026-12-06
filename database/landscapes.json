@@ -2993,5 +2993,35 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "training-08",
+    "title": "Efficient post-training",
+    "summary": "For supervised fine-tuning on fixed examples, TRL with PEFT can update adapters without running a rollout service. Online RL adds two stages: generate attempts and verify their outcomes. A faster learner helps little if it waits for long generations or slow checks. Compare time and total accelerator-hours to the same held-out quality target.",
+    "reviewed_on": "2026-12-06",
+    "tools": [
+      {
+        "id": "verl",
+        "name": "verl / HybridFlow",
+        "kind": "trainer",
+        "url": "https://github.com/verl-project/verl",
+        "source": "https://github.com/verl-project/verl/blob/acaee214fc1a9af4802718effb02e6995a30dfab/README.md",
+        "purpose": "Coordinates distributed generation and training. Its hybrid engine can change how actor weights are partitioned between phases, so a deployment can choose layouts suited to sampling and updating.",
+        "scope": "The reviewed mainline uses V1 for PPO. Fully asynchronous and one-step-off trainers moved to separate recipes pinned to verl v0.9.1. Backend, interconnect and parallelism choices matter for a distributed run.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "openrlhf",
+        "name": "OpenRLHF",
+        "kind": "trainer",
+        "url": "https://github.com/OpenRLHF/OpenRLHF",
+        "source": "https://github.com/OpenRLHF/OpenRLHF/blob/83b31eca3a5cf17afb46263cb33d518f519cffb9/README.md",
+        "purpose": "Provides Ray-based RL training recipes, including a hybrid-engine math example and asynchronous rollout options. Placement controls how generation and training workers share accelerators.",
+        "scope": "The upstream examples specify hardware-dependent serving and training stacks. Resource placement and asynchronous sampling change different parts of the workload; either can change time to a given quality target.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

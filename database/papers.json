@@ -1182,5 +1182,19 @@
     "lanes": [
       "training-07"
     ]
+  },
+  {
+    "id": "arxiv-2409-19256",
+    "date": "2024-09-28",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2409.19256",
+    "url": "https://arxiv.org/abs/2409.19256",
+    "title": "HybridFlow: A Flexible and Efficient RLHF Framework",
+    "summary": "The authors separate the workflow controller from distributed model execution and change actor partitioning between training and generation. This targets communication and memory overhead when switching phases; the benefit depends on placement and workload.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
   }
 ]

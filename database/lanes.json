@@ -2056,16 +2056,49 @@
     "label": "Efficient post-training",
     "role": "research",
     "related_capabilities": [],
-    "related_lanes": [],
+    "related_lanes": [
+      "training-01",
+      "training-02",
+      "training-05",
+      "training-06"
+    ],
     "question": "Can a controlled evaluation compare quality gain per unit of training compute at fixed evaluation settings?",
     "promotion": "Compare quality gain per unit of training compute at fixed evaluation settings.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "EnvOpt reports post-training improvements across three tool-use benchmarks. Quality gain per compute unit on the intended hardware is unmeasured.",
+    "assessed": "2026-12-06",
+    "state": "For supervised fine-tuning on fixed examples, TRL with PEFT can update adapters without running a rollout service. Online RL adds two stages: generate attempts and verify their outcomes. A faster learner helps little if it waits for long generations or slow checks. Compare time and total accelerator-hours to the same held-out quality target.",
     "sources": [
-      "envopt"
+      "envopt",
+      "distillation-trl-record",
+      "posttraining-prime"
     ],
-    "history": []
+    "history": [],
+    "facets": [
+      {
+        "id": "placement",
+        "label": "Shared or separate devices",
+        "state": "TRL can run vLLM in the training process on shared GPUs or send generation requests to a separate server. Colocation saves a separate worker allocation but brings the learner’s weights, optimizer and activations into competition with generation weights and KV cache. Separate workers let each stage scale independently and add weight synchronization, communication and idle capacity. A single-host recipe still depends on the model and attainable batch and context sizes.",
+        "source_ids": [
+          "distillation-trl-record",
+          "posttraining-peft",
+          "posttraining-grpo"
+        ]
+      },
+      {
+        "id": "overlap",
+        "label": "Asynchronous rollout and policy lag",
+        "state": "Prime RL separates inference, orchestration and weight updates. Long attempts may span updates, and finished attempts may wait for verification or batching. Its staleness metric compares the learner’s policy version with the version that sampled a token. More overlap can keep devices busy while increasing the share of old-policy training data.",
+        "source_ids": [
+          "posttraining-prime",
+          "prime-staleness"
+        ]
+      },
+      {
+        "id": "comparison",
+        "label": "End-to-end efficiency",
+        "state": "For a math or software workload, hold the prompts, verifier, reward definition, effective batch size, samples per prompt and output budget fixed. Report held-out success, elapsed time, total device-hours, peak learner memory and generation KV occupancy. Track verified completions per second, queue delays, rejected samples and policy lag. A cluster throughput result alone cannot establish a single-device training fit."
+      }
+    ]
   },
   {
     "id": "training-09",
