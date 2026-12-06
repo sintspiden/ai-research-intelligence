@@ -2399,5 +2399,65 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-09",
+    "title": "Tool and environment optimization",
+    "reviewed_on": "2026-12-06",
+    "summary": "To test a tool redesign, change one thing the agent sees. For example, replace a vague reservation error with a code identifying the missing item. Run both versions on the same unseen orders with identical starting inventory, model checkpoint, tool permissions, and token and call budgets. Keep an independent final-state check fixed: the requested item was reserved exactly once and unrelated inventory stayed intact. Count verified completions, invalid calls and retries. Giving the agent a new operation, revealing the expected answer or relaxing the check changes the experiment.",
+    "tools": [
+      {
+        "id": "mcp-tools",
+        "name": "Model Context Protocol tool definitions",
+        "kind": "interface",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+        "source": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+        "purpose": "Servers advertise names, descriptions and input schemas through tool discovery. Results can include structured content and tool-level errors. These are interfaces a designer can vary in a matched trial.",
+        "scope": "Published November 2025 protocol revision. It specifies what a host and server exchange. It supplies no optimizer, task distribution or evidence that a longer description helps. Record which definitions the host actually exposes.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "envopt",
+        "name": "EnvOpt",
+        "kind": "research-method",
+        "url": "https://github.com/microsoft/EnvOpt",
+        "source": "https://github.com/microsoft/EnvOpt",
+        "purpose": "Uses development trajectories to identify recurring weaknesses, constructs executable training tasks with goals and checks, and probes candidates before using them for reinforcement learning.",
+        "scope": "Public research implementation. Across ten rounds the authors compare targeted environment construction with a vanilla data agent on τ²-Bench, BFCL-v4 multi-turn and AppWorld. The loop updates policy weights, so these results cannot isolate the effect of a tool-description change on a frozen agent.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "toolsandbox",
+        "name": "ToolSandbox",
+        "kind": "domain-suite",
+        "url": "https://github.com/apple-aiml-research/ToolSandbox",
+        "source": "https://github.com/apple-aiml-research/ToolSandbox",
+        "purpose": "Released stateful evaluation with simulated tools and task milestones. Check whether a sequence of calls reaches the required state and avoids forbidden intermediate changes, including after an error.",
+        "scope": "Keep scenario state, milestones and simulator behavior fixed across interface variants. A valid call can update the wrong record. Simulated outcomes establish performance only within the modeled tasks.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "bfcl",
+        "name": "Berkeley Function Calling Leaderboard",
+        "kind": "domain-suite",
+        "url": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+        "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+        "purpose": "Published function-calling benchmark with category-specific checks, including structured call matching and multi-turn evaluation. Use a fixed subset to distinguish argument-selection errors from failures across several calls.",
+        "scope": "A leaderboard score combines the model, prompting and evaluation setup. Compare paired outcomes in the same category before attributing a change to tool naming or feedback.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "evalopt",
+        "name": "EvalOpt",
+        "kind": "research-method",
+        "url": "https://github.com/microsoft/EvalOpt",
+        "source": "https://github.com/microsoft/EvalOpt",
+        "purpose": "Learns what an evaluator should inspect and how to score open-ended outputs from pairwise human preferences. The artifact is an evaluator specification with model weights held fixed.",
+        "scope": "Public code. Validate a candidate evaluator against untouched human judgments in a separate experiment. During the tool-interface comparison, freeze the acceptance check so improvements cannot come from moving the scoring threshold.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

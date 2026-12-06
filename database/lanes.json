@@ -1409,12 +1409,16 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "training-01",
+      "harness-08",
+      "autoresearch"
+    ],
     "question": "Can a controlled evaluation isolate tool-interface changes from model and task-set changes?",
     "promotion": "Isolate tool-interface changes from model and task-set changes.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "EnvOpt changes elements of the training environment and verifier setup. Downstream software correctness needs independent checks.",
+    "assessed": "2026-12-06",
+    "state": "To test a tool redesign, change one thing the agent sees. For example, replace a vague reservation error with a code identifying the missing item. Run both versions on the same unseen orders with identical starting inventory, model checkpoint, tool permissions, and token and call budgets. Keep an independent final-state check fixed: the requested item was reserved exactly once and unrelated inventory stayed intact. Count verified completions, invalid calls and retries. Giving the agent a new operation, revealing the expected answer or relaxing the check changes the experiment.",
     "sources": [
       "envopt"
     ],
