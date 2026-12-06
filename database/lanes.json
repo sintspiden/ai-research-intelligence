@@ -1387,12 +1387,14 @@
     "related_capabilities": [
       "delivery"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "autoresearch"
+    ],
     "question": "Can a controlled evaluation evaluate a discovered skill on unseen tasks against a no-skill baseline?",
     "promotion": "Evaluate a discovered skill on unseen tasks against a no-skill baseline.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "SkillOpt optimizes skill text with frozen model weights and held-out validation. Generalization to new tools needs testing.",
+    "assessed": "2026-12-06",
+    "state": "A skill can be useful when supplied and still go unused when the agent must find it. For a benign task such as preparing a release note, compare three runs on the same unseen revision: no skill, the skill supplied directly, and the skill available by description. Keep the model, tools and budget fixed. Record selection, unnecessary triggers on unrelated tasks, tokens loaded and independently scored output. Compare handwritten and extracted candidates before optimizing. Reserve entire task families before extraction and keep a final test set untouched by edit selection.",
     "sources": [
       "skillopt"
     ],

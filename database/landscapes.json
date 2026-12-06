@@ -2339,5 +2339,65 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "harness-08",
+    "title": "Skill discovery and optimization",
+    "reviewed_on": "2026-12-06",
+    "summary": "A skill can be useful when supplied and still go unused when the agent must find it. For a benign task such as preparing a release note, compare three runs on the same unseen revision: no skill, the skill supplied directly, and the skill available by description. Keep the model, tools and budget fixed. Record selection, unnecessary triggers on unrelated tasks, tokens loaded and independently scored output. Compare handwritten and extracted candidates before optimizing. Reserve entire task families before extraction and keep a final test set untouched by edit selection.",
+    "tools": [
+      {
+        "id": "agent-skills",
+        "name": "Agent Skills specification",
+        "kind": "interface",
+        "url": "https://agentskills.io/specification",
+        "source": "https://agentskills.io/specification",
+        "purpose": "Defines a skill directory and its SKILL.md file. A host can expose a name and description for discovery, then load the body and supporting resources when the task calls for them.",
+        "scope": "Published format. Description tokens contribute to discovery cost even for unused skills; loading the body adds context. Format compliance leaves selection accuracy and task utility to the host and evaluator.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "skilllens",
+        "name": "SkillLens",
+        "kind": "research-method",
+        "url": "https://github.com/microsoft/SkillLens",
+        "source": "https://github.com/microsoft/SkillLens",
+        "purpose": "Studies how experience generation, extraction from trajectories and consumption by a target agent each affect the utility of generated instructions. Compare the same extracted skill across consumers before attributing gains to its wording.",
+        "scope": "Microsoft publishes framework code, configs and data. Separate source trajectories from held-out task families: extracting from a near-duplicate solution can inflate apparent transfer.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "resource2skill",
+        "name": "Resource2Skill",
+        "kind": "generator",
+        "url": "https://github.com/microsoft/Resource2Skill",
+        "source": "https://github.com/microsoft/Resource2Skill",
+        "purpose": "Distills human-created multimodal resources into reusable skills. A tutorial or worked example supplies procedural knowledge even when successful agent trajectories are unavailable.",
+        "scope": "Microsoft publishes code, domain examples, fixtures and a skill library. Inspect dependencies and compare the produced artifact with a handwritten procedure on a fresh task; successful extraction alone gives no success rate for the consuming agent.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "skillopt",
+        "name": "SkillOpt",
+        "kind": "research-method",
+        "url": "https://github.com/microsoft/SkillOpt",
+        "source": "https://github.com/microsoft/SkillOpt",
+        "purpose": "Proposes edits to skill text from scored trajectories and accepts candidates through a held-out validation gate. The resulting Markdown can be supplied to the same frozen agent.",
+        "scope": "Microsoft publishes an implementation and package. Edits affect the instruction artifact; supervised fine-tuning would update model weights. Repeated selection can overfit the validation set, so measure the accepted edit once more on untouched tasks.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "skillsbench",
+        "name": "SkillsBench",
+        "kind": "domain-suite",
+        "url": "https://github.com/benchflow-ai/skillsbench",
+        "source": "https://github.com/benchflow-ai/skillsbench",
+        "purpose": "Provides benchmark tasks and verifiers for comparing how agents use procedural skills. Keep the harness and model fixed across skill conditions and inspect whether the intended skill was actually selected.",
+        "scope": "Published benchmark artifacts. Verifier outcomes measure specific tasks; a passing result alone cannot identify whether the skill was used. Keep benchmark answers and verifier details outside the material used to author candidate skills.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]
