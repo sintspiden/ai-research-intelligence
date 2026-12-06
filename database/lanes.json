@@ -3442,6 +3442,35 @@
         "id": "benchmarks",
         "label": "Benchmarks",
         "state": "Record the checkpoint, editable tensor format, editor, calibration passes, decoding settings, target improvement and retained behavior. WeightBench releases tasks and scoring code. WSP-Scope’s default branch contains a project PDF only. Support for editing native quantized deployment formats remains unverified."
+      },
+      {
+        "id": "small-to-large-transfer",
+        "label": "Small-to-Large Post-Training Transfer",
+        "state": "What travels matters. A fitted recipient adapter or folded readout persists in the target weights. Proxy-Tuning instead pays for a logit correction at every decoding step. Plato’s Key temporarily rotates activations fitted on shared known facts: across 20 pairs the median donor-answer flip was 41% versus 55% for self-swap. A dedicated released implementation was not identified. Matching failures in two models alone cannot establish a shared mechanism.",
+        "details": [
+          "Ramp’s PorTAL learns a task representation on Qwen3-1.7B and 4B, freezes it, then fits a recipient LoRA with supervision. Across 14 tasks, Qwen3-8B went from .667 to .792 versus .795 for direct tuning; Gemma-3-4B went from .595 to .767 versus .778. The resulting 98% and 94% describe recovered lift. A separate three-seed Qwen sweep reached about .77 with roughly 500 versus 1,000 examples per task. The inferred adaptation FLOP saving excludes source preparation. Public weights and implementation remain unverified.",
+          "Evidence for inexpensive, durable transfer from a small QLoRA or RLVR donor to a much larger language model remains open. Meaningful comparisons include donor, recipient base and directly trained recipient on held-out tasks, interference on unrelated tasks, calibration data, peak memory, total GPU time including source preparation, and inference overhead."
+        ],
+        "paper_ids": [
+          "arxiv-2610-32581",
+          "arxiv-2610-00929",
+          "arxiv-2508-05232",
+          "arxiv-2505-12021",
+          "arxiv-2401-08565"
+        ],
+        "source_ids": [
+          "portal-transfer",
+          "proxy-code",
+          "orthogonal-code",
+          "wsp-platos-key",
+          "wsp-utd",
+          "wsp-ariadne"
+        ],
+        "related_lanes": [
+          "formal-11",
+          "training-02",
+          "harness-02"
+        ]
       }
     ]
   }

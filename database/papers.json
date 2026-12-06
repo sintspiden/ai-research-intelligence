@@ -1042,5 +1042,47 @@
       "harness-01"
     ],
     "summary": "The authors trained with progressively weaker external control and evaluated checkpoints under four deployment harnesses. Selected 9B and 35B checkpoints with tools alone approached their respective starting models with full support on software question answering. Further withdrawal did not consistently help."
+  },
+  {
+    "id": "arxiv-2401-08565",
+    "date": "2024-01-16",
+    "title": "Tuning Language Models by Proxy",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2401.08565",
+    "url": "https://arxiv.org/abs/2401.08565",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "The tuned-minus-base 7B logit difference steers Llama 2 70B at decoding time, closing 88.1% of the gap averaged over five metric settings. On GSM, accuracy was 9.6% for the base, 32.0% with steering, 51.8% for 70B-chat and 23.0% for the small expert. Compatible predictions and extra inference are required."
+  },
+  {
+    "id": "arxiv-2505-12021",
+    "date": "2025-05-17",
+    "title": "Cross-Model Transfer of Task Vectors via Few-Shot Orthogonal Alignment",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2505.12021",
+    "url": "https://arxiv.org/abs/2505.12021",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "For two independently pretrained vision transformers on eight classifications, labeled alignment raised mean accuracy to 71.90 for embedding edits and 69.90 for LoRA, versus 51.48 and 51.87 for raw transfer. The base scored 51.81 and direct tuning with the same data scored 72.88."
+  },
+  {
+    "id": "arxiv-2508-05232",
+    "date": "2025-08-07",
+    "title": "Cross-LoRA: A Data-Free LoRA Transfer Framework across Heterogeneous LLMs",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2508.05232",
+    "url": "https://arxiv.org/abs/2508.05232",
+    "kind": "preprint",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "summary": "Cross-LoRA projects an already-trained donor adapter using base weights and alignment, without fresh transfer data. Gemma ARC-c rose from .7144 to .7520 (.7355 with direct tuning), while Qwen 3B HellaSwag slipped from .6040 to .6028. The reported 8 GB GPU and roughly 20 minutes cover transfer only. The paper specifies the algorithm; a public implementation remains unverified."
   }
 ]

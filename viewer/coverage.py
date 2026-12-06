@@ -131,7 +131,20 @@ def render(data, records, landscapes):
                 for f in l.get("facets",[]):
                     fid=target+"-"+f["id"]
                     tree.append('<div class="leaf facet">'+link(fid,f["label"])+'</div>')
-                    facets+=f'<section id="{fid}"><h3>{esc(f["label"])}</h3><p>{esc(f["state"])}</p></section>'
+                    body = f'<p>{esc(f["state"])}</p>'
+                    for paragraph in f.get("details", []):
+                        body += f'<p>{esc(paragraph)}</p>'
+                    if "paper_ids" in f:
+                        selected = set(f["paper_ids"])
+                        matches = [p for p in papers if p["id"] in selected and k in p["lanes"]]
+                        require(len(matches) == len(f["paper_ids"]), "Invalid facet paper reference")
+                        body += paper_view("papers-"+k+"-"+f["id"], f["label"], matches)
+                    for source_id in f.get("source_ids", []):
+                        source = sources[source_id]
+                        body += f'<p><a rel="noreferrer" href="{esc(source["url"])}">{esc(source["title"])}</a></p>'
+                    if f.get("related_lanes"):
+                        body += '<p>' + ' · '.join([link(grp, label)] + [link("lane-"+i, lanes[i]["label"]) for i in f["related_lanes"]]) + '</p>'
+                    facets += f'<section id="{fid}"><h3>{esc(f["label"])}</h3>{body}</section>'
                 if have_tools:
                     entry, tools, developments = have_tools
                     landscape = entry["summary"]

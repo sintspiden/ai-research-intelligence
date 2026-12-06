@@ -664,5 +664,20 @@
     "id": "cp-matrix",
     "title": "Commonplace · pinned memory matrix",
     "url": "https://github.com/zby/commonplace/blob/bf2da04db03fb4cb60be52d1bb04e638a79eda79/kb/agentic-systems/comparisons/memory/memory-systems.csv"
+  },
+  {
+    "id": "portal-transfer",
+    "title": "PorTAL · July 1, 2026 author article",
+    "url": "https://labs.ramp.com/research/portal-portable-task-adaptation/"
+  },
+  {
+    "id": "proxy-code",
+    "title": "Proxy-Tuning · author code",
+    "url": "https://github.com/alisawuffles/proxy-tuning"
+  },
+  {
+    "id": "orthogonal-code",
+    "title": "Few-shot orthogonal alignment · author code",
+    "url": "https://github.com/kawakera-lab/CrossModelTransfer"
   }
 ]
