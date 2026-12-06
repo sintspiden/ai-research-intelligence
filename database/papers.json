@@ -1140,5 +1140,47 @@
     "lanes": [
       "training-06"
     ]
+  },
+  {
+    "id": "arxiv-2104-00405",
+    "date": "2021-04-01",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2104.00405",
+    "url": "https://arxiv.org/abs/2104.00405",
+    "title": "Avalanche: an End-to-End Library for Continual Learning",
+    "summary": "The PyTorch library organizes benchmarks into streams of experiences and combines training strategies with evaluation metrics. Replay lets a learner revisit stored examples while retention is evaluated on separate test experiences.",
+    "kind": "preprint",
+    "lanes": [
+      "training-07"
+    ]
+  },
+  {
+    "id": "arxiv-2606-05661",
+    "date": "2026-06-04",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2606.05661",
+    "url": "https://arxiv.org/abs/2606.05661",
+    "title": "Continual Learning Bench: Evaluating Frontier AI Systems in Real-World Stateful Environments",
+    "summary": "Repeated episodes in a shared environment expose whether an agent uses past feedback. The harness records interactions and rewards; database exploration can distinguish discovering usable operations from adapting after a schema change.",
+    "kind": "preprint",
+    "lanes": [
+      "training-07"
+    ]
+  },
+  {
+    "id": "arxiv-2310-06762",
+    "date": "2023-10-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2310.06762",
+    "url": "https://arxiv.org/abs/2310.06762",
+    "title": "TRACE: A Comprehensive Benchmark for Continual Learning in Large Language Models",
+    "summary": "The authors release sequential instruction-training and evaluation code for eight datasets, including math and code. In their reported Llama 2 Chat 13B setup, GSM8K accuracy fell from 28.8% to 2% after training on the sequence.",
+    "kind": "preprint",
+    "lanes": [
+      "training-07"
+    ]
   }
 ]

@@ -2953,5 +2953,45 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "training-07",
+    "title": "Continual learning",
+    "reviewed_on": "2026-12-06",
+    "summary": "An agent can improve across episodes by retrieving a prior observation or discovering a useful database operation while its weights stay fixed. Sequential training instead changes parameters and may erase an earlier skill. Identify what persists across the boundary: environment state, searchable evidence, or a new model checkpoint.",
+    "tools": [
+      {
+        "id": "avalanche",
+        "name": "Avalanche",
+        "kind": "trainer",
+        "url": "https://github.com/ContinualAI/avalanche",
+        "source": "https://arxiv.org/abs/2104.00405",
+        "purpose": "The PyTorch library organizes benchmarks into streams of experiences and combines training strategies with evaluation metrics. Replay lets a learner revisit stored examples while retention is evaluated on separate test experiences.",
+        "scope": "Provides training and evaluation infrastructure. Results depend on task order, replay capacity and the chosen metric; a final aggregate can hide losses on earlier tasks.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "continual-learning-bench",
+        "name": "Continual Learning Bench",
+        "kind": "comparison-benchmark",
+        "url": "https://github.com/pgasawa/continual-learning-bench",
+        "source": "https://arxiv.org/abs/2606.05661",
+        "purpose": "Repeated episodes in a shared environment expose whether an agent uses past feedback. The harness records interactions and rewards; database exploration can distinguish discovering usable operations from adapting after a schema change.",
+        "scope": "A rising reward can reflect retained context, retrieval or familiarity with the environment. The benchmark on its own supplies no evidence that model weights changed.",
+        "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "trace",
+        "name": "TRACE",
+        "kind": "comparison-benchmark",
+        "url": "https://github.com/BeyonderXX/TRACE",
+        "source": "https://arxiv.org/abs/2310.06762",
+        "purpose": "The authors release sequential instruction-training and evaluation code for eight datasets, including math and code. In their reported Llama 2 Chat 13B setup, GSM8K accuracy fell from 28.8% to 2% after training on the sequence.",
+        "scope": "This is a retained-skill result for the reported model and sequence. It cannot establish how much another checkpoint or replay policy will forget.",
+        "reviewed_on": "2026-12-06"
+      }
+    ],
+    "milestones": []
   }
 ]

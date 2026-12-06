@@ -749,5 +749,20 @@
     "id": "peft-harness-hub",
     "title": "Harness Hub · model and harness pairings",
     "url": "https://sintspiden.github.io/ai-research-intelligence/#tool-harness-01-harness-hub"
+  },
+  {
+    "id": "cl-avalanche",
+    "title": "Avalanche · author repository",
+    "url": "https://github.com/ContinualAI/avalanche"
+  },
+  {
+    "id": "cl-continual-learning-bench",
+    "title": "Continual Learning Bench · author repository",
+    "url": "https://github.com/pgasawa/continual-learning-bench"
+  },
+  {
+    "id": "cl-trace",
+    "title": "TRACE · author repository",
+    "url": "https://github.com/BeyonderXX/TRACE"
   }
 ]
