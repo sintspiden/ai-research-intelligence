@@ -2106,5 +2106,83 @@
         "rationale": "Repositioned chunks approximate context-dependent state."
       }
     ]
+  },
+  {
+    "id": "arxiv-2612-16393",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.16393",
+    "title": "CoRoll: Fast and Memory-Efficient Mixed-Version Rollout for Asynchronous RL Post-Training",
+    "url": "https://arxiv.org/abs/2612.16393",
+    "summary": "Each episode retains one behavior policy while neighboring BF16 generations share a dense anchor and exact sparse overwrites. Consumed rollout throughput rose 1.01–2.53× versus PSRL across the tested CUDA clusters, with little gain under low version pressure.",
+    "lanes": [
+      "training-08",
+      "training-09",
+      "runtimes-11"
+    ],
+    "kind": "preprint",
+    "artifact_status": "author-prototype",
+    "relationships": [
+      {
+        "predicate": "requires",
+        "target": "training-08",
+        "evidence_level": "measured",
+        "rationale": "Version binding preserves policy identity across turns and transfers."
+      }
+    ]
+  },
+  {
+    "id": "arxiv-2612-16310",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.16310",
+    "title": "Into the Continuum: Efficient Semi-Continuous Diffusion LLMs",
+    "url": "https://arxiv.org/abs/2612.16310",
+    "summary": "All-parameter training converts dense 1.5B and 7B AR models to semi-continuous block diffusion. Early commitment traded accuracy for throughput at 2,048 context on H200. Code, checkpoints and a training collection are public.",
+    "lanes": [
+      "training-08",
+      "runtimes-01",
+      "weight-space-programming"
+    ],
+    "kind": "preprint",
+    "artifact_status": "public-code-and-weights",
+    "relationships": [
+      {
+        "predicate": "contrasts-with",
+        "target": "weight-space-programming",
+        "evidence_level": "architectural",
+        "rationale": "Conversion requires training and a different sampler. Patch portability is untested."
+      }
+    ]
+  },
+  {
+    "id": "arxiv-2609-17560",
+    "date": "2026-07-22",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2609.17560",
+    "title": "Pay Only for Disagreement: Certified No-Regression Verdicts for Model Updates with Matching Label-Complexity Bounds",
+    "url": "https://arxiv.org/abs/2609.17560",
+    "summary": "December 9 v2 uses a confidence sequence over paired predictions, assigning zero loss difference to exact scored-output agreements. The author replayed 845 streams with one false verdict and 19 inconclusive outcomes. Label savings leave paired prediction costs in place.",
+    "lanes": [
+      "training-08",
+      "training-09",
+      "harness-13",
+      "training-02"
+    ],
+    "kind": "preprint",
+    "artifact_status": "primary-replay-study",
+    "relationships": [
+      {
+        "predicate": "applies-to",
+        "target": "training-09",
+        "evidence_level": "proposed",
+        "rationale": "Repeated promotion needs fresh held-out trials and an allocated error budget."
+      }
+    ],
+    "revision_on": "2026-12-09",
+    "revision_url": "https://arxiv.org/html/2609.17560v2"
   }
 ]

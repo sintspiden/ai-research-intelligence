@@ -3599,6 +3599,36 @@
         "purpose": "Schedules full-weight MoE training with host weight streaming, expert placement and activation replay.",
         "scope": "Apache-2.0 repository materials. The authors describe training code as in preparation; the paper reports multi-GPU measurements.",
         "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "coroll",
+        "name": "CoRoll",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2612.16393",
+        "purpose": "Each episode retains one behavior policy while neighboring BF16 generations share a dense anchor and exact sparse overwrites. Consumed rollout throughput rose 1.01–2.53× versus PSRL across the tested CUDA clusters, with little gain under low version pressure.",
+        "scope": "Author prototype on CUDA. Public implementation and an independent convergence replication remain unverified.",
+        "source": "https://arxiv.org/abs/2612.16393",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "sc-dllm",
+        "name": "SC-dLLM conversion and sampler",
+        "kind": "trainer",
+        "url": "https://github.com/xyangzhou/SC-dLLM",
+        "purpose": "All-parameter training converts dense 1.5B and 7B AR models to semi-continuous block diffusion. Early commitment traded accuracy for throughput at 2,048 context on H200. Code, checkpoints and a training collection are public.",
+        "scope": "Apache-2.0 code. The checkpoint card lacks explicit derivative-weight terms. The reported timing uses one H200.",
+        "source": "https://arxiv.org/abs/2612.16310",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "discern",
+        "name": "DISCERN paired audit",
+        "kind": "research-method",
+        "url": "https://arxiv.org/html/2609.17560v2",
+        "purpose": "December 9 v2 uses a confidence sequence over paired predictions, assigning zero loss difference to exact scored-output agreements. The author replayed 845 streams with one false verdict and 19 inconclusive outcomes. Label savings leave paired prediction costs in place.",
+        "scope": "Requires prediction-determined loss and valid sequential inference. Study replay bundle availability unverified.",
+        "source": "https://arxiv.org/abs/2609.17560",
+        "reviewed_on": "2026-12-13"
       }
     ],
     "milestones": []

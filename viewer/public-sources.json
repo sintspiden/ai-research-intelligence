@@ -16,8 +16,8 @@
   "database/lanes.json": "592841c22deb649d8ac6e7dd4c740a1e29f69ea8c3b7f4253ba5af147ac2c95c",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
-  "database/papers.json": "cc4b75a360f51a5bac43a73e0947690e9beb2a055d6b2a9050512bd7c0441607",
-  "database/landscapes.json": "00487b15fd29e406ddf5defc96c405b29b2c30f88f3531ef73aaec4eb35ede06",
+  "database/papers.json": "f086f17688cb406d6da3c27e9ed13dfc14193c72c7c3bf3e53f8d79ed95c40ba",
+  "database/landscapes.json": "351a5ac0787719392d74e2b739fb74ee934f758db32ca901acde88fdff99c3f4",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -30,5 +30,6 @@
   "investigations/zgcm-environment-task-rsi.md": "941ecbfc90c7e427d4e00de1817d6e877379b84475fb9f183ffa175e6a84e4f7",
   "investigations/low-memory-full-weight-training.md": "c81dc21e268bba599948e5523e429abe7f39fd266477688a1292cbb3fd4ed187",
   "investigations/universal-brain-models.md": "18d378644eaa25ebd8e714c12bfa0746aaebc131fde91f2f1cec82a1fcccaa80",
-  "investigations/inference-topology-kv-restart.md": "c680fbcbd0df840ce533214af8c11ea41f417341a25f0c08ccbf1ddf3da7db09"
+  "investigations/inference-topology-kv-restart.md": "c680fbcbd0df840ce533214af8c11ea41f417341a25f0c08ccbf1ddf3da7db09",
+  "investigations/resource-aware-post-training.md": "9b0154f8966bfe72bffc922f4dfce6cc50460af29017c8abd6bf8dedc00e3ea1"
 }
