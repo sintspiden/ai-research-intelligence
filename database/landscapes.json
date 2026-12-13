@@ -350,7 +350,7 @@
     "schema_version": 1,
     "lane_id": "formal-01",
     "title": "Theorem proving",
-    "reviewed_on": "2026-12-05",
+    "reviewed_on": "2026-12-13",
     "summary": "Lean checks a proof against a formal statement. This does not validate translation from informal intent.",
     "tools": [
       {
@@ -362,9 +362,52 @@
         "scope": "Checks the stated theorem. The intended requirements and downstream implementation need their own conformance evidence.",
         "source": "https://lean-lang.org/doc/reference/latest",
         "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "hironaka-char-zero",
+        "name": "Hironaka characteristic-zero formalization",
+        "kind": "research-method",
+        "purpose": "Released Lean library with a dependency blueprint and fixed theorem interfaces.",
+        "scope": "Project Comparator checked 18 named targets. The authors report a multi-phase production process and estimates of its costs.",
+        "url": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvcmVzb2x1dGlvbi1vZi1zaW5ndWxhcml0aWVzLm1k",
+        "source": "https://resolution.org/post/formalizing-resolution-of-singularities",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "anonymous-resolution",
+        "name": "Anonymous positive- and mixed-characteristic project",
+        "kind": "research-method",
+        "purpose": "IAS recipients report compiling the supplied Lean sources. A subsequent independent report covers 42 targets on the original toolchain.",
+        "scope": "Generated expositions carry an explicit disclaimer. The construction process is unknown; statement interpretation and downstream reuse require separate evidence.",
+        "url": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvcmVzb2x1dGlvbi1vZi1zaW5ndWxhcml0aWVzLm1k",
+        "source": "https://www.math.ias.edu/~bhatt/resolutions/index.html",
+        "reviewed_on": "2026-12-13"
       }
     ],
-    "milestones": []
+    "milestones": [
+      {
+        "id": "hironaka-char-zero-report",
+        "date": "2026-10-06",
+        "title": "Hironaka characteristic-zero formalization",
+        "change": "Released Lean library with a dependency blueprint and fixed theorem interfaces.",
+        "source": "https://resolution.org/post/formalizing-resolution-of-singularities",
+        "kind": "release",
+        "tools": [
+          "hironaka-char-zero"
+        ]
+      },
+      {
+        "id": "anonymous-resolution-report",
+        "date": "2026-12-06",
+        "title": "Anonymous positive- and mixed-characteristic project",
+        "change": "IAS recipients report compiling the supplied Lean sources. A subsequent independent report covers 42 targets on the original toolchain.",
+        "source": "https://www.math.ias.edu/~bhatt/resolutions/index.html",
+        "kind": "release",
+        "tools": [
+          "anonymous-resolution"
+        ]
+      }
+    ]
   },
   {
     "schema_version": 1,
