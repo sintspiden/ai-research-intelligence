@@ -3114,7 +3114,7 @@
     "lane_id": "training-04",
     "title": "Automated curriculum generation",
     "summary": "A curriculum changes which tasks the learner sees next. Robust PLR revisits selected levels; ACCEL edits promising levels; PAIRED trains a level designer from differences in student performance. Absolute Zero lets a language model propose and solve verifiable reasoning problems. EnvOpt uses recurring failures to construct new executable environments. Judge progress on independently chosen task families with a frozen verifier. Count generation and validation costs as well as learner updates: replay cycles and gradient steps can differ.",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-13",
     "tools": [
       {
         "id": "dcd",
@@ -3135,9 +3135,103 @@
         "purpose": "In proposer and solver roles, one model generates deduction, induction and abduction tasks involving small programs. Execution validates tasks and answers; solver performance helps set the proposer’s difficulty signal.",
         "scope": "The authors release code, checkpoints and logs and report separate math and coding evaluations. The curriculum depends on the starting model and execution-based verifier. Its scores leave transfer to unrelated software tasks open.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "zgcm-bf16",
+        "name": "ZGCM-1.5-27B BF16",
+        "kind": "research-method",
+        "purpose": "Official joint-SFT checkpoint, Apache-2.0.",
+        "scope": "Eleven shards total 54,713,606,472 bytes. Configured context capacity does not measure occupied-context performance.",
+        "url": "https://huggingface.co/zgcagi/ZGCM-1.5-27B/tree/7e251cf429d852cc3620c0945489a92e570e6a7a",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvemdjbS1lbnZpcm9ubWVudC10YXNrLXJzaS5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "zgcm-w4a8",
+        "name": "ZGCM-1.5-27B MXFP4",
+        "kind": "research-method",
+        "purpose": "Official quantization-aware W4A8 checkpoint, Apache-2.0.",
+        "scope": "Separate training from the common base. Eleven shards total 18,978,035,432 bytes.",
+        "url": "https://huggingface.co/zgcagi/ZGCM-1.5-27B-MXFP4/tree/80ecfd07e32bfce9f18e4cf47c5b6215569c580f",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvemdjbS1lbnZpcm9ubWVudC10YXNrLXJzaS5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "zgcm-infer",
+        "name": "ZGCM-Infer",
+        "kind": "runtime",
+        "purpose": "Apache-2.0 serving plugin for the official quantized checkpoint.",
+        "scope": "Documented Linux CUDA H100 path with vLLM 0.31.0 and Humming 0.1.16.",
+        "url": "https://github.com/zgcagi/ZGCM-Infer/tree/29a952b10e6e188ce713a771a8e5f555c96dedba",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvemdjbS1lbnZpcm9ubWVudC10YXNrLXJzaS5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "zgcm-gguf",
+        "name": "ZGCM third-party GGUF conversions",
+        "kind": "packaging",
+        "purpose": "Apache-2.0 post-training conversions of the BF16 release.",
+        "scope": "Q4_K_M and IQ4_XS file sizes exclude KV cache and working memory. Quality on this model remains unverified.",
+        "url": "https://huggingface.co/bartowski/zgcagi_ZGCM-1.5-27B-GGUF/tree/a6c071e192fd1b2e5280bfdb5c562472adb55180",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvemdjbS1lbnZpcm9ubWVudC10YXNrLXJzaS5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "zgcm-data",
+        "name": "ZGCM trajectory collection",
+        "kind": "dataset",
+        "purpose": "Aggregate release of selected historical interaction records, MIT subject to upstream terms.",
+        "scope": "The export excludes execution environments and evaluation runtimes. Record counts differ from packed training windows.",
+        "url": "https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvemdjbS1lbnZpcm9ubWVudC10YXNrLXJzaS5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "zgcm-trainer",
+        "name": "ZGCM FP8 training infrastructure",
+        "kind": "trainer",
+        "purpose": "Released Apache-2.0 supervised-training infrastructure.",
+        "scope": "Reference CUDA stack includes Megatron, Transformer Engine and FlashAttention-3. Serving availability and full training reproducibility are separate.",
+        "url": "https://github.com/zgcagi/ZGCM-1.5",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvemdjbS1lbnZpcm9ubWVudC10YXNrLXJzaS5tZA",
+        "reviewed_on": "2026-12-13"
       }
     ],
-    "milestones": []
+    "milestones": [
+      {
+        "id": "zgcm-bf16-record",
+        "date": "2026-12-06",
+        "title": "Joint post-training study published",
+        "change": "Four of six held-out families improved relative to the common base.",
+        "source": "https://arxiv.org/abs/2612.09708",
+        "kind": "research",
+        "tools": [
+          "zgcm-bf16"
+        ]
+      },
+      {
+        "id": "zgcm-gguf-record",
+        "date": "2026-12-08",
+        "title": "Third-party GGUF conversions published",
+        "change": "Post-hoc conversion from the BF16 release.",
+        "source": "https://huggingface.co/bartowski/zgcagi_ZGCM-1.5-27B-GGUF/tree/a6c071e192fd1b2e5280bfdb5c562472adb55180",
+        "kind": "release",
+        "tools": [
+          "zgcm-gguf"
+        ]
+      },
+      {
+        "id": "zgcm-w4a8-record",
+        "date": "2026-12-10",
+        "title": "Official W4A8 serving artifacts available",
+        "change": "A separate quantization-aware checkpoint and public H100 inference plugin are documented.",
+        "source": "https://github.com/zgcagi/ZGCM-Infer/tree/29a952b10e6e188ce713a771a8e5f555c96dedba",
+        "kind": "release",
+        "tools": [
+          "zgcm-w4a8"
+        ]
+      }
+    ]
   },
   {
     "schema_version": 1,

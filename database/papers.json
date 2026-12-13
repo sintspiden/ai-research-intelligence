@@ -1383,5 +1383,24 @@
       "video-02",
       "video-11"
     ]
+  },
+  {
+    "id": "arxiv-2612-09708",
+    "date": "2026-12-06",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.09708",
+    "url": "https://arxiv.org/abs/2612.09708",
+    "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+    "summary": "People used failures to shape tasks and selected demonstrations for supervised training without appended skills. All 16 targeted settings improved over the base, but two of six held-out families regressed. The matched SFT speedup excludes data collection.",
+    "kind": "preprint",
+    "lanes": [
+      "training-04",
+      "training-05",
+      "training-08",
+      "training-09",
+      "harness-09",
+      "runtimes-06"
+    ]
   }
 ]
