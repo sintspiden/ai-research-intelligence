@@ -3348,7 +3348,7 @@
     "lane_id": "training-08",
     "title": "Efficient post-training",
     "summary": "For supervised fine-tuning on fixed examples, TRL with PEFT can update adapters without running a rollout service. Online RL adds two stages: generate attempts and verify their outcomes. A faster learner helps little if it waits for long generations or slow checks. Compare time and total accelerator-hours to the same held-out quality target.",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-13",
     "tools": [
       {
         "id": "verl",
@@ -3369,6 +3369,166 @@
         "purpose": "Provides Ray-based RL training recipes, including a hybrid-engine math example and asynchronous rollout options. Placement controls how generation and training workers share accelerators.",
         "scope": "The upstream examples specify hardware-dependent serving and training stacks. Resource placement and asynchronous sampling change different parts of the workload; either can change time to a given quality target.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "slideformer",
+        "name": "SlideFormer",
+        "kind": "trainer",
+        "url": "https://github.com/RegiaYoung/SlideFormer",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Host-resident parameter windows, pooled GPU buffers, streamed gradients and CPU optimization. Optional NVMe placement extends activation and optimizer capacity.",
+        "scope": "Apache-2.0. RX 7900 XT and RTX 4090 consumer platforms used 256 GB host RAM and 1,024-token synthetic loads. The 123B-plus headline comes from NVIDIA hardware.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "lohan",
+        "name": "LoHan",
+        "kind": "trainer",
+        "url": "https://github.com/RC4ML/LoHan",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Coordinates parameter, optimizer and activation traffic with active gradient offload and CPU updates.",
+        "scope": "Apache-2.0. The 175B capacity case combines RTX 4090, 256 GB host RAM and multiple SSDs. Small batches leave fewer opportunities to hide I/O.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "musubi",
+        "name": "Musubi-tuner",
+        "kind": "trainer",
+        "url": "https://github.com/kohya-ss/musubi-tuner",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Classic block exchange supports trainable diffusion blocks. The H2D-only path uses immutable host weights and reuses GPU buffers for adapter training.",
+        "scope": "Apache-2.0 core with separate notices. A 3090 Qwen-Image LoRA example with 40 blocks took about 14 versus 11 seconds/sample. This is evidence for frozen-base streaming.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "zero-infinity",
+        "name": "DeepSpeed ZeRO-3 / Infinity",
+        "kind": "trainer",
+        "url": "https://github.com/deepspeedai/DeepSpeed",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Partitions optimizer state, then gradients, then parameters across successive ZeRO stages. Stage 3 separately supports parameter and optimizer offload to CPU or NVMe.",
+        "scope": "Apache-2.0. CPU updates, asynchronous I/O and device-specific extension support need separate qualification. On one rank, smaller materialized groups can help even without sharding savings.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "fsdp2",
+        "name": "PyTorch FSDP / FSDP2",
+        "kind": "trainer",
+        "url": "https://docs.pytorch.org/docs/stable/distributed/fsdp.fully_shard.html",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "FSDP1 groups flat parameters; FSDP2 uses per-parameter DTensor shards. Materialization, resharding and CPUOffloadPolicy control device residency.",
+        "scope": "BSD-3-Clause. Count whole-group gather and overlapping prefetch. CPU offload supplies no native NVMe optimizer tier.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "lomo",
+        "name": "LOMO and AdaLomo",
+        "kind": "trainer",
+        "url": "https://github.com/OpenLMLab/LOMO",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "LOMO consumes gradients in backward for SGD-like updates. AdaLomo uses factored second moments. Both can update the base tensors.",
+        "scope": "MIT. At length 1,024 and batch one, LOMO reports 7B on one RTX 3090 at 13.61 GB and 769.92 tokens/s; 65B used eight cards at 19.18 GB and 4.93 tokens/s per GPU.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "galore",
+        "name": "GaLore",
+        "kind": "research-method",
+        "url": "https://github.com/jiaweizzhao/GaLore",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Projects gradients into periodically refreshed subspaces for optimizer updates, then maps updates back into full-sized weights.",
+        "scope": "Apache-2.0. Authors report 7B on one 24 GB 4090 and up to 63.3% total memory savings with 8-bit GaLore in their comparison. Basis refresh costs time.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "q-galore",
+        "name": "Q-GaLore",
+        "kind": "research-method",
+        "url": "https://github.com/VITA-Group/Q-GaLore",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Updates INT8 base weights with stochastic rounding and INT4 projection bases. Layer-specific refresh changes compute and arithmetic.",
+        "scope": "Apache-2.0. The paper’s 7B/16 GB RTX 4060 Ti result and the repository’s specific 15.26 GB A6000 run use different configurations.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "optim-in-backward",
+        "name": "PyTorch optimizer in backward",
+        "kind": "research-method",
+        "url": "https://docs.pytorch.org/tutorials/intermediate/optimizer_step_in_backward_tutorial.html",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Post-accumulation hooks consume parameter gradients early, reducing their lifetime and optimizer workspace.",
+        "scope": "BSD-3-Clause PyTorch primitive. The CUDA ViT-L/16 example reduces peak memory from about 6 to 4 GB. Effective-batch accumulation, clipping and collective reductions can prevent an immediate update.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "gemini",
+        "name": "Colossal-AI Gemini",
+        "kind": "trainer",
+        "url": "https://github.com/hpcaitech/ColossalAI",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Profiles demand and schedules chunks between CPU and GPU. PatrickStar is its chunk-management antecedent.",
+        "scope": "Apache-2.0. LoHan compared Gemini in Colossal-AI 0.3.5 on RTX 4090. That version-specific comparison supplies no current Radeon measurement.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "ring-attention",
+        "name": "Ring Attention",
+        "kind": "research-method",
+        "url": "https://github.com/haoliuhl/ringattention",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Distributes sequence blocks and overlaps key/value transfers with attention compute.",
+        "scope": "Apache-2.0 author JAX implementation. Collective bandwidth, device count and kernel support matter. Optimizer storage and quadratic full-attention work remain.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "accelerate",
+        "name": "Hugging Face Accelerate",
+        "kind": "trainer",
+        "url": "https://github.com/huggingface/accelerate",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Training integrations configure FSDP or DeepSpeed. State ownership and offloading follow the selected backend.",
+        "scope": "Apache-2.0. Big Model Inference device dispatch has different semantics from a training backend.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "torchtitan",
+        "name": "TorchTitan",
+        "kind": "trainer",
+        "url": "https://github.com/pytorch/torchtitan",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Combines FSDP2, tensor, pipeline, context and expert parallelism with activation and distributed checkpointing.",
+        "scope": "BSD-3-Clause. The PyTorch 1M-context Llama 3 8B demonstration used 32 H100s. AMD’s port and Primus integration require platform-specific evidence.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "lazytrain",
+        "name": "LazyTrain",
+        "kind": "trainer",
+        "url": "https://github.com/DataArcTech/LazyTrain",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Schedules GPU retention, host or SSD activation spill, and recomputation.",
+        "scope": "Apache-2.0. Its measured 27B H800 configuration does not transfer directly to the smaller RTX 3090 configurations.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "megatrain",
+        "name": "MegaTrain",
+        "kind": "trainer",
+        "url": "https://github.com/DLYuanGod/MegaTrain",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Uses host-owned state, transient GPU layer buffers and overlapping CPU updates.",
+        "scope": "Apache-2.0. Single-GPU 100B-plus capacity depends on a high-memory host.",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "oom-moe",
+        "name": "OOM-MoE",
+        "kind": "trainer",
+        "url": "https://github.com/RegiaYoung/OOM-MoE",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbG93LW1lbW9yeS1mdWxsLXdlaWdodC10cmFpbmluZy5tZA",
+        "purpose": "Schedules full-weight MoE training with host weight streaming, expert placement and activation replay.",
+        "scope": "Apache-2.0 repository materials. The authors describe training code as in preparation; the paper reports multi-GPU measurements.",
+        "reviewed_on": "2026-12-13"
       }
     ],
     "milestones": []

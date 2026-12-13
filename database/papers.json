@@ -1402,5 +1402,328 @@
       "harness-09",
       "runtimes-06"
     ]
+  },
+  {
+    "id": "arxiv-2612-15803",
+    "date": "2026-12-09",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.15803",
+    "url": "https://arxiv.org/abs/2612.15803",
+    "title": "vCheck: Formally Verified Checkpointing for LLM Training",
+    "summary": "vCheck proves recovery of a complete version’s bytes under stated survival and durability assumptions. Dense 6.7–13B runs on eight B200s came within 2% of the no-checkpoint baseline for every-step memory checkpoints. Serialization, optimizer completeness and later nondeterminism remain separate.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08",
+      "formal-01"
+    ]
+  },
+  {
+    "id": "arxiv-2611-11364",
+    "date": "2026-11-08",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.11364",
+    "url": "https://arxiv.org/abs/2611.11364",
+    "title": "OOM: Offload-Optimized Full-Parameter MoE Training via Memory-Execution Co-Design",
+    "summary": "OOM-MoE schedules expert execution and activation replay across a node. Authors report 512K context on four RTX 4090s and 1M on four H100s, with 4.08× and 1.58× geometric-mean throughput against their matched-batch FSDP2 CPU-offload baselines, respectively. Training code was listed as in preparation.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2609-34162",
+    "date": "2026-09-28",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2609.34162",
+    "url": "https://arxiv.org/abs/2609.34162",
+    "title": "SlideDP: Scaling Host-Resident LLM Fine-Tuning Across Multiple GPUs",
+    "summary": "SlideDP coordinates synchronous layer streaming through shared host resources. The authors report 72B on four RTX 4090s and a separate 14B, 256K-context case on four H100s. Tokens per step can span several sequences.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2608-11919",
+    "date": "2026-08-12",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2608.11919",
+    "url": "https://arxiv.org/abs/2608.11919",
+    "title": "LazyTrain: Limited-resource Allocation toward Zero-waste Yield Optimization in Large Language Model Training",
+    "summary": "LazyTrain jointly places saved activations in GPU, host or storage and chooses when to recompute. Its Qwen3.6-27B H800 result was 1,361 tokens/s at batch 72 and 68.84 GB peak; the consumer GPU sweep used other configurations.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2612-13730",
+    "date": "2026-08-11",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.13730",
+    "url": "https://arxiv.org/abs/2612.13730",
+    "title": "KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning",
+    "summary": "KT-FT schedules CPU expert computation alongside GPU attention. Its 671B low-VRAM example uses LoRA at 2K tokens; a 16K-token batch in the scalability comparison is a distinct measurement.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2604-05091",
+    "date": "2026-04-06",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2604.05091",
+    "url": "https://arxiv.org/abs/2604.05091",
+    "title": "MegaTrain: Full Precision Training of 100B+ Parameter Large Language Models on a Single GPU",
+    "summary": "MegaTrain makes host RAM the owner of training state and uses GPU buffers for successive layers. Its single-GPU 100B-plus demonstration depends on high host capacity.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2603-16428",
+    "date": "2026-03-17",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2603.16428",
+    "url": "https://arxiv.org/abs/2603.16428",
+    "title": "An Efficient Heterogeneous Co-Design for Fine-Tuning on a Single GPU",
+    "summary": "SlideFormer streams trainable layers and stages gradients for a host optimizer. The RX 7900 XT experiments used short synthetic sequences and a 256 GB host; the largest model claim belongs to a different platform.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2505-12242",
+    "date": "2025-05-18",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2505.12242",
+    "url": "https://arxiv.org/abs/2505.12242",
+    "title": "ZenFlow: Enabling Stall-Free Offloading for LLM Training",
+    "summary": "ZenFlow prioritizes selected gradients and overlaps CPU work with GPU computation. Its asynchronous updates change the timing of parameter updates relative to synchronous AdamW.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2410-06511",
+    "date": "2024-10-09",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2410.06511",
+    "url": "https://arxiv.org/abs/2410.06511",
+    "title": "TorchTitan: One-stop PyTorch native solution for production ready LLM pre-training",
+    "summary": "TorchTitan composes native PyTorch parallelism and checkpointing for distributed training. A topology-specific scaling result requires the device count and interconnect to be interpreted.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2408-10013",
+    "date": "2024-08-19",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2408.10013",
+    "url": "https://arxiv.org/abs/2408.10013",
+    "title": "SSDTrain: An Activation Offloading Framework to SSDs for Faster Large Language Model Training",
+    "summary": "SSDTrain places saved activations on SSD to reduce GPU occupancy. This addresses a different set of bytes from the optimizer’s master weights and moments.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2407-08296",
+    "date": "2024-07-11",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2407.08296",
+    "url": "https://arxiv.org/abs/2407.08296",
+    "title": "Q-GaLore: Quantized GaLore with INT4 Projection and Layer-Adaptive Low-Rank Gradients",
+    "summary": "Q-GaLore combines low-precision trainable weights with quantized projection bases and adaptive refresh. The paper reports a 7B pretraining case on a 16 GB RTX 4060 Ti.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2406-08334",
+    "date": "2024-06-12",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2406.08334",
+    "url": "https://arxiv.org/abs/2406.08334",
+    "title": "ProTrain: Efficient LLM Training via Memory-Aware Techniques",
+    "summary": "ProTrain searches placements for model chunks and activations under a memory budget. Transfer scheduling and recomputation determine the cost of the resulting fit.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2403-06504",
+    "date": "2024-03-11",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2403.06504",
+    "url": "https://arxiv.org/abs/2403.06504",
+    "title": "LoHan: Low-Cost High-Performance Framework to Fine-Tune 100B Model on a Consumer GPU",
+    "summary": "LoHan overlaps gradients, storage traffic and CPU updates. On its 13B RTX 4090 comparison it reports 2.32× ZeRO-Offload, 3.46× ZeRO-Infinity and 8.02× Gemini; the SSD count and software versions matter.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2403-03507",
+    "date": "2024-03-06",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2403.03507",
+    "url": "https://arxiv.org/abs/2403.03507",
+    "title": "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection",
+    "summary": "GaLore retains full-size trainable matrices but projects gradients for optimizer-state updates. Its 7B single-4090 result does not remove the cost of storing all working weights.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2310-10195",
+    "date": "2023-10-16",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2310.10195",
+    "url": "https://arxiv.org/abs/2310.10195",
+    "title": "AdaLomo: Low-memory Optimization with Adaptive Learning Rate",
+    "summary": "AdaLomo adds factored second moments to low-memory full-parameter updates. Its 7B and 13B comparisons test a different optimizer from unfactored AdamW.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2310-01889",
+    "date": "2023-10-03",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2310.01889",
+    "url": "https://arxiv.org/abs/2310.01889",
+    "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context",
+    "summary": "Ring Attention rotates blocks of keys and values across devices and overlaps communication with exact attention. Sequence distribution reduces per-device storage but retains total full-attention work.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2306-09782",
+    "date": "2023-06-16",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2306.09782",
+    "url": "https://arxiv.org/abs/2306.09782",
+    "title": "Full Parameter Fine-tuning for Large Language Models with Limited Resources",
+    "summary": "LOMO consumes gradients during backward for an SGD-like update. The reported 7B and 65B runs use different GPU counts and cannot establish a scale-independent speedup.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2304-11277",
+    "date": "2023-04-21",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2304.11277",
+    "url": "https://arxiv.org/abs/2304.11277",
+    "title": "PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel",
+    "summary": "FSDP shards training state across data-parallel ranks and materializes parameter groups for compute. On one rank, CPU placement can still help, while the sharding divisor remains one.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2205-05198",
+    "date": "2022-05-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2205.05198",
+    "url": "https://arxiv.org/abs/2205.05198",
+    "title": "Reducing Activation Recomputation in Large Transformer Models",
+    "summary": "Selective recomputation chooses which activations to regenerate in backward. The savings trade additional computation against storing intermediate tensors.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2110-02861",
+    "date": "2021-10-06",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2110.02861",
+    "url": "https://arxiv.org/abs/2110.02861",
+    "title": "8-bit Optimizers via Block-wise Quantization",
+    "summary": "Blockwise 8-bit optimizers compress optimizer statistics. The arithmetic and stability evidence must be considered separately from device placement.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2108-05818",
+    "date": "2021-08-12",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2108.05818",
+    "url": "https://arxiv.org/abs/2108.05818",
+    "title": "PatrickStar: Parallel Training of Pre-trained Models via Chunk-based Memory Management",
+    "summary": "PatrickStar manages training state in chunks across host and accelerator memory. Chunk placement is a precursor to Gemini and makes transfer bandwidth a first-class constraint.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-2104-07857",
+    "date": "2021-04-16",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2104.07857",
+    "url": "https://arxiv.org/abs/2104.07857",
+    "title": "ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning",
+    "summary": "ZeRO-Infinity extends partitioned training to CPU and NVMe tiers. Offloading can preserve a conventional optimizer, with additional storage traffic and staging buffers.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
+  },
+  {
+    "id": "arxiv-1604-06174",
+    "date": "2016-04-21",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/1604.06174",
+    "url": "https://arxiv.org/abs/1604.06174",
+    "title": "Training Deep Nets with Sublinear Memory Cost",
+    "summary": "Activation checkpointing retains selected intermediates and recomputes the remainder. It changes activation storage independently of optimizer-state size.",
+    "kind": "preprint",
+    "lanes": [
+      "training-08"
+    ]
   }
 ]

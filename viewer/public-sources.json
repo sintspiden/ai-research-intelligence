@@ -16,8 +16,8 @@
   "database/lanes.json": "75936e130714bc3fa55881b9e551a25a1a82db28b34b62054596398bdbb86551",
   "database/coverage-schema.json": "f75357e4a4c100b7b4a7a2888883bfe8ac9f07d48287958eb3386b838cf7edbc",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
-  "database/papers.json": "63e1f14e67ab1e4c5217017a89e92593540136aa162a8f4aa16b42cd4bc49eed",
-  "database/landscapes.json": "985f1e04743e0950413a9204f73fa6a2fb04d93fdcf1fe76c2dc1221f51dab73",
+  "database/papers.json": "6b883325878622db921b3261d57c8f4b8f01152500b09e0e7da10236f2b3b2da",
+  "database/landscapes.json": "5539c0b64d7b8cf90af29e476778f29f02696bf43045ea58ca230c3183c9c18a",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -27,5 +27,6 @@
   "investigations/resolution-of-singularities.md": "4d46e24de3bf2d82c994601bc94f83a420fb0a4b2a62873f4b64e0e6d298c664",
   "investigations/pan2.md": "766d33b4c11377a7d519b6a799aab094acc6070092a8b186619bfa18f80c7d26",
   "investigations/lynx-elixir-lean.md": "88de12d7a749895fb95b84a5c6f5b2043d9dddac74fb44bec539ee44e829280d",
-  "investigations/zgcm-environment-task-rsi.md": "941ecbfc90c7e427d4e00de1817d6e877379b84475fb9f183ffa175e6a84e4f7"
+  "investigations/zgcm-environment-task-rsi.md": "941ecbfc90c7e427d4e00de1817d6e877379b84475fb9f183ffa175e6a84e4f7",
+  "investigations/low-memory-full-weight-training.md": "c81dc21e268bba599948e5523e429abe7f39fd266477688a1292cbb3fd4ed187"
 }
