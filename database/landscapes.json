@@ -2702,7 +2702,7 @@
     "schema_version": 1,
     "lane_id": "harness-13",
     "title": "Automated quality assurance",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-13",
     "summary": "A graph can pass schema validation, enter a queue and finish while still exporting the wrong image. Give each release check an observable pass condition: validate the document, verify the consumer/provider exchange, run a known user scenario and inspect its saved artifact. For example, swap two compatible graph outputs in a fixture: the shape check should still pass, while the artifact check should fail. Bind results to the revision, fixtures and reviewed baseline. Track intermittent failures and hardware-sensitive quality measures separately from deterministic assertions; a retry that passes still counts as an intermittent failure.",
     "tools": [
       {
@@ -2754,6 +2754,16 @@
         "purpose": "A valid submitted prompt receives a queue identifier. Follow the corresponding execution result and inspect its actual outputs. A release fixture can assert the expected image dimensions and a known region of a deterministic transform.",
         "scope": "Queue acceptance establishes that validation passed. Completion and artifact quality need separate checks. For stochastic generation, pin model, seed and backend, then report quality variation separately from deterministic dimensions or file-format checks.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "evidencequest",
+        "name": "EvidenceQuest",
+        "kind": "comparison-benchmark",
+        "url": "https://github.com/Polygl0t/EvidenceQuest",
+        "purpose": "Inspect a frozen pt-BR web snapshot, numeric answer grader and distinct provenance records.",
+        "scope": "120 tasks. The snapshot, compatible serving environment and grading configuration are separate dependencies. Trace and mirrored-page terms need separate review.",
+        "source": "https://arxiv.org/abs/2612.16826",
+        "reviewed_on": "2026-12-13"
       }
     ],
     "milestones": []

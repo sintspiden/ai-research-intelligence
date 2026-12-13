@@ -2180,9 +2180,109 @@
         "target": "training-09",
         "evidence_level": "proposed",
         "rationale": "Repeated promotion needs fresh held-out trials and an allocated error budget."
+      },
+      {
+        "predicate": "potentially-uses",
+        "target": "arxiv-2612-16826",
+        "evidence_level": "proposed",
+        "rationale": "Paired grading applies when equal outputs guarantee equal scored loss."
       }
     ],
     "revision_on": "2026-12-09",
     "revision_url": "https://arxiv.org/html/2609.17560v2"
+  },
+  {
+    "id": "arxiv-2612-16953",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.16953",
+    "title": "Reliability Must Be A Protocol-Level Requirement of the Agentic Web",
+    "url": "https://arxiv.org/abs/2612.16953",
+    "summary": "ACP checks domain postconditions before commitment. Deterministic-oracle sessions recorded zero false completions, including a comparison where both approaches solved zero tasks. Different models and noise levels limit attribution to the protocol.",
+    "lanes": [
+      "formal-10",
+      "harness-09",
+      "harness-14"
+    ],
+    "kind": "preprint",
+    "artifact_status": "author-prototype",
+    "relationships": []
+  },
+  {
+    "id": "arxiv-2612-16826",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.16826",
+    "title": "EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents",
+    "url": "https://arxiv.org/abs/2612.16826",
+    "summary": "A frozen Portuguese web collection and typed numerical grader support repeatable evaluation on 120 tasks. Agreement on the final number leaves the evidence chain and task provenance to separate checks.",
+    "lanes": [
+      "training-01",
+      "training-02",
+      "formal-11",
+      "harness-13"
+    ],
+    "kind": "preprint",
+    "artifact_status": "public-harness-and-data",
+    "relationships": [
+      {
+        "predicate": "informs",
+        "target": "arxiv-2612-16953",
+        "evidence_level": "proposed",
+        "rationale": "Pinned evidence could support an independently checked postcondition."
+      }
+    ]
+  },
+  {
+    "id": "arxiv-2612-16477",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.16477",
+    "title": "When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents",
+    "url": "https://arxiv.org/abs/2612.16477",
+    "summary": "The defensive study separates authorization disposition from session liveness across 1,498 sandboxed runs. An unavailable decision leaves a protected effect unauthorized. Terminal behavior requires its own observation.",
+    "lanes": [
+      "harness-09",
+      "formal-07",
+      "formal-10"
+    ],
+    "kind": "preprint",
+    "artifact_status": "defensive-primary-study",
+    "relationships": [
+      {
+        "predicate": "motivates",
+        "target": "arxiv-2612-16953",
+        "evidence_level": "architectural",
+        "rationale": "Acceptance and authorization need distinct decisions and explicit uncertainty."
+      }
+    ]
+  },
+  {
+    "id": "arxiv-2612-15895",
+    "date": "2026-12-09",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.15895",
+    "title": "Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation",
+    "url": "https://arxiv.org/abs/2612.15895",
+    "summary": "Six kernel workloads yielded a 10.3× geometric mean against the original baseline and 2.24× under matched BF16 precision. Ragged shapes and end-to-end time qualify isolated measurements.",
+    "lanes": [
+      "runtimes-03",
+      "formal-09",
+      "harness-13"
+    ],
+    "kind": "preprint",
+    "artifact_status": "primary-technical-perspective",
+    "relationships": [
+      {
+        "predicate": "informs",
+        "target": "formal-09",
+        "evidence_level": "scoped",
+        "rationale": "Differential numerical checks need held-out shapes and matched precision."
+      }
+    ]
   }
 ]

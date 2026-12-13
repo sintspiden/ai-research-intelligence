@@ -864,5 +864,46 @@
     "id": "ubm-project-report",
     "title": "Universal Brain Model · December 9 project report",
     "url": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf"
+  },
+  {
+    "id": "formal-methods-theater",
+    "title": "Formal Methods Theater",
+    "url": "https://buttondown.com/hillelwayne/archive/formal-methods-theater/",
+    "published_on": "2026-12-10",
+    "artifact_status": "primary-practitioner-article",
+    "lanes": [
+      "formal-07",
+      "formal-10",
+      "harness-14"
+    ],
+    "relationships": [
+      {
+        "predicate": "qualifies",
+        "target": "elixir-set-theoretic-types-lean",
+        "evidence_level": "architectural",
+        "rationale": "Law scope and translation fidelity govern the interpretation of a proof."
+      }
+    ]
+  },
+  {
+    "id": "elixir-set-theoretic-types-lean",
+    "title": "Formal verification of Elixir’s set-theoretic types",
+    "url": "https://dashbit.co/blog/formal-verification-of-elixir-set-theoretic-types",
+    "published_on": "2026-12-10",
+    "artifact_status": "public-proof-tree",
+    "lanes": [
+      "formal-01",
+      "formal-07",
+      "formal-06",
+      "harness-13"
+    ],
+    "relationships": [
+      {
+        "predicate": "uses",
+        "target": "tool-formal-01-lynx",
+        "evidence_level": "author-reported",
+        "rationale": "The published laws use the existing Lynx translator."
+      }
+    ]
   }
 ]
