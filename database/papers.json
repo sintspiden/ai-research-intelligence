@@ -1725,5 +1725,201 @@
     "lanes": [
       "training-08"
     ]
+  },
+  {
+    "id": "arxiv-2612-03188",
+    "date": "2026-12-02",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.03188",
+    "url": "https://arxiv.org/abs/2612.03188",
+    "title": "Paired Evaluation of Reader- and Question-Level Response Information for Eye-Tracking-Based Reading-Comprehension Prediction",
+    "summary": "Across 7,918 reading trials, earlier answers improved pooled predictions but did not improve within-reader ranking. Item features left only 0.3–0.5 AUROC points of additional question-label gain. Gaze and actual correctness provide a useful non-neural comparison.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2611-32825",
+    "date": "2026-11-24",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.32825",
+    "url": "https://arxiv.org/abs/2611.32825",
+    "title": "EEG-World: Context-Conditioned Dynamics of the Watching Brain",
+    "summary": "Six seconds of recorded EEG plus audiovisual features forecast ten seconds of band power. The authors report correlation .261 versus .233 for history-plus-video ridge. Video gave no net benefit for held-out people after calibration.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2611-10082",
+    "date": "2026-11-06",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.10082",
+    "url": "https://arxiv.org/abs/2611.10082",
+    "title": "fNIRSAtlas: A Large-Scale Benchmark for Functional Near-Infrared Spectroscopy Classification",
+    "summary": "A common fNIRS benchmark compares 23 classification tasks drawn from 19 collections and 375 participants. Recognizing a laboratory condition does not establish reading comprehension.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2610-36159",
+    "date": "2026-10-26",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.36159",
+    "url": "https://arxiv.org/abs/2610.36159",
+    "title": "MtReNIRS: A Self-Supervised Foundation Model for Transferable Neurovascular Representations",
+    "summary": "MtReNIRS conditions representations on sensor montage and chromophore type across fNIRS recordings. Anatomical alignment supports transfer tests but does not identify a common cognitive state.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2609-32743",
+    "date": "2026-09-26",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2609.32743",
+    "url": "https://arxiv.org/abs/2609.32743",
+    "title": "Benchmarking EEG Foundation Models at Scale: Lessons from 20,000 Evaluations",
+    "summary": "EEG-Arena compares pretrained and supervised models under common evaluation protocols. Results varied by task and model size; this study predates December’s Universal Brain Model.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2609-15685",
+    "date": "2026-09-14",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2609.15685",
+    "url": "https://arxiv.org/abs/2609.15685",
+    "title": "Can a Neural Encoding Model Replicate an fMRI Visualization Study?",
+    "summary": "An independent TRIBE v2 application recovered the direction of 11 of 14 published cortical chart-viewing contrasts, mostly in visual areas. This retrospective comparison used the original stimuli and published effects, without new participant scans.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2608-01773",
+    "date": "2026-08-03",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2608.01773",
+    "url": "https://arxiv.org/abs/2608.01773",
+    "title": "NeuroWorld: A Latent Brain World Model for Stimulus-Conditioned Human Brain Dynamics",
+    "summary": "NeuroWorld predicts parcel-level dynamics given a recorded initial fMRI state and movie features. The authors report .2190 flattened correlation on SG-MIND versus .0725 for a temporally masked comparator. Held-out stimuli and held-out people pose different tests.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2608-18114",
+    "date": "2026-06-29",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2608.18114",
+    "url": "https://arxiv.org/abs/2608.18114",
+    "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+    "summary": "Brain2Qwerty v2 reports mean word error rate of 39% for natural sentences typed by nine participants over ten hours each. The task includes observable motor behavior.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2606-17742",
+    "date": "2026-06-16",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2606.17742",
+    "url": "https://arxiv.org/abs/2606.17742",
+    "title": "BrainWorld: Modeling Whole-Brain Functional Dynamics through Predictive 4D fMRI Generation",
+    "summary": "BrainWorld conditions future volumetric BOLD on structural and recent functional information, optionally with audiovisual features. The December 5 revision reports 400-frame rollouts assembled from ten windows. Long rollouts alone do not validate behavior under intervention.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2605-08495",
+    "date": "2026-05-08",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2605.08495",
+    "url": "https://arxiv.org/abs/2605.08495",
+    "title": "NeuralBench: A Unifying Framework to Benchmark NeuroAI Models",
+    "summary": "Original NeuralBench study compares 14 architectures across 36 EEG tasks and 94 datasets. This earlier benchmark has a different scope from the five-device UBM evaluation.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2605-04326",
+    "date": "2026-05-05",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2605.04326",
+    "url": "https://arxiv.org/abs/2605.04326",
+    "title": "A foundation model of vision, audition, and language for in-silico neuroscience",
+    "summary": "TRIBE v2 maps features of media to BOLD responses and distinguishes common responses from calibrated predictions. Its training subset comprised 25 participants and 451.6 fMRI hours; the larger totals include held-out evaluations.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2603-16897",
+    "date": "2026-03-03",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2603.16897",
+    "url": "https://arxiv.org/abs/2603.16897",
+    "title": "EEG-Based Brain-LLM Interface for Human Preference Aligned Generation",
+    "summary": "In 1,300 trials across ten viewers, measured EEG guided test-time image regeneration. This intervention changed candidate selection without training the generator weights.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2411-10109",
+    "date": "2024-11-15",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2411.10109",
+    "url": "https://arxiv.org/abs/2411.10109",
+    "title": "AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion",
+    "summary": "Version 1 evaluated interview-conditioned behavioral simulations of 1,052 participants. Its 85% survey agreement figure is relative to participants’ own test–retest agreement. The later revision changed the title. This is behavioral supervision.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
+  },
+  {
+    "id": "arxiv-2405-07987",
+    "date": "2024-05-13",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2405.07987",
+    "url": "https://arxiv.org/abs/2405.07987",
+    "title": "The Platonic Representation Hypothesis",
+    "summary": "The authors compare learned representations across artificial networks. Alignment between model embeddings does not establish equivalence to biological observations or portable reward labels.",
+    "kind": "preprint",
+    "lanes": [
+      "neural-response-models"
+    ]
   }
 ]

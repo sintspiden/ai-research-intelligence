@@ -3809,5 +3809,209 @@
         "change": "First preprint of the modular Lean benchmark for implementation, specification and proof generation."
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "neural-response-models",
+    "title": "Universal brain models and synthetic neurological feedback",
+    "summary": "Public encoders can represent measured recordings; separate models forecast particular EEG features or BOLD responses. The reviewed studies do not establish that a synthetic neurological score improves comprehension on unseen educational material in independent human evaluation.",
+    "reviewed_on": "2026-12-13",
+    "tools": [
+      {
+        "id": "ubm-code",
+        "name": "Universal Brain Model code",
+        "kind": "interface",
+        "url": "https://github.com/facebookresearch/universal-brain",
+        "purpose": "MIT encoder implementation for observed EEG, MEG, intracranial EEG, fMRI and fNIRS recordings. Device projections feed a shared bidirectional transformer.",
+        "scope": "PyPI universal-brain 0.1.1 requires Python 3.12 or newer. Package and weight versions are separate. Public CPU notebooks establish usability, without a throughput or peak-memory benchmark.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "neuralbench",
+        "name": "NeuralBench / NeuroAI",
+        "kind": "domain-suite",
+        "url": "https://facebookresearch.github.io/neuroai/stable/neuralbench/",
+        "purpose": "MIT adapters and evaluation infrastructure. The expanded benchmark has 74 distinct tasks, 132 device–task pairs and 99 datasets.",
+        "scope": "For 95 pairs the datasets were excluded from pretraining; for 37, test and validation recordings were held out within shared datasets. Underlying data terms vary.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "tribev2",
+        "name": "TRIBE v2",
+        "kind": "research-method",
+        "url": "https://github.com/facebookresearch/tribev2",
+        "purpose": "Encodes audiovisual and linguistic stimuli into expected BOLD. A separately calibrated head can use measured responses.",
+        "scope": "Code and checkpoint CC BY-NC 4.0. The 708,856,138-byte checkpoint excludes upstream feature encoders. Feature extraction used 128 V100s for 24 hours; a cached-feature training run used one 32 GB V100 for about 24 hours.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "brain2qwerty",
+        "name": "Brain2Qwerty",
+        "kind": "research-method",
+        "url": "https://github.com/facebookresearch/brain2qwerty",
+        "purpose": "Recording-to-text decoding during active typing. The v1 MEG mean character error rate was 29%; v2 reports word error under a different cohort and task.",
+        "scope": "CC BY-NC 4.0 code. The v1 SpanishBCBL resource has its own terms. The v2 code is public; a released v2 checkpoint and EnglishBCBL data were not verified.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "eeg-world",
+        "name": "EEG-World",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2611.32825",
+        "purpose": "Uses preceding measurements and movie features to forecast 31 channels of five spectral bands per second. Study corpus: 2,584 hours and 78 people.",
+        "scope": "The shared core is approximately 2–2.3M parameters depending on inputs. Public movie clips are distinct from the in-house paired EEG. Official complete recordings, weights and code were not verified.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "neuroworld",
+        "name": "NeuroWorld",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2608.01773",
+        "purpose": "Predicts fMRI parcel trajectories from observed initial state and known movie features. The authors report 140.7 person-hours for SG-MIND.",
+        "scope": "Temporal masking limits access to future measurements. It cannot identify intervention effects. Public complete paired data, weights, implementation and GPU cost were not verified.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "brainworld",
+        "name": "BrainWorld",
+        "kind": "research-method",
+        "url": "https://github.com/REDMAO4869/BrainWorld",
+        "purpose": "Whole-volume forecasting with a VAE and conditional diffusion model. Published code covers training and decoding.",
+        "scope": "Hub lists the project VAE and MONAI baselines under a non-commercial research license. A trained project predictive DiT was not verified. Authors report 8 × 48 GB L40 for the predictive stage, about 384 GPU-hours.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "concept2brain",
+        "name": "Concept2Brain",
+        "kind": "research-method",
+        "url": "https://github.com/ASantosMayo/Concept2Brain",
+        "purpose": "Generates condition-level ERP-like signals from word or image features. Tests include semantic contrasts.",
+        "scope": "GPL-3.0 code. Exact items, rights and hardware for the linked OSF materials were not verified. THINGS cross-checks against MEG/fMRI do not establish exact EEG waveform prediction.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "berg",
+        "name": "BERG encoding model library",
+        "kind": "interface",
+        "url": "https://github.com/gifale95/BERG",
+        "purpose": "Stimulus-response model catalogue covering differing signals, parcels, subjects and temporal resolutions.",
+        "scope": "Per-model dependencies and weights need individual review. A shared API does not make the predicted quantities interchangeable.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "cneuromod",
+        "name": "CNeuroMod",
+        "kind": "dataset",
+        "url": "https://paper.cneuromod.ca/",
+        "purpose": "Dataset documentation for repeated measurements during specified viewing and interactive tasks; used in scoped encoding challenges.",
+        "scope": "Dense repeated measurements constrain a different question from generalization across participants or comprehension of generated explanations. Consult study and media-specific terms.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "zuco",
+        "name": "ZuCo reading corpus",
+        "kind": "dataset",
+        "url": "https://nemar.org/dataset/nm000278",
+        "purpose": "Documented reading dataset used by the Cognitive Feedback study for offline labels.",
+        "scope": "Sentiment-reading labels do not establish comparative preferences for new explanations. Access terms and participant permissions are distinct.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "cognitive-feedback",
+        "name": "Cognitive Feedback",
+        "kind": "research-method",
+        "url": "https://aclanthology.org/2025.hcinlp-1.17/",
+        "purpose": "Uses measured reading EEG to help assign sentiment-based labels for offline GPT-2-large preference training.",
+        "scope": "506 pairs from 47 rated sentences in the matched comparison. Downstream classifier and LLM-judge scores leave actual comprehension on new material unmeasured.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "sabi-rlnf",
+        "name": "Sabi neural-feedback report",
+        "kind": "research-method",
+        "url": "https://sabi.com/blog/measuring-taste",
+        "purpose": "Company report on a learned image score anchored in recorded responses and used during generator adaptation.",
+        "scope": "October 2026 technical report. Independent human benefit, a trained public reward checkpoint and independent replication were not verified. Some output diversity contracted.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "ubm-xtiny",
+        "name": "UBM xtiny v0.1",
+        "kind": "research-method",
+        "url": "https://huggingface.co/facebook/universal-brain-xtiny/tree/7efc94d6b562e96b2ac4f0c1746153bc999e8488",
+        "purpose": "Released encoder / total parameters including five input stacks: 1.6M / 46M.",
+        "scope": "CC BY-NC 4.0, ungated. Single safetensors file: 184,541,024 bytes. Released subset training ran 90,000 steps.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "ubm-tiny",
+        "name": "UBM tiny v0.1",
+        "kind": "research-method",
+        "url": "https://huggingface.co/facebook/universal-brain-tiny/tree/ff11aae548ba58e318f041e2aed581ee69f85383",
+        "purpose": "Released encoder / total parameters including five input stacks: 5.3M / 50M.",
+        "scope": "CC BY-NC 4.0, ungated. Single safetensors file: 199,851,968 bytes. Released subset training ran 90,000 steps.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "ubm-small",
+        "name": "UBM small v0.1",
+        "kind": "research-method",
+        "url": "https://huggingface.co/facebook/universal-brain-small/tree/06466d9424becca14997151837f888865ccfa0f7",
+        "purpose": "Released encoder / total parameters including five input stacks: 21M / 66M.",
+        "scope": "CC BY-NC 4.0, ungated. Single safetensors file: 264,623,160 bytes. Released subset training ran 90,000 steps.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "ubm-base",
+        "name": "UBM base v0.1",
+        "kind": "research-method",
+        "url": "https://huggingface.co/facebook/universal-brain-base/tree/dacd78fe5461a94a094c3fbba84858eff74de3a7",
+        "purpose": "Released encoder / total parameters including five input stacks: 85M / 130M.",
+        "scope": "CC BY-NC 4.0, ungated. Single safetensors file: 521,567,528 bytes. Released subset training ran 90,000 steps.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdW5pdmVyc2FsLWJyYWluLW1vZGVscy5tZA",
+        "reviewed_on": "2026-12-13"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "ubm-report",
+        "date": "2026-12-09",
+        "kind": "research",
+        "title": "Five-device UBM benchmark report",
+        "change": "The authors report their largest encoder led device aggregates. Four smaller public checkpoints use a shorter training run.",
+        "tools": [
+          "ubm-code",
+          "neuralbench"
+        ],
+        "source": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf"
+      },
+      {
+        "id": "brainworld-v2",
+        "date": "2026-12-05",
+        "kind": "research",
+        "title": "BrainWorld revised preprint",
+        "change": "The revision reports longer BOLD rollouts under a conditional diffusion model.",
+        "tools": [
+          "brainworld"
+        ],
+        "source": "https://arxiv.org/html/2606.17742v2"
+      }
+    ]
   }
 ]

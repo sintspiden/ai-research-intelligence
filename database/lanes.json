@@ -3664,5 +3664,74 @@
         ]
       }
     ]
+  },
+  {
+    "id": "neural-response-models",
+    "section": "agentic",
+    "group": "training",
+    "label": "Universal brain models and synthetic neurological feedback",
+    "role": "research",
+    "origin": "owner-added",
+    "related_capabilities": [],
+    "related_lanes": [
+      "frontier-10",
+      "harness-02",
+      "training-02",
+      "training-03",
+      "training-08",
+      "formal-11",
+      "weight-space-programming"
+    ],
+    "question": "Does a forecast preserve incremental predictive value for an independently assessed educational outcome?",
+    "promotion": "Independent held-out outcome evidence with matched behavioral baselines.",
+    "status": "scoped-evidence",
+    "assessed": "2026-12-13",
+    "state": "Public encoders can represent measured recordings; separate models forecast particular EEG features or BOLD responses. The reviewed studies do not establish that a synthetic neurological score improves comprehension on unseen educational material in independent human evaluation.",
+    "sources": [
+      "ubm-project-report"
+    ],
+    "history": [],
+    "facets": [
+      {
+        "id": "encoding",
+        "label": "Cross-device representation",
+        "state": "UBM shares encoder weights across five measurement technologies. Device-specific projections, separate observations and different response times remain important."
+      },
+      {
+        "id": "decoding",
+        "label": "Reconstruction and decoding",
+        "state": "Recovering a hidden signal segment or decoding prompted typing uses measured input. Neither task generates the response to a new explanation."
+      },
+      {
+        "id": "stimulus",
+        "label": "Stimulus-conditioned responses",
+        "state": "TRIBE v2 estimates evoked BOLD and Concept2Brain estimates ERP-like activity. These output different physical observables and usually lack a current personal state."
+      },
+      {
+        "id": "dynamics",
+        "label": "Forecasting from measured history",
+        "state": "EEG-World, NeuroWorld and BrainWorld forecast spectral power, parcels and volumes respectively. Temporal prediction on recorded media supplies limited evidence about counterfactual interventions."
+      },
+      {
+        "id": "constructs",
+        "label": "Interpreting a predicted signal",
+        "state": "A cortical contrast, attention shift or change in workload can have multiple causes. A later independently scored transfer question measures a different outcome."
+      },
+      {
+        "id": "measured-feedback",
+        "label": "Measured feedback",
+        "state": "Online robot error signals, offline sentiment pairs and test-time regeneration each use actual measurements but change different parts of the system."
+      },
+      {
+        "id": "synthetic-feedback",
+        "label": "Synthetic feedback",
+        "state": "Sabi used a surrogate for image generation. Its evidence does not establish a general simulated neurological reward for language or an autonomous improvement loop."
+      },
+      {
+        "id": "feasibility",
+        "label": "Availability, rights and compute",
+        "state": "Small released encoders have CPU examples. Paired data rights, validation and upstream feature computation may dominate practical cost."
+      }
+    ]
   }
 ]

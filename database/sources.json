@@ -859,5 +859,10 @@
     "id": "verina-study",
     "url": "https://arxiv.org/abs/2505.23135",
     "title": "VERINA: Benchmarking Verifiable Code Generation"
+  },
+  {
+    "id": "ubm-project-report",
+    "title": "Universal Brain Model · December 9 project report",
+    "url": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf"
   }
 ]

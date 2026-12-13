@@ -37,6 +37,11 @@
       "section": "agentic",
       "group": "training",
       "id": "weight-space-programming"
+    },
+    {
+      "section": "agentic",
+      "group": "training",
+      "id": "neural-response-models"
     }
   ]
 }
