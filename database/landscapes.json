@@ -759,7 +759,7 @@
     "schema_version": 1,
     "lane_id": "autoresearch",
     "title": "Autoresearch",
-    "reviewed_on": "2026-12-05",
+    "reviewed_on": "2026-12-13",
     "summary": "Start with a greedy baseline when a cheap, repeatable metric gives clear feedback. In FML-bench, greedy search nearly matched the strongest tree-search agent; widening exploration after a plateau did best among seven strategies. Fork-and-Flush separately found that fixed-budget branches and fresh chats improved normalized scores on its 13-task suite. These are different experiments. For a C# build-time trial, the practical inference is to preserve correctness checks, freeze the scorer, and rerun the winner on a separately held-out build before adopting it.",
     "tools": [
       {
@@ -861,6 +861,46 @@
         "scope": "Public platform port. It adds an execution option, not a new search method or evidence of AMD/NVIDIA performance.",
         "source": "https://github.com/trevin-creator/autoresearch-mlx",
         "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "hyprover",
+        "name": "Tencent HyProver",
+        "kind": "workflow",
+        "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/AI4Science/hyprover/README.md",
+        "purpose": "Coordinator, explorers and lemma workers share a versioned mathematical notebook. A separate model session reviews candidate arguments.",
+        "scope": "Publication checks revisions and dependencies. Human validation or formal proof needs per-result evidence.",
+        "reviewed_on": "2026-12-13",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdGVuY2VudC1oeW1hdGgtaHlwcm92ZXIubWQ"
+      },
+      {
+        "id": "hym140",
+        "name": "HYM140 published results",
+        "kind": "domain-suite",
+        "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/AI4Science/Results%20of%20benchmark%20HYM140/README.md",
+        "purpose": "Index of 52 Hy4 problem results and 13 additional HyProver outputs.",
+        "scope": "Coverage counts alone cannot establish single-attempt success or the causal contribution of the harness.",
+        "reviewed_on": "2026-12-13",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdGVuY2VudC1oeW1hdGgtaHlwcm92ZXIubWQ"
+      },
+      {
+        "id": "hym140-traces",
+        "name": "HYM140 selected Hy4 trajectories",
+        "kind": "dataset",
+        "url": "https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hym140-hy4-trajectories",
+        "purpose": "416 redacted attempts, eight for each of 52 problems with a published Hy4 solution.",
+        "scope": "Includes failed attempts on selected problems. Never-solved problems are absent from this sample.",
+        "reviewed_on": "2026-12-13",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdGVuY2VudC1oeW1hdGgtaHlwcm92ZXIubWQ"
+      },
+      {
+        "id": "hy4",
+        "name": "Tencent Hy4 checkpoint",
+        "kind": "research-method",
+        "url": "https://huggingface.co/tencent/Hy4",
+        "purpose": "Released model weights used for the Hy4 result collection.",
+        "scope": "Tencent Hy License. Portability and performance of a smaller backend remain open.",
+        "reviewed_on": "2026-12-13",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdGVuY2VudC1oeW1hdGgtaHlwcm92ZXIubWQ"
       }
     ],
     "milestones": [
@@ -910,6 +950,39 @@
         "change": "The entrant reports an 8.56× contest-kernel speedup over torch on B200 under loosened tolerances. A different batch and numerical edge appeared in real use. After corrective work, one Shampoo workload reached sustained loss 1.55 in about 45% of the baseline elapsed time (2.2× faster) by the author’s comparison across three paired seeds. The two figures measure different outcomes.",
         "source": "https://elianaive.com/posts/another-typical-autoresearch-post/",
         "tools": []
+      },
+      {
+        "id": "hyprover-release",
+        "date": "2026-11-26",
+        "title": "HyProver workflow and annotated example released",
+        "change": "Coordinator, explorers and lemma workers share a versioned mathematical notebook. A separate model session reviews candidate arguments.",
+        "kind": "release",
+        "tools": [
+          "hyprover"
+        ],
+        "source": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/docs/NEWS.md"
+      },
+      {
+        "id": "hym140-release",
+        "date": "2026-12-01",
+        "title": "Tencent indexes results for 65 HYM140 problems",
+        "change": "Index of 52 Hy4 problem results and 13 additional HyProver outputs.",
+        "kind": "release",
+        "tools": [
+          "hym140"
+        ],
+        "source": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/docs/NEWS.md"
+      },
+      {
+        "id": "hym140-traces-release",
+        "date": "2026-12-02",
+        "title": "Selected Hy4 trajectories released",
+        "change": "416 redacted attempts, eight for each of 52 problems with a published Hy4 solution.",
+        "kind": "release",
+        "tools": [
+          "hym140-traces"
+        ],
+        "source": "https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hym140-hy4-trajectories"
       }
     ]
   },

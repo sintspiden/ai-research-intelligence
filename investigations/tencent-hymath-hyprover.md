@@ -1,0 +1,35 @@
+# Tencent’s open-math workflow and the HYM140 evidence
+
+Tencent released enough material to study how a team pursues competing proofs and how some attempts fail. Its results index covers 65 of the 140 problem IDs: 52 with Hy4 solutions and another 13 with HyProver outputs. The second group includes manuscripts and research assets. These are author-reported results. Counting indexed problems cannot establish single-attempt accuracy or the gain from adding the team. [Publisher’s results index](https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/AI4Science/Results%20of%20benchmark%20HYM140/README.md)
+
+## The public record, newest first
+
+| Date | Artifact | What it establishes |
+| --- | --- | --- |
+| 2026-12-02 | [Hy4 trajectory release](https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hym140-hy4-trajectories) | Eight redacted runs for each of the 52 selected Hy4 problems, including failed attempts. The release lists an index and a SHA-256 checksum. |
+| 2026-12-01 | [HYM140 collection](https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/AI4Science/Results%20of%20benchmark%20HYM140/README.md) | Problem statements and solution materials. For example, HYM034 includes a [solution manuscript](https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM034/Solution.pdf). Its presence establishes availability. Independent expert acceptance and a checked formal proof require separate evidence. |
+| 2026-11-26 | [HyProver release announcement](https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/docs/NEWS.md) | The source workflow and an annotated Grünbaum–Loewner centroid-section example illustrate how a project progresses. A single example supplies no representative timing or success rate. |
+
+The broader [Hyra project](https://github.com/Tencent-Hunyuan/Hyra-results) collects multiple research efforts. The math workflow is the component documented here. The [official HyMath page](https://hy.tencent.ai/research/hymath?langVersion=en) blocked the research reader. The readable release materials did not establish selection cutoff, unknown-solution screening, subfield coverage, expert adjudication, grader independence or matched compute. Single-attempt accuracy, mean cost, false-claim rate and abstention on failed attempts remain unconfirmed. A source citation alone cannot establish that a problem was unseen.
+
+## Who owns a claim as the proof changes?
+
+One coordinator keeps the original problem fixed and weighs competing routes. Explorers search literature and look for counterexamples. Workers tackle scoped lemmas in individual workspaces. Their shared notebook records the status and revisions of facts, conjectures, criticisms and proof dependencies. If a premise is revoked, inspecting those dependencies matters more than counting how many agents agreed with the earlier draft. [Architecture](https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/AI4Science/hyprover/docs/ARCHITECTURE.md)
+
+A separate model session reviews a written argument. The publication service checks the revisions and dependencies before updating the notebook. The controller can return rejected work to exploration. An optional completion review revisits the original question and supporting claims before closing the project. These checks answer different questions: whether the record is current, whether a reviewer finds the argument sound, and whether the original goal is satisfied. A human audit and kernel-checked derivation would supply additional, individually attributable evidence. [Verification service](https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/AI4Science/hyprover/hyprover/verify/README.md)
+
+## How to read the archive
+
+The archive contains 416 attempts conditional on **a problem appearing among the 52 Hy4 successes**. Failed attempts inside that subset are useful for comparing routes on the same problem. Missing are the other problem IDs and a comparable archive of HyProver attempts. To attribute gains to coordination, a comparison would need the same problems, model, tool and literature access, attempt-selection rule, token and time budgets, and independent grading. [Release metadata and checksum](https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hym140-hy4-trajectories)
+
+Failure analysis, supervised traces or preference pairs are possible future uses. They require rights clearance, reviewed labels, coverage of never-solved problems and splits by problem rather than by run. A model’s approval of a written argument alone supplies no mechanically checked reward. This release provides no measured smaller-model transfer, weight update or recursive capability improvement.
+
+## Software, weights and reuse
+
+HyProver documents Linux with a configurable Codex backend or Responses API. Portability also depends on context, tool use, literature access and the reviewer. Original HyProver software is Apache-2.0; bundled third-party materials retain their own terms. The trajectory release supplies an integrity checksum, but its release text does not establish a separate grant covering every trace for training or republication. [Workflow and attribution](https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/AI4Science/hyprover/README.md) · [Repository terms](https://github.com/Tencent-Hunyuan/Hyra-results/blob/c418ac717723e5d85bbfc80aa9e24d126dfe947a/LICENSE)
+
+Hy4 is a separate checkpoint under the Tencent Hy License. The model index records about 774.4 billion BF16 parameters plus 30.8 million F32 parameters. Tencent’s FP8 serving example uses eight-way tensor parallelism. It is one deployment configuration and supplies no evidence about the minimum hardware or effectiveness of a smaller backend. [Model card](https://huggingface.co/tencent/Hy4) · [Weight terms](https://huggingface.co/tencent/Hy4/blob/main/LICENSE) · [Model project](https://github.com/Tencent-Hunyuan/Hy4)
+
+## Related catalogue entries
+
+[Autoresearch](https://sintspiden.github.io/ai-research-intelligence/#lane-autoresearch) · [Multi-agent coordination](https://sintspiden.github.io/ai-research-intelligence/#lane-multi-agent-systems-coordination) · [Adaptive harnesses](https://sintspiden.github.io/ai-research-intelligence/#lane-harness-02) · [Theorem proving](https://sintspiden.github.io/ai-research-intelligence/#lane-formal-01) · [Autoformalization](https://sintspiden.github.io/ai-research-intelligence/#lane-formal-04) · [Verifiable rewards](https://sintspiden.github.io/ai-research-intelligence/#lane-training-02) · [Small-to-large transfer](https://sintspiden.github.io/ai-research-intelligence/#lane-weight-space-programming-small-to-large-transfer)

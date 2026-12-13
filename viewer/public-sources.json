@@ -17,9 +17,10 @@
   "database/coverage-schema.json": "f75357e4a4c100b7b4a7a2888883bfe8ac9f07d48287958eb3386b838cf7edbc",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "1caf5ccfb94534b0f53e8d5b16ef4cc9d45f5a5716c1a517373e9e8843ab0c79",
-  "database/landscapes.json": "7b09af609e743600e90825beadc42b0de8592383c60334322598a60a2e31d08c",
+  "database/landscapes.json": "43365dac96576c6efa7c5b1c6ca369f355b7712ff3d44fb056cc966c985daf47",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
-  "investigations/machine-readable-ontologies.md": "ba1d3a2804ebeafc1018d0f32690633ebe187fea9b9415e24ec8c6d231d53ecb"
+  "investigations/machine-readable-ontologies.md": "ba1d3a2804ebeafc1018d0f32690633ebe187fea9b9415e24ec8c6d231d53ecb",
+  "investigations/tencent-hymath-hyprover.md": "63303712ab1fe775c4911a65c5673164a6ab8ef2ff794ca79539cfbbd2a69712"
 }
