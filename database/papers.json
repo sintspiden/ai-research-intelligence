@@ -2284,5 +2284,86 @@
         "rationale": "Differential numerical checks need held-out shapes and matched precision."
       }
     ]
+  },
+  {
+    "id": "arxiv-2612-17172",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.17172",
+    "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+    "url": "https://arxiv.org/abs/2612.17172",
+    "summary": "Simulation-trained 27B policy emits executable cells and annotations. A matched SFT ablation gained 6.6 and 12.1 points on two unseen suites. The public December harness documents an API and excludes weights and the measured FP8 serving stack.",
+    "lanes": [
+      "formal-06",
+      "graph-planning",
+      "formal-03",
+      "training-02"
+    ],
+    "kind": "preprint",
+    "artifact_status": "public-harness-hosted-model",
+    "relationships": [
+      {
+        "predicate": "potentially-composes-with",
+        "target": "arxiv-2612-16953",
+        "evidence_level": "proposed",
+        "rationale": "Observable receipts can support bounded acceptance obligations. Annotations alone provide no independent evidence."
+      },
+      {
+        "predicate": "potentially-composes-with",
+        "target": "formal-03",
+        "evidence_level": "proposed",
+        "rationale": "Typed vocabulary and constraints can restrict candidate programs. Transfer to benign fixtures remains unmeasured."
+      }
+    ]
+  },
+  {
+    "id": "arxiv-2611-08318",
+    "date": "2026-11-05",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.08318",
+    "title": "Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement",
+    "url": "https://arxiv.org/abs/2611.08318",
+    "summary": "The authors compare exposed success criteria with instruction-faithful evaluation and new tasks. A gain against the familiar verifier does not establish equivalent task learning.",
+    "lanes": [
+      "training-02",
+      "formal-06"
+    ],
+    "kind": "preprint",
+    "artifact_status": "related-author-study"
+  },
+  {
+    "id": "arxiv-2611-06768",
+    "date": "2026-11-04",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.06768",
+    "title": "PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World",
+    "url": "https://arxiv.org/abs/2611.06768",
+    "summary": "The system accumulates and refines reusable programmatic skills externally. Its improvement mechanism provides a comparator for claims about internalizing behavior through weight updates.",
+    "lanes": [
+      "harness-02",
+      "graph-planning",
+      "formal-06"
+    ],
+    "kind": "preprint",
+    "artifact_status": "related-author-study"
+  },
+  {
+    "id": "arxiv-2610-01939",
+    "date": "2026-10-01",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.01939",
+    "title": "Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens",
+    "url": "https://arxiv.org/abs/2610.01939",
+    "summary": "The earlier PyRUA-Lean study evaluates concise executable interactions. Its harness and separately published v0.1 4B checkpoint provide a predecessor with identifiable artifacts and different evaluation conditions.",
+    "lanes": [
+      "formal-06",
+      "graph-planning"
+    ],
+    "kind": "preprint",
+    "artifact_status": "public-predecessor"
   }
 ]

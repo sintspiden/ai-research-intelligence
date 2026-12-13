@@ -3851,7 +3851,7 @@
     "lane_id": "formal-06",
     "title": "Generating implementations against formal contracts",
     "summary": "For a sorting routine, ordered output alone admits an empty result for every input. An independently reviewed contract can also require preservation of every input element and its multiplicity. Freeze that contract before synthesis. Compilation checks language rules, tests exercise particular inputs, and a checked proof covers the encoded claim for all inputs satisfying its preconditions. Full functional correctness also needs an adequate contract and termination where required. The assurance boundary includes the checker, accepted axioms and primitive specifications; deployment adds the compiler and runtime.",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-13",
     "tools": [
       {
         "id": "synquid",
@@ -3882,6 +3882,26 @@
         "purpose": "Apache-2.0 repository with Lean tasks, reference implementations, contracts and tests. CodeGen tests behavior on examples, SpecGen evaluates candidate conditions, and ProofGen checks a proof relating code to a contract.",
         "scope": "Its end-to-end setting starts from prose and generates both code and a specification, yet requires a proof against the reference specification. This prevents a self-authored weak contract from earning verification credit.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "pyrua-coder-harness",
+        "name": "PyRUA-Coder 1.0 harness",
+        "kind": "research-method",
+        "url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/577f7b40665104b4ea669e8349b27636476bcd9b",
+        "purpose": "Public simulator evaluation harness and integration for the documented hosted policy.",
+        "scope": "Apache-2.0 branch. The 27B weights, training data and measured FP8 stack are excluded.",
+        "source": "https://arxiv.org/abs/2612.17172",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "pyrua-lean-predecessor",
+        "name": "PyRUA-Lean and v0.1 4B predecessor",
+        "kind": "research-method",
+        "url": "https://huggingface.co/DAGroup-PKU/PyRUA-Lean-Coder-v0.1-4B/tree/0f8014190d645392e9da2859f087e7b200849935",
+        "purpose": "Downloadable October-generation checkpoint for the earlier Python agent harness.",
+        "scope": "Apache-2.0 model. File inventory is separate from simulator dependencies and device residency.",
+        "source": "https://arxiv.org/abs/2610.01939",
+        "reviewed_on": "2026-12-13"
       }
     ],
     "milestones": [
