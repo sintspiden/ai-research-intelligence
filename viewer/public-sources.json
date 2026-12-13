@@ -17,7 +17,7 @@
   "database/coverage-schema.json": "f75357e4a4c100b7b4a7a2888883bfe8ac9f07d48287958eb3386b838cf7edbc",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "8e1cda04bb3bce8bf85be057b4520de17fef2ba764fe6b30bd78e7d5ffb95620",
-  "database/landscapes.json": "0b4593f4836f72c1914157e23667385f354f3a8b79efb68cfb698263956434b5",
+  "database/landscapes.json": "e017ed266a3b360f00890f93f697b8183c643dc2eb3afaea5aa84e12545958f7",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -25,5 +25,6 @@
   "investigations/tencent-hymath-hyprover.md": "63303712ab1fe775c4911a65c5673164a6ab8ef2ff794ca79539cfbbd2a69712",
   "investigations/parallel-agent-teams.md": "87a048f51c5c12e524c26405bbe5349d25b5d125a4af9c6dd2416662c3ce9470",
   "investigations/resolution-of-singularities.md": "4d46e24de3bf2d82c994601bc94f83a420fb0a4b2a62873f4b64e0e6d298c664",
-  "investigations/pan2.md": "766d33b4c11377a7d519b6a799aab094acc6070092a8b186619bfa18f80c7d26"
+  "investigations/pan2.md": "766d33b4c11377a7d519b6a799aab094acc6070092a8b186619bfa18f80c7d26",
+  "investigations/lynx-elixir-lean.md": "88de12d7a749895fb95b84a5c6f5b2043d9dddac74fb44bec539ee44e829280d"
 }

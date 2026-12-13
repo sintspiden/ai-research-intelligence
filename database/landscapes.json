@@ -382,6 +382,16 @@
         "url": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvcmVzb2x1dGlvbi1vZi1zaW5ndWxhcml0aWVzLm1k",
         "source": "https://www.math.ias.edu/~bhatt/resolutions/index.html",
         "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "lynx",
+        "name": "Lynx · Erlang and Elixir laws in Lean",
+        "kind": "verifier",
+        "url": "https://github.com/josevalim/lynx",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbHlueC1lbGl4aXItbGVhbi5tZA",
+        "purpose": "Translates source and host-language laws into Lean, where proofs can constrain selected functions and bounded concurrent behaviors.",
+        "scope": "Hex 0.3.0, Apache-2.0. The guarantee depends on the stated law, translator, modeled OTP operations and proof assumptions.",
+        "reviewed_on": "2026-12-13"
       }
     ],
     "milestones": [
@@ -405,6 +415,39 @@
         "kind": "release",
         "tools": [
           "anonymous-resolution"
+        ]
+      },
+      {
+        "id": "lynx-intro",
+        "date": "2026-12-01",
+        "title": "Lynx translation and concurrency model described",
+        "change": "The maintainer illustrates laws about JSON roundtrips and task mailbox behavior.",
+        "source": "https://dashbit.co/blog/formally-verifying-erlang-elixir-programs-with-lean",
+        "kind": "research",
+        "tools": [
+          "lynx"
+        ]
+      },
+      {
+        "id": "lynx-types",
+        "date": "2026-12-10",
+        "title": "Type-operation proofs published",
+        "change": "Valim reports 150 laws for selected operations in Elixir v1.21.0-rc.0.",
+        "source": "https://dashbit.co/blog/formal-verification-of-elixir-set-theoretic-types",
+        "kind": "published-experiment",
+        "tools": [
+          "lynx"
+        ]
+      },
+      {
+        "id": "lynx-package",
+        "date": "2026-12-12",
+        "title": "Lynx 0.3.0 published on Hex",
+        "change": "The package metadata records a Mix release with Elixir ~> 1.18.",
+        "source": "https://hex.pm/packages/lynx/0.3.0",
+        "kind": "release",
+        "tools": [
+          "lynx"
         ]
       }
     ]
