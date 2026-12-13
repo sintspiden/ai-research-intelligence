@@ -1921,5 +1921,190 @@
     "lanes": [
       "neural-response-models"
     ]
+  },
+  {
+    "id": "arxiv-2612-16928",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.16928",
+    "title": "Dual-Column Tensor Parallelism for MoE Inference",
+    "url": "https://arxiv.org/abs/2612.16928",
+    "summary": "DualCol shards both expert projections by output columns and gathers intermediate activations. Eight NVLink Blackwell accelerators reduced HY4 decode-step time by 8.1% on average across the reported serving configurations.",
+    "lanes": [
+      "runtimes-13",
+      "runtimes-15",
+      "hardware-05",
+      "runtimes-12"
+    ],
+    "kind": "preprint",
+    "artifact_status": "author-prototype",
+    "relationships": []
+  },
+  {
+    "id": "arxiv-2612-16000",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.16000",
+    "title": "SwiftReboot: Fast LLM Inference Engine Restart through Fine-Grained Resource Reuse",
+    "url": "https://arxiv.org/abs/2612.16000",
+    "summary": "A surviving resource owner fences engine generations and reuses compatible state. Same-layout restart reduced long-prompt first-token time, while a complete layout change approached cold startup.",
+    "lanes": [
+      "runtimes-01",
+      "runtimes-08",
+      "hardware-07",
+      "harness-12"
+    ],
+    "kind": "preprint",
+    "artifact_status": "author-prototype",
+    "relationships": [
+      {
+        "predicate": "constrains",
+        "target": "hardware-07",
+        "evidence_level": "architectural",
+        "rationale": "Fast reattachment retains the device owner."
+      }
+    ]
+  },
+  {
+    "id": "arxiv-2612-15982",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.15982",
+    "title": "Refit: Model- and Workload-Driven Reconfiguration of Cross-Vendor Clusters for Cost-Efficient LLM Serving",
+    "url": "https://arxiv.org/abs/2612.15982",
+    "summary": "Measured serving profiles inform joint placement and investment search. Across twelve cluster cases the authors report 45% higher mean SLO-qualified lifetime tokens per dollar against optimized placement on unchanged hardware.",
+    "lanes": [
+      "runtimes-12",
+      "runtimes-13",
+      "hardware-07",
+      "hardware-01"
+    ],
+    "kind": "preprint",
+    "artifact_status": "author-prototype",
+    "relationships": [
+      {
+        "predicate": "includes-as-candidate",
+        "target": "arxiv-2612-16928",
+        "evidence_level": "proposed",
+        "rationale": "A qualified layout could enter a topology search."
+      },
+      {
+        "predicate": "informs",
+        "target": "hardware-07",
+        "evidence_level": "different-setting",
+        "rationale": "Cross-vendor KV transport joins separate pools."
+      }
+    ]
+  },
+  {
+    "id": "arxiv-2612-16196",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.16196",
+    "title": "BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving",
+    "url": "https://arxiv.org/abs/2612.16196",
+    "summary": "BraidKV distributes already computed blocks across device, host and SSD according to layer loading deadlines. Across two workloads and three models the authors report 1.1–5.9× improvements in mean first-token time.",
+    "lanes": [
+      "runtimes-08",
+      "runtimes-10",
+      "runtimes-14",
+      "hardware-05"
+    ],
+    "kind": "preprint",
+    "artifact_status": "author-prototype",
+    "relationships": [
+      {
+        "predicate": "complements",
+        "target": "runtimes-14",
+        "evidence_level": "architectural",
+        "rationale": "Placement deadlines differ from sparse decode residency."
+      }
+    ]
+  },
+  {
+    "id": "arxiv-2612-16206",
+    "date": "2026-12-10",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.16206",
+    "title": "Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving",
+    "url": "https://arxiv.org/abs/2612.16206",
+    "summary": "CoRE exposes exact prefixes held across peers. APP separately ranks reclaimable suffixes. Host-tier results varied from a substantial reduction in first-token time to a regression on a trace with inexpensive existing hits.",
+    "lanes": [
+      "runtimes-08",
+      "runtimes-10",
+      "harness-06",
+      "runtimes-11"
+    ],
+    "kind": "preprint",
+    "artifact_status": "author-prototype",
+    "relationships": [
+      {
+        "predicate": "potentially-composes-with",
+        "target": "arxiv-2612-16196",
+        "evidence_level": "proposed",
+        "rationale": "Reachability and transfer deadlines govern different decisions."
+      },
+      {
+        "predicate": "applies-to",
+        "target": "harness-06",
+        "evidence_level": "scoped",
+        "rationale": "Compaction preserves only the unchanged prefix."
+      }
+    ]
+  },
+  {
+    "id": "arxiv-2611-41720",
+    "date": "2026-11-30",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.41720",
+    "title": "Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models",
+    "url": "https://arxiv.org/abs/2611.41720",
+    "summary": "An independent reimplementation on four reasoning models and three QA benchmarks found lower accuracy and longer responses in eleven of twelve DARIC comparisons. The study tests completion cost under a different workload from the original software benchmark.",
+    "lanes": [
+      "runtimes-09",
+      "runtimes-10",
+      "harness-06"
+    ],
+    "kind": "preprint",
+    "artifact_status": "independent-comparison",
+    "relationships": [
+      {
+        "predicate": "independently-qualifies",
+        "target": "arxiv-2611-09109",
+        "evidence_level": "measured",
+        "rationale": "Eleven of twelve QA cells lost accuracy and generated longer answers."
+      }
+    ]
+  },
+  {
+    "id": "arxiv-2611-09109",
+    "date": "2026-11-06",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.09109",
+    "title": "DARIC: A Position-Independent KV Cache Reuse System with Distribution-Aware Recomputation",
+    "url": "https://arxiv.org/abs/2611.09109",
+    "summary": "DARIC compiles disjoint chunks and repairs selected boundaries when reusing them at new positions. On 500 software tasks the authors report mean first-token time falling from 2,923 to 1,417 ms and task success moving from 68.6% to 68.4%.",
+    "lanes": [
+      "runtimes-10",
+      "runtimes-09",
+      "harness-06"
+    ],
+    "kind": "preprint",
+    "artifact_status": "public-code-license-unverified",
+    "relationships": [
+      {
+        "predicate": "contrasts-with",
+        "target": "arxiv-2612-16206",
+        "evidence_level": "architectural",
+        "rationale": "Repositioned chunks approximate context-dependent state."
+      }
+    ]
   }
 ]

@@ -290,7 +290,7 @@
     "schema_version": 1,
     "lane_id": "runtimes-01",
     "title": "Local inference engines",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-13",
     "summary": "Choose by reproducible workload and backend support; a build matrix does not make throughput comparable.",
     "tools": [
       {
@@ -342,6 +342,16 @@
         "scope": "For Qwen4 NVFP4 with DFlash2, the author reports 122.1 tokens/s overall over PCIe Gen4 x8 (up to 142.9 on math, 100–112 on plain text). The 13.18 GiB counts GPU weights including the draft. Expert-cache misses read host RAM. Peak VRAM, RTX 5060 Ti performance on Gen3 x4 and occupied 256k Q8 capacity remain unverified. In one OpenCode game run per server, Decodrs took 335 s across 49 requests and generated 44,235 tokens. The llama.cpp run took 588 s across 37 requests and generated 21,509 tokens. Only syntax was checked, so the different workloads leave coding quality and matched speed unresolved.",
         "source": "https://github.com/lingster/decodrs/blob/4606b8310fb4013035fc9767050d6e68d9fe1b99/README.md",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "swiftreboot",
+        "name": "SwiftReboot",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2612.16000",
+        "purpose": "A surviving resource owner fences engine generations and reuses compatible state. Same-layout restart reduced long-prompt first-token time, while a complete layout change approached cold startup.",
+        "scope": "Surviving GPU owner required. Full resource relinquishment remains unmeasured.",
+        "source": "https://arxiv.org/abs/2612.16000",
+        "reviewed_on": "2026-12-13"
       }
     ],
     "milestones": []
@@ -1652,7 +1662,7 @@
     "schema_version": 1,
     "lane_id": "runtimes-12",
     "title": "Heterogeneous AMD and NVIDIA inference",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-13",
     "summary": "Start with independent placement: keep the latency-sensitive model on one supported device and route a separate workload to another. This avoids moving intermediate activations between vendors. For a model that exceeds one card’s memory, layer splitting is a capacity candidate. The sources reviewed do not demonstrate a stable AMD–NVIDIA split at occupied 256k context or a decode advantage over one card. On a PCIe Gen3 ×4 path, compare the same model, quantization and actual prompt length. Record cold prefill, single-stream decode, host transfers per generated token, memory peaks and correctness separately from aggregate throughput.",
     "tools": [
       {
@@ -1714,6 +1724,26 @@
         "purpose": "Benchmarks supported CUDA memory-copy paths, including host/device transfers. Direction and transfer size matter on a narrow PCIe link.",
         "scope": "Public NVIDIA benchmark. Host-to-NVIDIA measurements characterize one leg of a possible staged transfer. They do not measure the Radeon leg, application-level handoff latency or useful tokens per second.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "dualcol",
+        "name": "DualCol TP",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2612.16928",
+        "purpose": "DualCol shards both expert projections by output columns and gathers intermediate activations. Eight NVLink Blackwell accelerators reduced HY4 decode-step time by 8.1% on average across the reported serving configurations.",
+        "scope": "Integrated CUDA/vLLM branch unverified. Measurements use NVLink Blackwell.",
+        "source": "https://arxiv.org/abs/2612.16928",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "refit",
+        "name": "Refit",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2612.15982",
+        "purpose": "Measured serving profiles inform joint placement and investment search. Across twelve cluster cases the authors report 45% higher mean SLO-qualified lifetime tokens per dollar against optimized placement on unchanged hardware.",
+        "scope": "Same-vendor collectives within each instance. Cross-vendor evidence concerns prefill/decode transfer.",
+        "source": "https://arxiv.org/abs/2612.15982",
+        "reviewed_on": "2026-12-13"
       }
     ],
     "milestones": []
@@ -1792,7 +1822,7 @@
     "schema_version": 1,
     "lane_id": "runtimes-08",
     "title": "KV cache compression and memory management",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-13",
     "summary": "Choose by bottleneck. For one long prompt limited by resident memory, compare cache precision at fixed weights and attention architecture. For several active requests, measure how tightly blocks pack. For repeated prompts, measure saved prefill. CPU or storage tiers trade recomputation for transfer and miss latency. At a 256k target, record actual occupied input tokens and reserve output space. Compare one filled stream and simultaneous filled streams separately. Report peak GPU and host memory in GiB, cold and warm time to first token, decode rate, repeat-run stability and task correctness. Reserve headroom for weights, recurrent or index state, draft models and runtime buffers.",
     "tools": [
       {
@@ -1864,6 +1894,46 @@
         "purpose": "The authors release a research implementation of asymmetric 2-bit cache quantization: keys grouped per channel and values per token. A recent residual window remains at higher precision.",
         "scope": "Treat its evaluated models and kernels as the scope of the result. Nominal bit width excludes scales and residual storage. Check long-context retrieval and task success before choosing it over a higher-precision baseline.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "braidkv",
+        "name": "BraidKV",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2612.16196",
+        "purpose": "BraidKV distributes already computed blocks across device, host and SSD according to layer loading deadlines. Across two workloads and three models the authors report 1.1–5.9× improvements in mean first-token time.",
+        "scope": "Modified prototype availability unverified. Public transport and trace tools are separate.",
+        "source": "https://arxiv.org/abs/2612.16196",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "core-app",
+        "name": "CoRE and APP",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2612.16206",
+        "purpose": "CoRE exposes exact prefixes held across peers. APP separately ranks reclaimable suffixes. Host-tier results varied from a substantial reduction in first-token time to a regression on a trace with inexpensive existing hits.",
+        "scope": "Four Ascend 910Bs. Combined eviction and placement gains varied by trace.",
+        "source": "https://arxiv.org/abs/2612.16206",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "daric-evaluation",
+        "name": "Independent DARIC evaluation",
+        "kind": "comparison-benchmark",
+        "url": "https://arxiv.org/abs/2611.41720",
+        "purpose": "An independent reimplementation on four reasoning models and three QA benchmarks found lower accuracy and longer responses in eleven of twelve DARIC comparisons. The study tests completion cost under a different workload from the original software benchmark.",
+        "scope": "Independent reasoning workload differs from the original software evaluation.",
+        "source": "https://arxiv.org/abs/2611.41720",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "daric",
+        "name": "DARIC",
+        "kind": "research-method",
+        "url": "https://github.com/Lenovo-ICI/DARIC",
+        "purpose": "DARIC compiles disjoint chunks and repairs selected boundaries when reusing them at new positions. On 500 software tasks the authors report mean first-token time falling from 2,923 to 1,417 ms and task success moving from 68.6% to 68.4%.",
+        "scope": "Public CUDA connector. Top-level reuse license and parity with the paper version unverified.",
+        "source": "https://arxiv.org/abs/2611.09109",
+        "reviewed_on": "2026-12-13"
       }
     ],
     "milestones": []
