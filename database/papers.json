@@ -1351,5 +1351,21 @@
     "lanes": [
       "formal-06"
     ]
+  },
+  {
+    "id": "arxiv-2611-09798",
+    "date": "2026-11-06",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.09798",
+    "url": "https://arxiv.org/abs/2611.09798",
+    "title": "Test-Time Compute Scales Better with Parallel Agent Teams",
+    "summary": "Agents in separate workspaces shared findings within small teams. On Carleson formalization the best team scored 54.8/100 against 19.0 for independent agents at 100 agents. The same headcount and time limit allowed different token use.",
+    "kind": "preprint",
+    "lanes": [
+      "multi-agent-systems",
+      "autoresearch",
+      "formal-04"
+    ]
   }
 ]

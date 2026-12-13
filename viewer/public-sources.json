@@ -16,11 +16,12 @@
   "database/lanes.json": "75936e130714bc3fa55881b9e551a25a1a82db28b34b62054596398bdbb86551",
   "database/coverage-schema.json": "f75357e4a4c100b7b4a7a2888883bfe8ac9f07d48287958eb3386b838cf7edbc",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
-  "database/papers.json": "1caf5ccfb94534b0f53e8d5b16ef4cc9d45f5a5716c1a517373e9e8843ab0c79",
-  "database/landscapes.json": "43365dac96576c6efa7c5b1c6ca369f355b7712ff3d44fb056cc966c985daf47",
+  "database/papers.json": "0eb91e70fd18c6fd8c7046b670d2bcbda7e70024b063bb89a4686538e61c09d9",
+  "database/landscapes.json": "e57ed0d71e501d91bdb8359178c298c9a2449037fc3ea2cba26e2dcbb42c9ed3",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
   "investigations/machine-readable-ontologies.md": "ba1d3a2804ebeafc1018d0f32690633ebe187fea9b9415e24ec8c6d231d53ecb",
-  "investigations/tencent-hymath-hyprover.md": "63303712ab1fe775c4911a65c5673164a6ab8ef2ff794ca79539cfbbd2a69712"
+  "investigations/tencent-hymath-hyprover.md": "63303712ab1fe775c4911a65c5673164a6ab8ef2ff794ca79539cfbbd2a69712",
+  "investigations/parallel-agent-teams.md": "87a048f51c5c12e524c26405bbe5349d25b5d125a4af9c6dd2416662c3ce9470"
 }

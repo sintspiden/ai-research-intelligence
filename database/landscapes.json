@@ -990,7 +990,7 @@
     "schema_version": 1,
     "lane_id": "multi-agent-systems",
     "title": "Multi-agent systems",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-13",
     "summary": "Two developments answer different engineering questions. Anthropic describes how to organize agents around the dependencies in a task. Avalon-M1 studies whether a team can learn to coordinate when its members share a single reward. Compare either approach with one agent and with independent attempts under a matched budget: useful parallel work must pay for communication, duplicated effort and review.",
     "tools": [
       {
@@ -1032,6 +1032,16 @@
         "purpose": "Threads and background mention notifications let a specialist revise ongoing work in response to another worker’s evidence.",
         "scope": "Coral Protocol released this research implementation. On SWE-Atlas QnA its authors report 62.1% for four agents versus 32.3% for one. The result combines the team protocol and additional workers; it does not isolate messaging under equal compute.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "parallel-agent-teams",
+        "name": "Parallel Agent Teams scaling study",
+        "kind": "comparison-benchmark",
+        "purpose": "Compares independent attempts with team-local discussion in separate workspaces, using task-specific scores to select candidates.",
+        "scope": "In the narrower release, teams led on 9 of 11 tasks at equal headcount and time. Selection and inference costs depend on the task.",
+        "url": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvcGFyYWxsZWwtYWdlbnQtdGVhbXMubWQ",
+        "source": "https://arxiv.org/abs/2611.09798",
+        "reviewed_on": "2026-12-13"
       }
     ],
     "milestones": [
@@ -1061,6 +1071,17 @@
         "change": "Across four benchmarks and three model families, all team variants scored 39–70% lower on sequential reasoning in the reported comparison. The same architectures behaved differently on parallelizable work. These relative changes concern the sampled tasks and models.",
         "source": "https://arxiv.org/abs/2512.08296",
         "tools": []
+      },
+      {
+        "id": "parallel-agent-teams-study",
+        "date": "2026-11-06",
+        "kind": "published-experiment",
+        "title": "Team-local discussion compared with independent search",
+        "change": "The authors report gains on partial Lean formalization and a slight independent-agent advantage on active learning at 100 agents.",
+        "source": "https://arxiv.org/abs/2611.09798",
+        "tools": [
+          "parallel-agent-teams"
+        ]
       }
     ]
   },
