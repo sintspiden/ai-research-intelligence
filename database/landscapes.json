@@ -1969,7 +1969,7 @@
     "schema_version": 1,
     "lane_id": "video-01",
     "title": "Open-weight video generation models",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-13",
     "summary": "For a first local visual comparison, Wan2.2 TI2V-5B lets the same checkpoint start from text or an image. Choose LTX-2.5 when synchronized audio belongs in the result, and a first/last-frame workflow when both endpoints must be constrained. Compare motion, identity and endpoint adherence separately. Record the exact weights, dimensions, frame count, playback rate, sampling steps, backend, precision and offload policy. Peak memory must include encoders and decoding. The reviewed examples do not establish matched speed, quality or memory on a 16 GiB card.",
     "tools": [
       {
@@ -2031,9 +2031,74 @@
         "purpose": "Compact text-to-video baseline. Its Diffusers example uses 49 frames and 50 sampling steps, and the card specifies 8 fps. Useful for checking a workflow before scaling clip length.",
         "scope": "Apache 2.0 applies to this 2B checkpoint. Other CogVideoX sizes and image-conditioned variants require their own license and capability checks. A smaller denoiser alone does not qualify peak memory.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "pan2",
+        "name": "PAN 2",
+        "kind": "generator",
+        "purpose": "29B perceptual generator conditioned by a separate language reasoning stage. Supports text and image-conditioned action simulation.",
+        "scope": "Reported 34% whole-plan completion. Consumer memory fit remains unverified.",
+        "url": "https://huggingface.co/IFM/PAN2",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvcGFuMi5tZA",
+        "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "fastpan2",
+        "name": "FastPAN2",
+        "kind": "generator",
+        "purpose": "Separate distilled 29B checkpoint with an eight-forward student sampler.",
+        "scope": "The measured eight-B300 backend trades lower Physics-IQ scores for faster generation. Teacher and student use separate checkpoints.",
+        "url": "https://huggingface.co/IFM/FastPAN2",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvcGFuMi5tZA",
+        "reviewed_on": "2026-12-13"
       }
     ],
-    "milestones": []
+    "milestones": [
+      {
+        "id": "pan2-launch",
+        "date": "2026-11-10",
+        "title": "PAN 2 announced",
+        "change": "IFM introduced its text- and image-conditioned simulation pipeline.",
+        "source": "https://ifm.ai/pan2/press-release/",
+        "kind": "release",
+        "tools": [
+          "pan2"
+        ]
+      },
+      {
+        "id": "pan2-study",
+        "date": "2026-11-27",
+        "title": "PAN 2 first preprint",
+        "change": "The authors distinguish single-step visual success from completion of every step.",
+        "source": "https://arxiv.org/abs/2611.38268",
+        "kind": "research",
+        "tools": [
+          "pan2"
+        ]
+      },
+      {
+        "id": "pan2-student",
+        "date": "2026-12-02",
+        "title": "FastPAN2 initial checkpoint revision",
+        "change": "The Hub records a separate student checkpoint.",
+        "source": "https://huggingface.co/IFM/FastPAN2/commit/b2f91665df6f28e4427f21fcf3a6d01a71a2e8ae",
+        "kind": "release",
+        "tools": [
+          "fastpan2"
+        ]
+      },
+      {
+        "id": "pan2-backend",
+        "date": "2026-12-09",
+        "title": "FastVideo student backend merged",
+        "change": "The integration reports warm eight-B300 measurements with video output.",
+        "source": "https://github.com/hao-ai-lab/FastVideo/pull/2124",
+        "kind": "integration",
+        "tools": [
+          "fastpan2"
+        ]
+      }
+    ]
   },
   {
     "schema_version": 1,

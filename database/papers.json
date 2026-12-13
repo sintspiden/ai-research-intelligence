@@ -1367,5 +1367,21 @@
       "autoresearch",
       "formal-04"
     ]
+  },
+  {
+    "id": "arxiv-2611-38268",
+    "date": "2026-11-27",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.38268",
+    "url": "https://arxiv.org/abs/2611.38268",
+    "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
+    "summary": "A language model describes actions over time and a diffusion transformer depicts them. Across the authors’ multi-step simulations, judges credited 75.1% of steps and 34.0% of complete plans. Reducing denoising with fixed descriptions hurt multi-step performance earlier.",
+    "kind": "preprint",
+    "lanes": [
+      "video-01",
+      "video-02",
+      "video-11"
+    ]
   }
 ]
