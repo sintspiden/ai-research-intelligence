@@ -1,0 +1,22 @@
+{
+  "investigations/agent-memory-verification.md": "harness-07",
+  "investigations/agent-memory.md": "harness-07",
+  "investigations/inference-topology-kv-restart.md": "runtimes-08",
+  "investigations/low-memory-full-weight-training.md": "training-08",
+  "investigations/lynx-elixir-lean.md": "formal-01",
+  "investigations/machine-readable-ontologies.md": "formal-03",
+  "investigations/mechanically-constrained-software-factories.md": "harness-14",
+  "investigations/pan2.md": "video-01",
+  "investigations/parallel-agent-teams.md": "multi-agent-systems",
+  "investigations/qwen4-r9700.md": "runtimes-18",
+  "investigations/resolution-of-singularities.md": "formal-01",
+  "investigations/resource-aware-post-training.md": "training-08",
+  "investigations/tencent-hymath-hyprover.md": "autoresearch",
+  "investigations/universal-brain-models.md": "neural-response-models",
+  "investigations/zgcm-environment-task-rsi.md": "training-04",
+  "landscape/generative-ai.md": "image-01",
+  "landscape/inference-engines.md": "runtimes-01",
+  "landscape/models.md": "models-01",
+  "landscape/performance-frontier.md": "runtimes-18",
+  "research/agentic-engineering/verification-baseline.md": "harness-14"
+}

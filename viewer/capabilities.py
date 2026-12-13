@@ -5,6 +5,7 @@ from html import escape as e
 import json
 import re
 from urllib.parse import urlsplit
+from topic_layout import link, page as topic_page, overview as topic_overview
 
 TABLES = ("capabilities", "sources", "events", "assessments")
 KINDS = {"release", "integration", "measurement", "demonstration", "correction", "method", "assessment"}
@@ -101,8 +102,6 @@ def load(root, approved):
 def render(records, coverage):
     topic_tree, lane_pages, coverage_counts = coverage
     caps, sources, events, assessments = records
-    def link(target, title):
-        return f'<a href="#{target}">{e(title)}</a>'
     chronological = sorted(events.values(), key=lambda ev: (ev["date"], ev["id"]), reverse=True)
     cards, sections = [], []
     for cid, c in caps.items():
@@ -133,8 +132,13 @@ def render(records, coverage):
             rows.append(f'<section id="event-{ev["id"]}"><small>{ev["date"]} · {ev["kind"]} · {ev["tier"]}{correction}</small>'
                         f'<h4>{e(ev["title"])}</h4><p>{e(ev["changed"])}</p><p>{e(ev["scope"]["setting"])} {e(ev["outcome"])}</p>'
                         f'<p><b>Limit.</b> {e(ev["scope"]["limitation"])}</p><p>{cites}</p></section>')
-        sections.append(f'<article id="cap-{cid}"><a href="#map">Capability map ↑</a><h2>{e(c["title"])}</h2>'
-                        + ''.join(detail) + '<h3>Evidence history</h3>' + (''.join(rows) or '<p>Not established.</p>') + '</article>')
+        history_target = "cap-" + cid + "-history"
+        sections.append(topic_page(
+            "cap-" + cid, e(c["title"]), link("map", "Capability map"),
+            "".join(link(f'dim-{cid}-{d["id"]}', d["title"]) for d in c["dimensions"]) +
+            link(history_target, "Evidence history"), topic_overview("Outcome", f'<p>{e(c["outcome"])}</p>')
+            + ''.join(detail) + f'<section id="{history_target}"><h3>Evidence history</h3>'
+            + (''.join(rows) or '<p>Not established.</p>') + '</section>'))
     log = ''.join('<li>'+link('event-'+v['id'], v['date']+' · '+v['title'])+'</li>' for v in chronological)
     groups = (("local","Local inference performance"), ("agentic","Agentic engineering"), ("generative","Generative AI"))
     menu, indexes = [], []
@@ -149,11 +153,18 @@ def render(records, coverage):
         for label, items in sections_by_name.items():
             target = topic+"-"+label.lower().replace(" ","-")
             menu.append(link(target,label))
-            indexes.append(f'<section id="{target}"><small>{e(title)}</small><h2>{label}</h2><ul><li>'+"</li><li>".join(items)+"</li></ul></section>")
+            indexes.append(topic_page(target, label, link("map", "Capability map"), link(target + "-list", "Catalogue"),
+                                      topic_overview("Research area", f'<p>{e(title)}</p>') +
+                                      f'<section id="{target}-list"><h3>Catalogue</h3><ul><li>' +
+                                      '</li><li>'.join(items) + '</li></ul></section>'))
         if topic=="generative":
             menu.extend(link("cap-"+c["id"],c["title"]) for c in members)
     dataset = "https://github.com/sintspiden/ai-research-intelligence/tree/main/database"
     sidenav = '<aside class="topic-menu"><button aria-expanded="false" aria-controls="topics">Browse topics</button><nav id="topics" aria-label="Research topics">'+link("map","Capability map")+link("coverage","Coverage and backlog")+'<label for="topic-search">Find a topic</label><input type="search" id="topic-search" placeholder="Search research topics"><output id="topic-matches" aria-live="polite"></output><div class="topic-tree">'+topic_tree+'</div>'+link("changes","Development history")+link("briefings","Briefing archive")+f'<a href="{dataset}" rel="noreferrer">Dataset and format</a></nav></aside>'
-    page = '<h1 id="map">Capability map</h1><div class="cards">'+"".join(cards)+'</div>'+"".join(indexes)+'<section id="changes"><h2>Development history</h2><ul>'+log+'</ul></section>'+"".join(sections)
+    history_page = topic_page("changes", "Development history", link("map", "Capability map"),
+                              link("change-history", "Dated developments"),
+                              topic_overview("Evidence history", "<p>Dated releases, measurements and other reviewed outcomes.</p>")
+                              + '<section id="change-history"><h3>Dated developments</h3><ul>' + log + '</ul></section>')
+    page = '<h1 id="map">Capability map</h1><div class="cards">' + "".join(cards) + '</div>' + "".join(indexes) + history_page + "".join(sections)
     page = page.replace('<div class="cards">', '<div class="cards"><div class="coverage-intro"><p>'+coverage_counts+'</p>'+link("coverage","Explore coverage and backlog")+'<h2>Outcome summaries</h2></div>',1)
     return sidenav, page + lane_pages

@@ -27,9 +27,15 @@ From the repository root, run the following with Python 3.8 or newer.
 python3 viewer/build.py
 ```
 
-Open `_site/index.html` directly in your browser. Rebuild after pulling updates. The capability map opens first. Choose Briefing archive for the latest dated daily briefing. Use the date archive, topic selector or full-text search to browse. Citations open only when clicked. All generated content stays in the ignored output directory.
+Open `_site/index.html` directly in your browser. Rebuild after pulling updates. The capability map opens first. Choose Briefing archive to find the latest briefing or search and filter all research records. Citations open only when clicked. All generated content stays in the ignored output directory.
 
 Place Markdown in the repository root or under briefings, investigations, landscape, research or watchlists. Evidence accepts Markdown and JSON. Use YYYY-MM-DD in briefing filenames for date sorting. The reader supports headings, paragraphs, lists, tables, bold, inline code, fenced code and Markdown links. Relative research links and heading fragments are checked at build time. Images are rendered as labels and HTML as text.
+
+## One catalogue layout
+
+Research notes, paper lists, topic pages and reference records use the same topic-page shell: the topic menu, breadcrumbs, page sections and an overview. Assign each new investigation its primary lane in `viewer/document-topics.json`. It will appear in that lane’s Research notes section. Keep document paths and heading slugs stable for existing bookmarks.
+
+Both builds scan the entire rendered site before writing it, including unlinked output. A note without a topic, a page outside the shared layout, or an invalid bookmark fails the build used by pre-commit and GitHub Pages. The check reports offending pages together; it does not rely on a list of test URLs.
 
 ## Opt in to staged build checks
 

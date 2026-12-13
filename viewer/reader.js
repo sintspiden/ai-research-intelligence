@@ -1,8 +1,7 @@
 const byId = id => document.getElementById(id);
-const articles = Array.from(document.querySelectorAll("#briefings article"));
-const rows = Array.from(document.querySelectorAll("#briefings nav li")).map(row => {
+const rows = Array.from(document.querySelectorAll("#archive-results tr")).map(row => {
   const article = byId(row.querySelector("a").hash.slice(1));
-  return {row, article, text: article.textContent.toLowerCase()};
+  return {row, text: article.textContent.toLowerCase()};
 });
 function filter() {
   const words = byId("query").value.toLowerCase().trim().split(/\s+/);
@@ -20,29 +19,18 @@ function selectDocument(scroll) {
   let fragment;
   try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { fragment = ""; }
   const target = byId(fragment) || byId("map");
-  const archive = Boolean(target.closest("#briefings"));
-  byId("database").hidden = archive;
-  byId("briefings").hidden = !archive;
-  const enclosingLane = target.closest("article[id^='lane-']");
+  const root = byId("database");
+  const page = target.closest(".lane-page");
+  const topic = page && (page.dataset.topicTarget || (page.id.startsWith("lane-") && page.id));
+  const archive = page && (page.id === "briefings" || (page.id.startsWith("doc-") && !topic));
   for (const a of document.querySelectorAll("#topics a[href^='#']")) {
-    const active = a.hash === "#" + target.id || (enclosingLane && a.hash === "#" + enclosingLane.id) || (archive && a.hash === "#briefings")
-      || (target.id.startsWith("papers-") && a.hash === "#lane-" + target.id.slice(7));
+    const active = a.hash === "#" + target.id || (topic && a.hash === "#" + topic)
+      || (archive && a.hash === "#briefings");
     a.setAttribute("aria-current", active ? "location" : "false");
   }
-  if (!archive) {
-    const database = byId("database");
-    const overview = target.id === "map";
-    for (const panel of database.children) {
-      panel.hidden = overview ? !(panel.id === "map" || panel.classList.contains("cards"))
-                              : !panel.contains(target);
-    }
-    if (scroll) target.scrollIntoView();
-    return;
-  }
-  const selected = target.closest("article") || byId(document.body.dataset.latest);
-  for (const article of articles) article.hidden = article !== selected;
-  for (const {row, article} of rows) {
-    row.querySelector("a").setAttribute("aria-current", article === selected ? "page" : "false");
+  for (const panel of root.children) {
+    panel.hidden = target.id === "map" ? !(panel.id === "map" || panel.classList.contains("cards"))
+                                      : !panel.contains(target);
   }
   if (scroll) target.scrollIntoView();
 }

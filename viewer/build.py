@@ -12,6 +12,7 @@ import re
 import tempfile
 from urllib.parse import unquote, urlsplit
 
+
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "viewer"
 SECTIONS = ("briefings", "investigations", "landscape", "research", "watchlists", "evidence")
@@ -59,8 +60,9 @@ def inline(line, path, docs, targets):
 
 def render(path, raw, docs, ids, targets):
     if path.endswith(".json"):
-        return "<pre>" + esc(json.dumps(json.loads(raw), indent=2, ensure_ascii=False)) + "</pre>"
+        return "", "<pre>" + esc(json.dumps(json.loads(raw), indent=2, ensure_ascii=False)) + "</pre>", []
     out = []
+    chapters = []
     fence = False
     lines = []
     for line in raw.splitlines():
@@ -108,10 +110,33 @@ def render(path, raw, docs, ids, targets):
                         suffix += 1
                         ident = f"{original}-{suffix}"
                     ids.add(ident)
-                    out.append(f'<h{level} id="{esc(ident)}">{fmt(h[2])}</h{level}>')
+                    if level <= 2:
+                        chapters.append((len(out), ident, h[2]))
+                    rank = min(level + 1, 6)
+                    out.append(f'<h{rank} id="{esc(ident)}">{fmt(h[2])}</h{rank}>')
                 elif s.strip():
                     out.append("<p>" + fmt(s) + "</p>")
-    return "".join(out)
+    if not chapters:
+        return "".join(out), "", chapters
+    intro = "".join(out[:chapters[0][0]])
+    ends = [i for i, _, _ in chapters[1:]] + [len(out)]
+    body = "".join("<section>" + "".join(out[i:end]) + "</section>"
+                   for (i, _, _), end in zip(chapters, ends))
+    return intro, body, chapters
+
+
+def document_topics(available, lanes):
+    pairs = json.loads((HERE / "document-topics.json").read_text(), object_pairs_hook=list)
+    locations = dict(pairs)
+    if len(locations) != len(pairs):
+        raise ValueError("Duplicate research note in document-topics.json")
+    for path, lane in locations.items():
+        if path not in available or lane not in lanes:
+            raise ValueError(f"Unknown note or topic: {path} → {lane}")
+    missing = sorted(path for path in available if path.startswith("investigations/") and path not in locations)
+    if missing:
+        raise ValueError(f"Assign research notes a topic in viewer/document-topics.json: {missing}")
+    return locations
 
 
 def build(public=False):
@@ -121,14 +146,15 @@ def build(public=False):
     import capabilities
     import coverage as topic_coverage
     import landscape_map
+    import topic_layout
     paths = list(ROOT.glob("*.md"))
     for section in SECTIONS:
         paths.extend((ROOT / section).rglob("*.md"))
     paths.extend((ROOT / "evidence").rglob("*.json"))
+    available = {p.relative_to(ROOT).as_posix(): p for p in paths}
     approved = {}
     if public:
         approved = json.loads((HERE / "public-sources.json").read_text())
-        available = {p.relative_to(ROOT).as_posix(): p for p in paths}
         paths = [available[name] for name in approved if not name.startswith("database/")]
     docs = {}
     for p in paths:
@@ -143,42 +169,92 @@ def build(public=False):
         match = re.search(r"\d{4}-\d\d-\d\d", Path(path).stem)
         return match[0] if match else ""
     order = sorted(docs, key=lambda p: (date(p), p), reverse=True)
-    latest = next((p for p in order if p.startswith("briefings/daily/") and date(p)), order[0])
-    ids = {key(p) for p in docs}
-    targets = set()
-    nav, articles, topics = [], [], set()
-    for p in order:
-        parts = p.split("/")
-        topic = parts[1] if parts[0] == "briefings" and len(parts) > 2 else parts[0] if len(parts) > 1 else "reference"
-        topics.add(topic)
-        raw = docs[p]
-        title = next((s[2:] for s in raw.splitlines() if s.startswith("# ")), Path(p).stem)
-        ident = key(p)
-        nav.append(f'<li data-topic="{esc(topic)}" data-date="{date(p)}"><a href="#{ident}">{esc(title)}</a><small>{esc(topic)} · {esc(date(p) or p)}</small></li>')
-        articles.append(f'<article id="{ident}" {"hidden" if p != latest else ""}><small>{esc(p)}</small>{render(p, raw, docs, ids, targets)}</article>')
-    if targets - ids:
-        raise ValueError(f"Missing internal anchors: {targets - ids}")
+    latest = next((key(p) for p in order if p.startswith("briefings/daily/") and date(p)), None)
     records = capabilities.load(ROOT, approved if public else None)
     coverage_data = topic_coverage.load(ROOT, approved if public else None, records)
-    landscapes = landscape_map.load(ROOT, approved if public else None, coverage_data[1])
-    topic_menu, capability_map = capabilities.render(records, topic_coverage.render(coverage_data, records, landscapes))
+    _, lanes, _ = coverage_data
+    landscapes = landscape_map.load(ROOT, approved if public else None, lanes)
+    locations = document_topics(available, lanes)
+    ids = {key(p) for p in docs}
+    targets = set()
+    lane_notes, note_topics, note_anchors = {}, {}, {}
+    rows, articles, topics = [], [], set()
+    link = topic_layout.link
+    for p in order:
+        parts = p.split("/")
+        kind = parts[1] if parts[0] == "briefings" and len(parts) > 2 else parts[0] if len(parts) > 1 else "reference"
+        topics.add(kind)
+        raw = docs[p]
+        note_id = key(p)
+        lane = locations.get(p)
+        topic = "lane-" + lane if lane else None
+        note_topics[note_id] = topic
+        lines = raw.splitlines()
+        title_at = next((i for i, line in enumerate(lines) if line.strip()), None)
+        title_id = None
+        previous_ids = set(ids)
+        if title_at is not None and lines[title_at].startswith("# "):
+            title = lines[title_at][2:]
+            title_id = anchor(p, slug(title))
+            ids.add(title_id)
+            title_html = inline(title, p, docs, targets)
+            del lines[title_at]
+            raw = "\n".join(lines)
+        else:
+            title = Path(p).stem
+            title_html = esc(title)
+        jump = link("briefings", "Archive")
+        crumbs = link("map", "Capability map") + " / " + jump
+        related = ""
+        if lane:
+            label = lanes[lane]["label"]
+            parent = link(topic, label)
+            crumbs = link("map", "Capability map") + " / " + parent
+            related = ('<aside class="source-list"><h4>Related topic</h4>' + parent
+                       + link("papers-" + lane, "Research Papers") + '</aside>')
+            lane_notes.setdefault(lane, []).append((note_id, title))
+        intro, content, chapters = render(p, raw, docs, ids, targets)
+        note_anchors.update({i: note_id for i in ids - previous_ids})
+        if content and not chapters:
+            detail_id = note_id + "-content"
+            content = f'<section id="{detail_id}"><h3>Evidence</h3>{content}</section>'
+            jump += link(detail_id, "Evidence")
+        jump += "".join(link(i, heading) for _, i, heading in chapters)
+        description = intro or '<p>Read the full record in the sections below.</p>'
+        articles.append(topic_layout.page(
+            note_id, title_html, crumbs, jump,
+            topic_layout.overview("Overview", description, related) + content,
+            meta=("Research note" if kind == "investigations" else kind.capitalize())
+            + (" · " + date(p) if date(p) else ""), title_id=title_id, topic=topic))
+        rows.append(f'<tr data-topic="{esc(kind)}" data-date="{date(p)}"><td>{date(p) or "—"}</td>'
+                    f'<th scope="row">{link(note_id, title)}</th><td>{esc(kind)}</td></tr>')
+    if targets - ids:
+        raise ValueError(f"Missing internal anchors: {targets - ids}")
+    topic_menu, capability_map = capabilities.render(records, topic_coverage.render(coverage_data, records, landscapes, lane_notes))
     css = (HERE / "reader.css").read_text()
     js = (HERE / "reader.js").read_text()
     digest = base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()
     options = "".join(f'<option>{esc(t)}</option>' for t in sorted(topics))
     months = sorted({date(p)[:7] for p in docs if date(p)}, reverse=True)
     archives = "".join(f"<option>{m}</option>" for m in months)
+    filters = f"""<label>Search<input id="query" type="search" placeholder="Search all research"></label>
+<div class="filters"><label>Topic<select id="topic"><option value="">All topics</option>{options}</select></label>
+<label>Archive<select id="month"><option value="">All dates</option>{archives}</select></label></div>
+<p id="count" role="status"></p>"""
+    archive_table = ('<section id="archive-records"><h3>Records</h3><div class="table"><table class="papers">'
+                     '<thead><tr><th scope="col">Date</th><th scope="col">Record</th><th scope="col">Type</th></tr></thead>'
+                     '<tbody id="archive-results">' + "".join(rows) + '</tbody></table></div></section>')
+    archive = topic_layout.page("briefings", "Briefing archive", link("map", "Capability map"),
+                                link("archive-records", "Records") + (link(latest, "Latest briefing") if latest else ""),
+                                topic_layout.overview("Find a research record", filters) + archive_table)
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Research intelligence</title><style>{css}</style></head><body data-latest="{key(latest)}">
+<title>Research intelligence</title><style>{css}</style></head><body>
 <header><b>Research intelligence</b><div><a href="#map">Capability map</a> <a href="#tools-index">Tools &amp; ecosystems</a> <a href="#changes">History</a> <a href="#briefings">Briefing archive</a></div></header>
-<div class="layout">{topic_menu}<div class="content"><div class="map" id="database">{capability_map}</div>
-<main id="briefings" hidden><aside><h2>Briefing archive</h2><label>Search<input id="query" type="search" placeholder="Search all research"></label>
-<div class="filters"><label>Topic<select id="topic"><option value="">All topics</option>{options}</select></label>
-<label>Archive<select id="month"><option value="">All dates</option>{archives}</select></label></div>
-<p id="count" role="status"></p><nav aria-label="Research documents"><ul>{''.join(nav)}</ul></nav></aside>
-<section aria-label="Selected document">{''.join(articles)}</section></main></div></div><script>{js}</script></body></html>"""
+<div class="layout">{topic_menu}<div class="content"><main class="map" id="database">{capability_map}{archive}{''.join(articles)}</main>
+</div></div><script>{js}</script></body></html>"""
+    panels, anchors = topic_layout.validate(page, note_topics, note_anchors)
     dest = ROOT / ("_pages" if public else "_site")
     if public and (dest.is_symlink() or (dest.exists() and any(p.name != "index.html" or not p.is_file() or p.is_symlink() for p in dest.iterdir()))):
         raise ValueError("Unexpected files in Pages artifact directory")
@@ -186,7 +262,7 @@ def build(public=False):
     with tempfile.NamedTemporaryFile(dir=dest, delete=False) as f:
         f.write(page.encode())
     os.replace(f.name, dest / "index.html")
-    print(f"Built {len(docs)} documents in {dest.name}/index.html")
+    print(f"Built {len(docs)} documents in {dest.name}/index.html; verified {panels} detail pages and {anchors} anchors")
 
 
 if __name__ == "__main__":

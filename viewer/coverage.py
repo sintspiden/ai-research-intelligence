@@ -5,6 +5,7 @@ import json
 from urllib.parse import urlsplit
 from capabilities import date, fields, indexed, refs, require
 import landscape_map
+from topic_layout import link, page, overview
 
 FILES = ("crosswalk", "lanes", "papers", "coverage-schema")
 # Fingerprint of the supplied ordered original paths, independent of lane data.
@@ -75,21 +76,25 @@ def load(root, approved, records):
     return sections, lanes, sorted(papers.values(),key=lambda p: (-int(p["date"].replace("-","")),p["id"]))
 
 
-def link(target, text):
-    return f'<a href="#{esc(target)}">{esc(text)}</a>'
-
-
-def paper_view(target, label, matches):
+def paper_view(target, label, matches, embedded=False):
     rows = "".join(f'<tr><td><time>{p["date"]}</time></td><td><a rel="noreferrer" href="{esc(p["url"])}">{esc(p["title"])}</a></td><td>{esc(p["summary"])}</td></tr>' for p in matches)
-    back = (link("group-"+target[13:], "Back to group") if target.startswith("papers-group-") else
-            link("lane-"+target[7:], "Back to topic") if target.startswith("papers-") else link("map","Capability map"))
+    parent = ("group-" + target[13:] if target.startswith("papers-group-") else
+              "lane-" + target[7:] if target.startswith("papers-") else "map")
     content = ('<table class="papers"><caption>Reviewed papers · first submission or journal publication, newest first</caption><thead><tr>'
                '<th scope="col">Date</th><th scope="col">Paper</th><th scope="col">Summary</th></tr></thead>'
                '<tbody>'+rows+'</tbody></table>') if rows else '<p>No reviewed paper for this topic yet.</p>'
-    return f'<section id="{target}"><small>{esc(label)}</small><h2>Research Papers</h2>{content}<p>{back}</p></section>'
+    if embedded:
+        return f'<section id="{target}"><h4>Research Papers</h4>{content}</section>'
+    crumbs = link("map", "Capability map")
+    if parent != "map":
+        crumbs += " / " + link(parent, label)
+    return page(target, "Research Papers", crumbs, link(target + "-list", "Paper list"),
+                overview("Paper catalogue", f'<p>{esc(label)} · newest first.</p>')
+                + f'<section id="{target}-list"><h3>Paper list</h3><div class="table">{content}</div></section>',
+                topic=parent if parent.startswith("lane-") else None)
 
 
-def render(data, records, landscapes):
+def render(data, records, landscapes, documents):
     sections, lanes, papers = data
     caps,sources,events,_ = records
     pages, tree, backlog, mapped = [],[],[],[]
@@ -138,7 +143,7 @@ def render(data, records, landscapes):
                         selected = set(f["paper_ids"])
                         matches = [p for p in papers if p["id"] in selected and k in p["lanes"]]
                         require(len(matches) == len(f["paper_ids"]), "Invalid facet paper reference")
-                        body += paper_view("papers-"+k+"-"+f["id"], f["label"], matches)
+                        body += paper_view("papers-"+k+"-"+f["id"], f["label"], matches, embedded=True)
                     for source_id in f.get("source_ids", []):
                         source = sources[source_id]
                         body += f'<p><a rel="noreferrer" href="{esc(source["url"])}">{esc(source["title"])}</a></p>'
@@ -155,22 +160,40 @@ def render(data, records, landscapes):
                     tool_view = '<p>No reviewed tool landscape for this topic yet.</p>'
                     developments = {}
                     local_nav = link("history-"+k, "Progress history") + lp
-                pages.append(f'<article class="lane-page" id="{target}"><p class="breadcrumbs">{link("map",title)} / {link(grp,label)}</p><h2>{esc(l["label"])}</h2>'
-                             f'<small>{esc("Owner-added scope · research" if l.get("origin")=="owner-added" else l["role"])} · {esc(l["status"].replace("-"," "))} {esc(l["assessed"] or "")}</small>'
-                             f'<div class="section-links" aria-label="Topic sections">{local_nav}</div><div class="lane-overview"><div><h3>Current landscape</h3><p>{esc(landscape)}</p></div>'
-                             + (f'<aside class="source-list"><h4>Sources</h4>{citations}</aside>' if citations else '') + '</div>' + facets + tool_view
-                             + f'<section id="history-{k}"><h3>Progress history</h3>'
-                             + landscape_map.milestones_html(developments, chronology) + '</section>'
-                             +('<p>Related · '+' · '.join(related)+'</p>' if related else '')+'</article>')
+                notes = documents.get(k, [])
+                notes_view = ""
+                if notes:
+                    local_nav += link("notes-"+k, "Research notes")
+                    notes_view = (f'<section id="notes-{k}"><h3>Research notes</h3><ul><li>'
+                                  + '</li><li>'.join(link(i, t) for i, t in notes) + '</li></ul></section>')
+                pages.append(page(
+                    target, esc(l["label"]), link("map",title) + " / " + link(grp,label), local_nav,
+                    overview("Current landscape", f'<p>{esc(landscape)}</p>',
+                             f'<aside class="source-list"><h4>Sources</h4>{citations}</aside>' if citations else '')
+                    + facets + tool_view
+                    + f'<section id="history-{k}"><h3>Progress history</h3>'
+                    + landscape_map.milestones_html(developments, chronology) + '</section>' + notes_view
+                    + ('<p>Related · '+' · '.join(related)+'</p>' if related else ''),
+                    meta=f'{("Owner-added scope · research" if l.get("origin")=="owner-added" else l["role"])} · '
+                         f'{l["status"].replace("-", " ")} {l["assessed"] or ""}'))
             tree.append('</details>')
-            pages.append(f'<section id="{grp}"><small>{esc(title)}</small><h2>{esc(label)}</h2><p>{gp}</p><ul><li>'+'</li><li>'.join(items)+'</li></ul></section>')
+            pages.append(page(grp, esc(label), link("map", title), gp + link(grp + "-topics", "Topics"),
+                              overview("Topic group", f'<p>{len(items)} research topics in {esc(title)}.</p>') +
+                              f'<section id="{grp}-topics"><h3>Topics</h3><ul><li>' +
+                              '</li><li>'.join(items) + '</li></ul></section>'))
             if pending:
                 backlog.append(f'<details><summary>{esc(label)} · {len(pending)} pending</summary><ul><li>'+'</li><li>'.join(pending)+'</li></ul></details>')
         tree.append('</details>')
     backed=sum(l["status"]=="scoped-evidence" for l in lanes.values());pending=sum(l["status"]=="not-assessed" for l in lanes.values())
     coverage=f'149 original topics + {len(lanes)-149} owner-added · {backed} with scoped evidence · {pending} awaiting assessment · {len(lanes)-backed-pending} applicability criteria'
-    pages.append('<section id="coverage"><h2>Coverage</h2><p>'+coverage+'</p><p>Evidence coverage counts direct sources for the topic. Target-hardware readiness is assessed separately.</p>'+''.join(backlog)+'</section>')
+    pages.append(page("coverage", "Coverage", link("map", "Capability map"), link("coverage-backlog", "Backlog"),
+                      overview("Evidence coverage", f'<p>{esc(coverage)}.</p><p>Evidence coverage counts direct sources '
+                               'for the topic. Target-hardware readiness is assessed separately.</p>')
+                      + '<section id="coverage-backlog"><h3>Backlog</h3>' + ''.join(backlog) + '</section>'))
     maps = ''.join(f'<li>{esc(section)} / {esc(group)} · {link("tools-"+k,label)} · {count} tool records</li>'
                    for section,group,label,k,count in mapped)
-    pages.append('<section id="tools-index"><h2>Tools &amp; ecosystems</h2><p>Reviewed tool landscapes. Browse by topic for evidence and milestone history.</p><ul>'+maps+'</ul></section>')
+    pages.append(page("tools-index", "Tools &amp; ecosystems", link("map", "Capability map"),
+                      link("tools-list", "Tool landscapes"),
+                      overview("Reviewed tool landscapes", "<p>Browse by topic for evidence and milestone history.</p>")
+                      + '<section id="tools-list"><h3>Tool landscapes</h3><ul>' + maps + '</ul></section>'))
     return ''.join(tree),''.join(pages),coverage
