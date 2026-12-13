@@ -2365,5 +2365,20 @@
     ],
     "kind": "preprint",
     "artifact_status": "public-predecessor"
+  },
+  {
+    "id": "arxiv-2404-16075",
+    "date": "2024-04-24",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2404.16075",
+    "title": "Validating Traces of Distributed Programs Against TLA+ Specifications",
+    "url": "https://arxiv.org/abs/2404.16075",
+    "summary": "The authors relate recorded Java program events and partial state updates to an existing TLA+ specification and use TLC to test whether the trace can be explained by an allowed behavior. Passing checks validate the specified observations for tested executions, not all runs or a browser implementation.",
+    "lanes": [
+      "formal-02",
+      "formal-08"
+    ],
+    "kind": "preprint"
   }
 ]

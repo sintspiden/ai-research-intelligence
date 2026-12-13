@@ -466,8 +466,8 @@
     "schema_version": 1,
     "lane_id": "formal-02",
     "title": "TLA+ model checking",
-    "reviewed_on": "2026-12-05",
-    "summary": "Keep TLC as the reference for finite TLA+ models. WarpSpec is a promising second checker for supported invariant checks: on the author’s PaxosCommit configuration, an RTX 5090 searched the same state space about 20.5 times faster than WarpSpec’s compiled 24-thread CPU backend. That comparison measures search time. For a local decision, run the same specification, configuration, constants and properties; record the backend actually selected, cold and warm wall time, counts and verdicts. An intentionally broken variant should produce a replayable counterexample. Retain every required liveness check. Agreement on model behavior leaves implementation conformance as a separate check.",
+    "reviewed_on": "2026-12-14",
+    "summary": "Keep TLC as the reference for finite TLA+ models. WarpSpec is a promising second checker for supported invariant checks: on the author’s PaxosCommit configuration, an RTX 5090 searched the same state space about 20.5 times faster than WarpSpec’s compiled 24-thread CPU backend. That comparison measures search time. For a local decision, run the same specification, configuration, constants and properties; record the backend actually selected, cold and warm wall time, counts and verdicts. An intentionally broken variant should produce a replayable counterexample. Retain every required liveness check. Agreement on model behavior leaves implementation conformance as a separate check. A checked model is a different claim from conformance of a program's observed behavior. Pinned trace adapters can link the two for selected state, actions, and bounds; the coverage and correctness of that mapping are part of the evidence.",
     "tools": [
       {
         "id": "tlc",
@@ -518,6 +518,36 @@
         "scope": "Relevant to state storage and multi-GPU exploration. Its SLCO input requires a different modeling path from a TLA+ spec and TLC configuration.",
         "source": "https://www.frontiersin.org/journals/high-performance-computing/articles/10.3389/fhpcp.2024.1285349/full",
         "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "tla-connect-js",
+        "name": "tla-connect (JavaScript/TypeScript)",
+        "kind": "verifier",
+        "url": "https://github.com/sig-id/tla-connect-js",
+        "purpose": "Generate or consume Apalache ITF traces and replay them through a Node implementation driver. A separate validator sends observed NDJSON to an Apalache trace specification.",
+        "scope": "MIT npm 0.1.0 (2026-03-05), Node 18+. The published replay Driver calls step synchronously and compares the fields returned by extractState. Undrained browser promises, omitted state, unvisited schedules and unconstrained environment effects are not covered. The observed-trace path needs an explicit trace specification and a separate Apalache toolchain; no benchmark or browser proof was established by the package inspection.",
+        "source": "https://registry.npmjs.org/tla-connect/0.1.0",
+        "reviewed_on": "2026-12-14"
+      },
+      {
+        "id": "tla-explorer",
+        "name": "tla-explorer",
+        "kind": "verifier",
+        "url": "https://github.com/ajdavis/tla-explorer/tree/fa93d134bf41f53fb300a6e67248d36d023a5651",
+        "purpose": "Wrap TLC's Tool API with a process I/O interface to enumerate successors and check full structured state traces against a TLA+ specification. Exports ITF-compatible structured states.",
+        "scope": "MIT source; pinned 2026-12-12 commit adds named action application and stable IDs for repeated states. The project documents a Java build using TLC 1.8.0, initial and successor state enumeration, and trace replay. It is neither a native TypeScript solver nor a proof for unseen traces; the explorer keeps emitted states in memory.",
+        "source": "https://github.com/ajdavis/tla-explorer/tree/fa93d134bf41f53fb300a6e67248d36d023a5651",
+        "reviewed_on": "2026-12-14"
+      },
+      {
+        "id": "tlc-implementation-trace-validation",
+        "name": "TLC implementation trace validation",
+        "kind": "workflow",
+        "url": "https://github.com/tlaplus/vscode-tlaplus/blob/master/resources/knowledgebase/tlc-trace-validation.md",
+        "purpose": "Relate recorded implementation events and state observations to allowed transitions in a TLA+ model and run TLC on the resulting constrained checking problem.",
+        "scope": "The published NDJSON guide assumes a totally ordered log from a single observer. Instrumentation, event completeness and projection matter. The etcd Raft project documents a Go integration; this does not verify every Go execution or provide a turnkey browser adapter.",
+        "source": "https://github.com/etcd-io/raft/blob/main/tla/README.md",
+        "reviewed_on": "2026-12-14"
       }
     ],
     "milestones": [
@@ -563,6 +593,28 @@
         "source": "https://github.com/praveenperera/warpspec/releases/tag/v0.2.1",
         "tools": [
           "warpspec"
+        ]
+      },
+      {
+        "id": "tla-connect-js-npm-010",
+        "date": "2026-03-05",
+        "kind": "release",
+        "title": "tla-connect 0.1.0 published on npm",
+        "change": "The versioned package includes ITF replay, a synchronous Node driver interface and a separate Apalache-backed observed-trace validator.",
+        "source": "https://registry.npmjs.org/tla-connect/0.1.0",
+        "tools": [
+          "tla-connect-js"
+        ]
+      },
+      {
+        "id": "tla-explorer-apply-stable-ids",
+        "date": "2026-12-12",
+        "kind": "interface",
+        "title": "tla-explorer adds named action application and stable state IDs",
+        "change": "The pinned source extends the TLC process interface; this is a tooling change, not new proof or independent benchmarking.",
+        "source": "https://github.com/ajdavis/tla-explorer/commit/fa93d134bf41f53fb300a6e67248d36d023a5651",
+        "tools": [
+          "tla-explorer"
         ]
       }
     ]
@@ -4143,5 +4195,35 @@
         "source": "https://arxiv.org/html/2606.17742v2"
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "formal-08",
+    "title": "Simulation-based verification",
+    "summary": "Controlled async simulation and trace conformance are complementary. A scheduler chooses a repeatable implementation execution; a model-based oracle checks observed state or transitions. Existing examples provide bounded checks, not whole-system equivalence.",
+    "reviewed_on": "2026-12-14",
+    "tools": [
+      {
+        "id": "fast-check-scheduler",
+        "name": "fast-check scheduler and scheduledModelRun",
+        "kind": "verifier",
+        "url": "https://fast-check.dev/docs/advanced/race-conditions/",
+        "purpose": "Generate and replay controlled JavaScript promise-resolution schedules and feed them to a model-based test with asynchronous commands.",
+        "scope": "Only modeled or instrumented asynchronous operations are controlled. The npm tool does not parse TLA+; compare observable outcomes or transport a trace to a separately pinned verifier. No guarantee for browser tasks it cannot control.",
+        "source": "https://fast-check.dev/docs/advanced/model-based-testing/",
+        "reviewed_on": "2026-12-14"
+      },
+      {
+        "id": "etcd-raft-trace-validation",
+        "name": "etcd Raft TLA+ trace validation",
+        "kind": "workflow",
+        "url": "https://github.com/etcd-io/raft/blob/main/tla/README.md",
+        "purpose": "Shows a documented implementation test, observed trace and separate TLA+ checker workflow on the Go Raft library.",
+        "scope": "Use as a concrete example of the architecture, not as a test result on another program. The modeled trace cannot see behaviors that were neither exercised nor represented.",
+        "source": "https://github.com/etcd-io/raft/blob/main/tla/README.md",
+        "reviewed_on": "2026-12-14"
+      }
+    ],
+    "milestones": []
   }
 ]

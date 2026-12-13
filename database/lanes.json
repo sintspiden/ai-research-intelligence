@@ -1772,13 +1772,20 @@
     "related_capabilities": [
       "verification"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "formal-02",
+      "formal-09"
+    ],
     "question": "Can a controlled evaluation reproduce a scenario that violates the modeled requirement with fixed simulation inputs?",
     "promotion": "Reproduce a scenario that violates the modeled requirement with fixed simulation inputs.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-14",
+    "state": "JavaScript tests can generate and replay controlled promise orderings, and the Go Raft project documents checking implementation traces against a TLA+ model. A passing simulation applies to the exercised schedules and recorded observations. Neither artifact establishes coverage or conformance for uninstrumented browser work.",
+    "sources": [
+      "fast-check-scheduled-model-run",
+      "etcd-raft-tla-trace-validation",
+      "tlc-trace-validation-paper"
+    ],
     "history": []
   },
   {

@@ -905,5 +905,20 @@
         "rationale": "The published laws use the existing Lynx translator."
       }
     ]
+  },
+  {
+    "id": "fast-check-scheduled-model-run",
+    "title": "fast-check model-based testing and scheduledModelRun",
+    "url": "https://fast-check.dev/docs/advanced/model-based-testing/"
+  },
+  {
+    "id": "etcd-raft-tla-trace-validation",
+    "title": "etcd Raft: TLA+ Specification and Trace Validation",
+    "url": "https://github.com/etcd-io/raft/blob/main/tla/README.md"
+  },
+  {
+    "id": "tlc-trace-validation-paper",
+    "title": "Validating Traces of Distributed Programs Against TLA+ Specifications",
+    "url": "https://arxiv.org/abs/2404.16075"
   }
 ]
