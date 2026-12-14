@@ -1269,7 +1269,8 @@
       "freehand",
       "harness-harness2",
       "harness-exo",
-      "harness-ext"
+      "harness-ext",
+      "gradiated-grad"
     ],
     "history": []
   },
@@ -1483,7 +1484,8 @@
     "assessed": "2026-12-06",
     "state": "Suppose a tool times out while saving a draft. Record three outcomes separately: the tool reported an error, the agent retried, and the final store contains exactly one correct draft. A timeout followed by successful recovery can pass that last check; two saved drafts fail even if the final reply sounds right. Align a passing and failing run at their first divergent event. Inspecting the saved conversation shows what happened once. Feeding a fixed response into the handler tests its behavior on that input. Asking the model again produces a fresh sample. Confirm the suspected cause with an independent check of the resulting state.",
     "sources": [
-      "inspect-view-logs"
+      "inspect-view-logs",
+      "gradiated-grad"
     ],
     "history": []
   },
@@ -1503,7 +1505,8 @@
     "assessed": "2026-12-06",
     "state": "To explain a slow turn, time the model request and record when each tool was enqueued, started and finished. In a common clock domain, start minus enqueue is queue wait; finish minus start is execution. Across hosts, use synchronized clocks or worker-reported durations. Attach parallel tool calls to the same turn and link their completions to the join. Compare the critical path with elapsed time: summing overlapping spans double-counts work. Start with operation names, status and durations. Make content capture an explicit opt-in, redact before export and use opaque references for retained artifacts. A trace describes what happened; judging correctness needs a separate verifier.",
     "sources": [
-      "otel"
+      "otel",
+      "gradiated-grad"
     ],
     "history": []
   },
@@ -1866,7 +1869,8 @@
     "state": "The frameworks support rollout and environment construction. A reproducible local training envelope has not been established.",
     "sources": [
       "verl",
-      "envopt"
+      "envopt",
+      "gradiated-grad"
     ],
     "history": []
   },
@@ -1890,7 +1894,8 @@
     "state": "A verifier can drive the reward signal. Its resistance to shortcuts and agreement with independent correctness checks remain open. Kian Kyars’s textbook Reinforcement Learning from Verifiable Rewards distinguishes scoring a final outcome from rewarding intermediate steps. It compares programmatic, learned and hybrid verifiers and explains how test-time search can amplify a misleading score. Its practical verifier checklist helps readers define what earns credit and check for reward hacking. The author announced v0 on April 16, 2026, released v1 on September 26, and revised Chapter 1 on October 9.",
     "sources": [
       "verl",
-      "kyars-rlvr-book"
+      "kyars-rlvr-book",
+      "gradiated-grad"
     ],
     "history": [],
     "facets": [
@@ -1990,7 +1995,8 @@
     "sources": [
       "distillation-sft",
       "distillation-trl",
-      "distillation-steering"
+      "distillation-steering",
+      "gradiated-grad"
     ],
     "history": [],
     "facets": [
@@ -2041,7 +2047,8 @@
       "peft",
       "distillation-trl-record",
       "distillation-steering",
-      "peft-harness-hub"
+      "peft-harness-hub",
+      "gradiated-grad"
     ],
     "history": [],
     "facets": [
@@ -2074,7 +2081,8 @@
       "hatchery-source-check",
       "cl-avalanche",
       "cl-continual-learning-bench",
-      "cl-trace"
+      "cl-trace",
+      "gradiated-grad"
     ],
     "history": [],
     "facets": [
@@ -2106,7 +2114,8 @@
     "sources": [
       "envopt",
       "distillation-trl-record",
-      "posttraining-prime"
+      "posttraining-prime",
+      "gradiated-grad"
     ],
     "history": [],
     "facets": [
@@ -2156,7 +2165,8 @@
     "sources": [
       "selfplay-az",
       "selfplay-openspiel",
-      "selfplay-spin-fine-tuning"
+      "selfplay-spin-fine-tuning",
+      "gradiated-grad"
     ],
     "history": [],
     "facets": [

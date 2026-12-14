@@ -3480,7 +3480,7 @@
     "lane_id": "training-08",
     "title": "Efficient post-training",
     "summary": "For supervised fine-tuning on fixed examples, TRL with PEFT can update adapters without running a rollout service. Online RL adds two stages: generate attempts and verify their outcomes. A faster learner helps little if it waits for long generations or slow checks. Compare time and total accelerator-hours to the same held-out quality target.",
-    "reviewed_on": "2026-12-13",
+    "reviewed_on": "2026-12-15",
     "tools": [
       {
         "id": "verl",
@@ -3691,6 +3691,16 @@
         "scope": "Requires prediction-determined loss and valid sequential inference. Study replay bundle availability unverified.",
         "source": "https://arxiv.org/abs/2609.17560",
         "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "gradiated-grad",
+        "name": "Grad by Gradiated",
+        "kind": "trainer",
+        "url": "https://github.com/Gradiated/grad",
+        "purpose": "Self-hostable trace import, evaluation, adapter training and artifact export; includes managed SFT, GRPO and distillation plus interactive loops.",
+        "scope": "Single-GPU CUDA worker per job or slower CPU. Small short-record LoRA is plausible on consumer NVIDIA; no verified RDNA4 worker, mixed-vendor sharding, full-weight offload or independently reproduced specialist wins.",
+        "source": "https://github.com/Gradiated/grad/tree/a9864b8a02bb98ceb71729f9a451b025d39a7304",
+        "reviewed_on": "2026-12-15"
       }
     ],
     "milestones": []

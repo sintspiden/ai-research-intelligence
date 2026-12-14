@@ -920,5 +920,20 @@
     "id": "tlc-trace-validation-paper",
     "title": "Validating Traces of Distributed Programs Against TLA+ Specifications",
     "url": "https://arxiv.org/abs/2404.16075"
+  },
+  {
+    "id": "gradiated-grad",
+    "title": "Grad by Gradiated: reviewed source",
+    "url": "https://github.com/Gradiated/grad/tree/a9864b8a02bb98ceb71729f9a451b025d39a7304"
+  },
+  {
+    "id": "gradiated-grad-training",
+    "title": "Grad training documentation",
+    "url": "https://www.gradiated.com/docs/training/"
+  },
+  {
+    "id": "gradiated-grad-show-hn",
+    "title": "Grad Show HN: developer claims and discussion",
+    "url": "https://news.ycombinator.com/item?id=50893397"
   }
 ]

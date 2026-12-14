@@ -3,6 +3,7 @@
   "investigations/agent-memory.md": "harness-07",
   "investigations/december-11-12-research-synthesis.md": "harness-14",
   "investigations/executable-reasoning.md": "formal-06",
+  "investigations/grad-specialist-post-training.md": "training-08",
   "investigations/inference-topology-kv-restart.md": "runtimes-08",
   "investigations/low-memory-full-weight-training.md": "training-08",
   "investigations/lynx-elixir-lean.md": "formal-01",
