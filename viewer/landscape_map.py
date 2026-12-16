@@ -72,9 +72,10 @@ def tools_html(lane, entry, tools):
         for tool in tools.values():
             if tool["kind"] not in kinds:
                 continue
+            evidence = (" " + external(tool["source"], "Evidence")) if tool["source"] != tool["url"] else ""
             rows.append(f'<tr id="tool-{lane}-{tool["id"]}"><th scope="row">{external(tool["url"],tool["name"])}'
                         f'<small>{escape(tool["kind"].replace("-"," "))}</small></th><td data-label="Role">{escape(tool["purpose"])}</td>'
-                        f'<td data-label="What to know">{escape(tool["scope"])} {external(tool["source"],"Evidence")}</td></tr>')
+                        f'<td data-label="What to know">{escape(tool["scope"])}{evidence}</td></tr>')
         if rows:
             tables.append(f'<h4>{escape(group)}</h4><div class="table"><table class="tool-table">'
                           '<thead><tr><th scope="col">Tool</th><th scope="col">Role</th>'

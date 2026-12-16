@@ -127,8 +127,12 @@ def render(data, records, landscapes, documents):
                 lp=paper_index("papers-"+k,l["label"],[k])
                 hist=sorted((events[i] for i in l["history"]),key=lambda v:(v["date"],v["id"]),reverse=True)
                 chronology=[(v["date"],v["id"],link("event-"+v["id"],v["date"]+" · "+v["title"])) for v in hist]
+                # A dated event or annotated milestone already represents this publication.
+                dated_sources = {(v["date"], sources[i]["url"]) for v in hist for i in v["sources"]}
+                if have_tools:
+                    dated_sources.update((m["date"], m["source"]) for m in have_tools[2].values())
                 for p in papers:
-                    if k in p["lanes"]:
+                    if k in p["lanes"] and (p["date"], p["url"]) not in dated_sources:
                         chronology.append((p["date"],p["id"],link("papers-"+k,p["date"]+" · "+p["kind"].capitalize()+": "+p["title"])))
                 citations=''.join(f'<a rel="noreferrer" href="{esc(sources[i]["url"])}">{esc(sources[i]["title"])}</a>' for i in l["sources"])
                 related=[link("lane-"+i,lanes[i]["label"]) for i in l["related_lanes"]]+[link("cap-"+i,caps[i]["title"]) for i in l["related_capabilities"]]
