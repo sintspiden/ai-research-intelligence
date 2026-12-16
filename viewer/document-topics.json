@@ -16,6 +16,7 @@
   "investigations/resource-aware-post-training.md": "training-08",
   "investigations/tencent-hymath-hyprover.md": "autoresearch",
   "investigations/universal-brain-models.md": "neural-response-models",
+  "investigations/vramshare.md": "runtimes-12",
   "investigations/zgcm-environment-task-rsi.md": "training-04",
   "landscape/generative-ai.md": "image-01",
   "landscape/inference-engines.md": "runtimes-01",

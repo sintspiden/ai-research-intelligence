@@ -1714,7 +1714,7 @@
     "schema_version": 1,
     "lane_id": "runtimes-12",
     "title": "Heterogeneous AMD and NVIDIA inference",
-    "reviewed_on": "2026-12-13",
+    "reviewed_on": "2026-12-16",
     "summary": "Start with independent placement: keep the latency-sensitive model on one supported device and route a separate workload to another. This avoids moving intermediate activations between vendors. For a model that exceeds one card’s memory, layer splitting is a capacity candidate. The sources reviewed do not demonstrate a stable AMD–NVIDIA split at occupied 256k context or a decode advantage over one card. On a PCIe Gen3 ×4 path, compare the same model, quantization and actual prompt length. Record cold prefill, single-stream decode, host transfers per generated token, memory peaks and correctness separately from aggregate throughput.",
     "tools": [
       {
@@ -1796,6 +1796,16 @@
         "scope": "Same-vendor collectives within each instance. Cross-vendor evidence concerns prefill/decode transfer.",
         "source": "https://arxiv.org/abs/2612.15982",
         "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "vramshare",
+        "name": "VRAMShare",
+        "kind": "runtime",
+        "url": "https://github.com/Cinderella-Man/vramshare",
+        "purpose": "Experimental Linux DMA-BUF peer transport, with a mixed CUDA/ROCm bridge.",
+        "scope": "A reader verified R9700/RTX 3090 Ti transfers on CPU lanes; RTX 50, target topology, and production KV integration are unverified.",
+        "source": "https://github.com/Cinderella-Man/vramshare/pull/3",
+        "reviewed_on": "2026-12-16"
       }
     ],
     "milestones": []
