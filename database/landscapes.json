@@ -2514,7 +2514,7 @@
     "schema_version": 1,
     "lane_id": "harness-11",
     "title": "Observability and agent execution tracing",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-16",
     "summary": "To explain a slow turn, time the model request and record when each tool was enqueued, started and finished. In a common clock domain, start minus enqueue is queue wait; finish minus start is execution. Across hosts, use synchronized clocks or worker-reported durations. Attach parallel tool calls to the same turn and link their completions to the join. Compare the critical path with elapsed time: summing overlapping spans double-counts work. Start with operation names, status and durations. Make content capture an explicit opt-in, redact before export and use opaque references for retained artifacts. A trace describes what happened; judging correctness needs a separate verifier.",
     "tools": [
       {
@@ -2576,6 +2576,16 @@
         "purpose": "Collects automatically or manually instrumented spans in a tracking backend with a trace UI. Custom worker spans can expose queue boundaries that model-client instrumentation misses.",
         "scope": "Open-source tracking can run locally; select the tracking destination and storage explicitly. Trace visibility depends on context propagation across workers. Evaluation scores require an additional scorer or labeled outcome.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "tracetoon",
+        "name": "Tracetoon",
+        "kind": "evidence-ledger",
+        "url": "https://github.com/Tracetoon/tracetoon",
+        "purpose": "Builds a branch-scoped provenance graph from agent sessions, Git diffs and validation receipts to support PR claims.",
+        "scope": "Upstream OpenCode CLI integration; DeepSeek Harness ingestion not verified. Complements independent acceptance checks; does not prove code correctness.",
+        "source": "https://github.com/Tracetoon/tracetoon/blob/bc4687f8005b021cdc43cf5e43622c00d2c8097b/README.md",
+        "reviewed_on": "2026-12-16"
       }
     ],
     "milestones": []

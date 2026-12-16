@@ -17,7 +17,7 @@
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "8911ba7709c013788ffca8d83859700341adbc8568de7ac59f9c734fcae79054",
-  "database/landscapes.json": "4bb92f75ce59e2fc63a733688ecee9786dd3e079016c8559dfc2d9720bf80a81",
+  "database/landscapes.json": "42f710a0a2b89a872b548f656cc1ed8e1b6cb8cf961c02f5d87920410bbfbcbd",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -47,5 +47,6 @@
   "briefings/daily/2026-12-15.md": "0e63b90731df8b993c5f8ad79391a2c79bae7a885ade81d4bd639d9ea712308b",
   "investigations/grad-specialist-post-training.md": "6492ed09b6876d6933905fb7ba414c85f865d78244c7012ba3c0945c87e22977",
   "briefings/daily/2026-12-16.md": "69cade9decdb7760140a747946ecc0daa6ee7bd363e81df68c07f0bea694c2e8",
-  "investigations/vramshare.md": "f0da14115d7d7f580580cec90396e519d55e5371fb886c31ed682adf1f15e9de"
+  "investigations/vramshare.md": "f0da14115d7d7f580580cec90396e519d55e5371fb886c31ed682adf1f15e9de",
+  "investigations/tracetoon.md": "3718f894ccf5b6e7a2204d0a13a528670a0ac5084122a1d0aa056b90e963abe5"
 }
