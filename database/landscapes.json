@@ -360,7 +360,7 @@
     "schema_version": 1,
     "lane_id": "formal-01",
     "title": "Theorem proving",
-    "reviewed_on": "2026-12-13",
+    "reviewed_on": "2026-12-16",
     "summary": "Lean checks a proof against a formal statement. This does not validate translation from informal intent.",
     "tools": [
       {
@@ -402,6 +402,26 @@
         "purpose": "Translates source and host-language laws into Lean, where proofs can constrain selected functions and bounded concurrent behaviors.",
         "scope": "Hex 0.3.0, Apache-2.0. The guarantee depends on the stated law, translator, modeled OTP operations and proof assumptions.",
         "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "tlapm",
+        "name": "TLAPS / TLAPM",
+        "kind": "verifier",
+        "url": "https://github.com/tlaplus/tlapm",
+        "source": "https://github.com/tlaplus/tlapm",
+        "purpose": "TLAPM manages proof obligations and solver backends. The VS Code package configures the separate tlapm_lsp executable for proof editing and checking. The Proof Manager documents Linux builds and a rolling prerelease.",
+        "scope": "The proof language server is not a general-purpose standalone TLA+ authoring service with all VS Code features, nor a TLC substitute. DSH compatibility was not verified.",
+        "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "tlaps-bench",
+        "name": "TLAPS-Bench",
+        "kind": "comparison-benchmark",
+        "url": "https://github.com/specular-org/TLAPS-Bench",
+        "source": "https://github.com/specular-org/TLAPS-Bench",
+        "purpose": "Prove fixed theorem targets rather than write arbitrary specifications. Paper reports 265 targets across 95 specs; GPT-6.1 Sol max proved 31/70 on the evaluated subset. The harness is designed to spot skipped or altered obligations.",
+        "scope": "A direct verifier environment for local proof tasks in principle. The released harness is not evidence of an out-of-the-box DeepSeek Harness integration, local model parity, or a packaged RL trainer.",
+        "reviewed_on": "2026-12-16"
       }
     ],
     "milestones": [
@@ -466,7 +486,7 @@
     "schema_version": 1,
     "lane_id": "formal-02",
     "title": "TLA+ model checking",
-    "reviewed_on": "2026-12-14",
+    "reviewed_on": "2026-12-16",
     "summary": "Keep TLC as the reference for finite TLA+ models. WarpSpec is a promising second checker for supported invariant checks: on the author’s PaxosCommit configuration, an RTX 5090 searched the same state space about 20.5 times faster than WarpSpec’s compiled 24-thread CPU backend. That comparison measures search time. For a local decision, run the same specification, configuration, constants and properties; record the backend actually selected, cold and warm wall time, counts and verdicts. An intentionally broken variant should produce a replayable counterexample. Retain every required liveness check. Agreement on model behavior leaves implementation conformance as a separate check. A checked model is a different claim from conformance of a program's observed behavior. Pinned trace adapters can link the two for selected state, actions, and bounds; the coverage and correctness of that mapping are part of the evidence.",
     "tools": [
       {
@@ -548,6 +568,76 @@
         "scope": "The published NDJSON guide assumes a totally ordered log from a single observer. Instrumentation, event completeness and projection matter. The etcd Raft project documents a Go integration; this does not verify every Go execution or provide a turnkey browser adapter.",
         "source": "https://github.com/etcd-io/raft/blob/main/tla/README.md",
         "reviewed_on": "2026-12-14"
+      },
+      {
+        "id": "vscode-tlaplus",
+        "name": "TLA+ for VS Code/Cursor",
+        "kind": "interface",
+        "url": "https://github.com/tlaplus/vscode-tlaplus",
+        "source": "https://github.com/tlaplus/vscode-tlaplus",
+        "purpose": "Editor integration for TLA+/PlusCal, navigation and diagnostics, translation, TLC runs, and an editor-integrated MCP surface.",
+        "scope": "Editor support is not proof of a headless mode exposing identical features.",
+        "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "tla-agent-skills",
+        "name": "TLA+ AgentSkills",
+        "kind": "workflow",
+        "url": "https://github.com/tlaplus/AgentSkills",
+        "source": "https://github.com/tlaplus/AgentSkills",
+        "purpose": "Upstream skill and rule library includes adding variables, splitting actions, and spec authoring from source.",
+        "scope": "Guidance, not an executable checker or a measured improvement for local models.",
+        "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "sonoisa-tlaplus-mcp",
+        "name": "sonoisa TLA+ MCP",
+        "kind": "interface",
+        "url": "https://github.com/sonoisa/tlaplus-mcp",
+        "source": "https://github.com/sonoisa/tlaplus-mcp",
+        "purpose": "Community headless MCP wrapper with SANY, PlusCal and TLC; upstream lists Java 17+.",
+        "scope": "Distinct from the TLA+ Tools prototype. The project warns the JVM may access host files beyond its temporary folder; tool annotations are not isolation. Treat validation as execution, not a read-only lint.",
+        "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "tla-tools-stdio-mcp",
+        "name": "TLA+ Tools stdio MCP prototype",
+        "kind": "interface",
+        "url": "https://github.com/tlaplus/tlaplus/pull/1296",
+        "source": "https://github.com/tlaplus/tlaplus/pull/1296",
+        "purpose": "Draft proposal in the official repo, exposing TLA+ tools and knowledge resources over stdio.",
+        "scope": "Not a merged official release. Upstream discussion flags repeated-run isolation and JVM state; a truncated or time-bounded check is not exhaustive.",
+        "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "tree-sitter-tlaplus",
+        "name": "Tree-sitter TLA+",
+        "kind": "interface",
+        "url": "https://github.com/tlaplus-community/tree-sitter-tlaplus",
+        "source": "https://github.com/tlaplus-community/tree-sitter-tlaplus",
+        "purpose": "Incremental grammar for TLA+ and PlusCal, with editor and parser integrations.",
+        "scope": "Syntax tree infrastructure; does not replace SANY semantic checks, TLC, or TLAPS.",
+        "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "specular",
+        "name": "Specular",
+        "kind": "research-method",
+        "url": "https://github.com/specular-org/Specular",
+        "source": "https://github.com/specular-org/Specular",
+        "purpose": "Agent-assisted modeling and invariant drafting for concurrent software. The supplied URL redirects to the renamed project, which supports several coding-agent front ends.",
+        "scope": "Project case studies are not a deterministic benchmark for spec authoring, a proof of arbitrary implementation conformance, or measured DSH/local-model support.",
+        "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "tlaibench",
+        "name": "TLAi+Bench",
+        "kind": "comparison-benchmark",
+        "url": "https://github.com/tlaplus/TLAiBench",
+        "source": "https://github.com/tlaplus/TLAiBench",
+        "purpose": "Puzzle and modeling prompts; GenAIScript assembles runs and uses TLA+ tools for checking. Upstream lists local Ollama as an available backend.",
+        "scope": "Strongest directly documented small local harness-comparison starting point among the named general authoring suites. Not evidence of model quality, complete intent coverage, or a packaged RL trainer.",
+        "reviewed_on": "2026-12-16"
       }
     ],
     "milestones": [
@@ -2004,7 +2094,7 @@
     "schema_version": 1,
     "lane_id": "formal-07",
     "title": "Automated invariant verification",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-16",
     "summary": "For an inventory reservation service, write down what must be conserved and which transitions can change it. An inductive proof needs three checks: the initial state satisfies the proposed invariant, every allowed step preserves it, and the invariant implies the safety requirement. A failed preservation step can start from an unreachable state: strengthen the hypothesis before treating it as a product defect. For regression, keep a valid model and a deliberately broken transition, record the scope and verifier version, and replay a reachable failure against the implementation when a trace adapter exists. The related TLA+ lane compares TLC, Apalache and WarpSpec for supplied models.",
     "tools": [
       {
@@ -2066,6 +2156,16 @@
         "purpose": "Checks Promela process models and assertions across interleavings. A violation can produce an error trail that replays the modeled execution.",
         "scope": "Keep the trail with the exact model and search settings. Exhaustive finite-state search and approximate bitstate search have different coverage. Replaying a model trail against deployed code requires a mapping of modeled steps to implementation events.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "i3dp",
+        "name": "I3DP",
+        "kind": "research-method",
+        "url": "https://github.com/SoftWiser-group/I3DP",
+        "source": "https://doi.org/10.1145/3830418.3843876",
+        "purpose": "Neuro-symbolic induction synthesizes strengthenings for a given specification. Artifact combines TLC/Apalache, optional TLAPS checking, proof files and recovered model responses for 29 protocols.",
+        "scope": "Upstream documents offline replay yielding 29/29. This is replay of recorded completions, not fresh inference or local-model generalization. Useful for testing the checker and evaluating invariant discovery separately from end-to-end spec generation.",
+        "reviewed_on": "2026-12-16"
       }
     ],
     "milestones": []
@@ -2904,7 +3004,7 @@
     "schema_version": 1,
     "lane_id": "harness-09",
     "title": "Tool and environment optimization",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-16",
     "summary": "To test a tool redesign, change one thing the agent sees. For example, replace a vague reservation error with a code identifying the missing item. Run both versions on the same unseen orders with identical starting inventory, model checkpoint, tool permissions, and token and call budgets. Keep an independent final-state check fixed: the requested item was reserved exactly once and unrelated inventory stayed intact. Count verified completions, invalid calls and retries. Giving the agent a new operation, revealing the expected answer or relaxing the check changes the experiment.",
     "tools": [
       {
@@ -2956,6 +3056,16 @@
         "purpose": "Learns what an evaluator should inspect and how to score open-ended outputs from pairwise human preferences. The artifact is an evaluator specification with model weights held fixed.",
         "scope": "Public code. Validate a candidate evaluator against untouched human judgments in a separate experiment. During the tool-interface comparison, freeze the acceptance check so improvements cannot come from moving the scoring threshold.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "dsh-engineering-services",
+        "name": "DSH Engineering Services",
+        "kind": "interface",
+        "url": "https://github.com/wefio/dsh-engineering-services",
+        "source": "https://github.com/wefio/dsh-engineering-services",
+        "purpose": "Configurable language server, debug adapter and task support. Upstream verifies Python and JS/TS language servers.",
+        "scope": "TLA+ is an integration prospect, not verified upstream. DSH access to ordinary diagnostics would not imply access to TLAPS-specific proof UI or editor features.",
+        "reviewed_on": "2026-12-16"
       }
     ],
     "milestones": []
@@ -3880,7 +3990,7 @@
     "lane_id": "formal-05",
     "title": "Translating requirements into temporal specifications",
     "summary": "Start with the behaviors a domain reviewer would accept or reject. “A reservation expires within two ticks” leaves decisions about the trigger, the clock, cancellation and the deadline tick. Label traces for expiry exactly at the deadline, one tick late, and cancellation just before expiry. A parser checks grammar. Agreement with those traces tests selected behaviors. Equivalence to a reference checks two formulas under shared semantics. None of these checks can recover a business rule omitted from both the prose and the reference.",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-16",
     "tools": [
       {
         "id": "fret",
@@ -3901,6 +4011,46 @@
         "purpose": "An open-source web prototype uses a language model to propose a temporal formula from open prose and map subformulas back to phrases. A user can add, edit or delete a mapping.",
         "scope": "Phrase links expose choices such as whether “after” includes the trigger tick. They are model-generated explanations. Independent labeled traces or a reviewed reference are needed to evaluate the resulting behavior.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "tla-plus-bench",
+        "name": "TLA+-Bench",
+        "kind": "comparison-benchmark",
+        "url": "https://ai4fm.cs.luc.edu/pages/software/",
+        "source": "https://arxiv.org/abs/2607.23425",
+        "purpose": "1,300 corpus specifications: 403 model-checked gold and 897 parse-only silver in the authors' artifact listing. The December v2 paper evaluates 342 gold instances and separates parsing, TLC and behavior matching by refinement. Best reported config-aware result was 69% passing TLC versus 41% also matching behavior; default best results 46% and 32%. These are the paper's settings, not a leaderboard comparison.",
+        "scope": "The paper points to TLA-Bench; it did not resolve in this review. The authors also list a reviewer branch, and v1 cites an archive DOI. Artifact retrieval was not verified. The indexed leaderboard describes 348 gold problems, while the paper reports 342; do not pool denominators. Locally checkable in design, not confirmed downloadable or runnable here.",
+        "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "chattla",
+        "name": "TLA-Prove / ChatTLA",
+        "kind": "research-method",
+        "url": "https://github.com/LUC-AI4FM/TLA-Prove",
+        "source": "https://github.com/LUC-AI4FM/TLA-Prove",
+        "purpose": "TLA-Prover is the paper title; the linked repo calls the model ChatTLA. It fine-tunes gpt-oss-20b using SFT and repair GRPO; a DPO variant is an ablation. The paper reports 9/30 Gold and Diamond at pass@1. Diamond additionally requires a deliberately changed property to fail; it is not proof of intent.",
+        "scope": "Runnable-looking open weights and local Java checker interfaces; repo results with up to three repair attempts are a different protocol, not the paper's pass@1. Training memory and exact hardware performance were not measured here.",
+        "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "sysmobench",
+        "name": "SysMoBench",
+        "kind": "comparison-benchmark",
+        "url": "https://github.com/specular-org/SysMoBench",
+        "source": "https://github.com/specular-org/SysMoBench",
+        "purpose": "11 systems in the current repo. Separates SANY, TLC, correspondence to instrumented system traces, and validation against expert-written invariants.",
+        "scope": "Python/Java and task-specific dependencies can execute locally; stock end-to-end setup uses an agent CLI for transition and invariant translation stages. Not an all-deterministic, verified offline RL environment. Leaderboard endpoint identified; no ranks copied.",
+        "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "formallm",
+        "name": "FormaLLM",
+        "kind": "experiment-harness",
+        "url": "https://github.com/LUC-AI4FM/FormaLLM",
+        "source": "https://github.com/LUC-AI4FM/FormaLLM",
+        "purpose": "ZenML-based prompting and evaluation pipeline for English-to-TLA+ with SANY/TLC, 205 specs in the paper. The paper separates open-weight and proprietary models; 8.6% is the reported best model-check baseline for the 25-open-model comparison cited by TLA-Prover.",
+        "scope": "Authors list local Ollama alongside hosted backends. Run outcomes remain bounded by configurations and how the properties were specified; parsing and a TLC pass alone are not an intent oracle.",
+        "reviewed_on": "2026-12-16"
       }
     ],
     "milestones": [

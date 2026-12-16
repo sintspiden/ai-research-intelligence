@@ -24,7 +24,7 @@
     "date_source": "https://arxiv.org/abs/2607.23425",
     "title": "TLA+-Bench: An Execution-Grounded Benchmark and Dataset for Natural-Language to TLA Specification Generation",
     "url": "https://arxiv.org/abs/2607.23425",
-    "summary": "The benchmark grades generated specifications by execution, catching errors that textual similarity or parsing can miss. Its checks concern the model under evaluation.",
+    "summary": "In the December revision, the best configuration-aware result on 342 gold instances passed TLC on 69% and also matched behavior on 41%. The leaderboard uses a different denominator.",
     "lanes": [
       "formal-02",
       "formal-04",
@@ -2378,6 +2378,48 @@
     "lanes": [
       "formal-02",
       "formal-08"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2611-02849",
+    "date": "2026-11-02",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2611.02849",
+    "title": "TLAPS-Bench: Formally Proving Correctness of Real-World System Specifications with TLA+ Proof System",
+    "url": "https://arxiv.org/abs/2611.02849",
+    "summary": "The harness grades fixed theorem targets and checks for skipped or altered obligations. The paper lists 265 targets and reports 31 proofs on a 70-target evaluation subset.",
+    "lanes": [
+      "formal-01"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2606-06133",
+    "date": "2026-06-04",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2606.06133",
+    "title": "TLA-Prover: Verifiable TLA+ Specification Synthesis via Preference-Optimized Low-Rank Adaptation",
+    "url": "https://arxiv.org/abs/2606.06133",
+    "summary": "SFT and repair GRPO train a TLA+ specialist. The paper reports 9/30 at pass@1 on the Gold and Diamond tiers. Diamond also checks whether a changed property fails.",
+    "lanes": [
+      "formal-05"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2509-23130",
+    "date": "2025-09-27",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2509.23130",
+    "title": "SysMoBench: Evaluating AI on Formally Modeling Complex Real-World Systems",
+    "url": "https://arxiv.org/abs/2509.23130",
+    "summary": "Evaluates source-to-model synthesis through parsing, model checking, correspondence to instrumented implementation traces and expert invariants. The repository covers 11 systems and uses model-mediated translation stages.",
+    "lanes": [
+      "formal-05"
     ],
     "kind": "preprint"
   }
