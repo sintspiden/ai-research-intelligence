@@ -290,7 +290,7 @@
     "schema_version": 1,
     "lane_id": "runtimes-01",
     "title": "Local inference engines",
-    "reviewed_on": "2026-12-13",
+    "reviewed_on": "2026-12-18",
     "summary": "Choose by reproducible workload and backend support; a build matrix does not make throughput comparable.",
     "tools": [
       {
@@ -354,7 +354,19 @@
         "reviewed_on": "2026-12-13"
       }
     ],
-    "milestones": []
+    "milestones": [
+      {
+        "id": "nemochonk-nano-preview-metal",
+        "date": "2026-12-17",
+        "kind": "release",
+        "title": "NemoChonk Nano Preview released with experimental llama.cpp support",
+        "change": "A contributor reports 28.3 tokens/s with greedy Metal decoding on one 128 GB M3 Max and 34.1 with one MTP draft token. The port remains a draft. Occupied-256K coding quality, Q8 KV and discrete Radeon performance were not validated.",
+        "source": "https://github.com/ggml-org/llama.cpp/pull/35025",
+        "tools": [
+          "llama-cpp"
+        ]
+      }
+    ]
   },
   {
     "schema_version": 1,
