@@ -4405,5 +4405,37 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "runtimes-13",
+    "title": "Tensor, pipeline and expert parallelism",
+    "summary": "Partition strategies place different demands on the links between devices. In a wide-area layer pipeline, activations cross each stage boundary and the number of accepted tokens per pass affects how much network latency each generated token incurs.",
+    "reviewed_on": "2026-12-17",
+    "tools": [
+      {
+        "id": "lampas",
+        "name": "Lampas",
+        "kind": "runtime",
+        "url": "https://github.com/PluralisResearch/lampas",
+        "source": "https://github.com/PluralisResearch/lampas/releases/tag/v0.1.0",
+        "purpose": "Serves consecutive layer groups on separate internet-connected GPUs, with drafting and verification at the final stage.",
+        "scope": "Single-party rented GPU ring. The authors report serial per-sequence rates. Concurrent throughput, churn recovery and mixed-vendor portability remain unverified.",
+        "reviewed_on": "2026-12-17"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "lampas-v010",
+        "date": "2026-12-16",
+        "kind": "release",
+        "title": "Pluralis Research releases Lampas v0.1.0",
+        "change": "The public release includes placement logic and GPU kernels. The authors report median generation of 17.8 tokens/s for DeepSeek V4 Pro across 11 RTX PRO 6000 GPUs in seven European countries.",
+        "source": "https://github.com/PluralisResearch/lampas/releases/tag/v0.1.0",
+        "tools": [
+          "lampas"
+        ]
+      }
+    ]
   }
 ]

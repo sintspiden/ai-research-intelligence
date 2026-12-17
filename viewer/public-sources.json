@@ -17,7 +17,7 @@
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "ac3a20e6bc0abbf58a44d8be51d003cb4b5375aadcac23c6a1d3a75feccf733e",
-  "database/landscapes.json": "892d4a6db72d499a2de7df31fba39652e9afc4fa49fe2d9fb878f3290715b565",
+  "database/landscapes.json": "7c22092dde42b1a43b41bfc11ee7be8af3eb730e3093e27bfd66143d447509d7",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -50,5 +50,6 @@
   "investigations/vramshare.md": "f0da14115d7d7f580580cec90396e519d55e5371fb886c31ed682adf1f15e9de",
   "investigations/tracetoon.md": "3718f894ccf5b6e7a2204d0a13a528670a0ac5084122a1d0aa056b90e963abe5",
   "investigations/tla-authoring-benchmarks.md": "d3db63e514f924e05e3172fcd837efd2fff7e8547089463425607efd91959aac",
-  "briefings/daily/2026-12-17.md": "83cde0f89f1392948ed7a1795b2673ffe53f4d2f51b0bf243ca820c123753408"
+  "briefings/daily/2026-12-17.md": "83cde0f89f1392948ed7a1795b2673ffe53f4d2f51b0bf243ca820c123753408",
+  "investigations/lampas.md": "924e1035d1933e9d1d3bf5157bd702434c1b3e94388df177a5930bffb6264d84"
 }

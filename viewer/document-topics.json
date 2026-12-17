@@ -5,6 +5,7 @@
   "investigations/executable-reasoning.md": "formal-06",
   "investigations/grad-specialist-post-training.md": "training-08",
   "investigations/inference-topology-kv-restart.md": "runtimes-08",
+  "investigations/lampas.md": "runtimes-13",
   "investigations/low-memory-full-weight-training.md": "training-08",
   "investigations/lynx-elixir-lean.md": "formal-01",
   "investigations/machine-readable-ontologies.md": "formal-03",
