@@ -1228,7 +1228,7 @@
     "schema_version": 1,
     "lane_id": "multi-agent-systems",
     "title": "Multi-agent systems",
-    "reviewed_on": "2026-12-13",
+    "reviewed_on": "2026-12-17",
     "summary": "Two developments answer different engineering questions. Anthropic describes how to organize agents around the dependencies in a task. Avalon-M1 studies whether a team can learn to coordinate when its members share a single reward. Compare either approach with one agent and with independent attempts under a matched budget: useful parallel work must pay for communication, duplicated effort and review.",
     "tools": [
       {
@@ -1280,6 +1280,26 @@
         "url": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvcGFyYWxsZWwtYWdlbnQtdGVhbXMubWQ",
         "source": "https://arxiv.org/abs/2611.09798",
         "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "smolswarm",
+        "name": "SmolSwarm-9B",
+        "kind": "research-method",
+        "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+        "purpose": "Full supervised fine-tuning on the focal agent’s turns from successful four-agent math trajectories.",
+        "scope": "Team scores average individual correctness. The selection combines exact matching and LLM judgments.",
+        "source": "https://huggingface.co/blog/smolswarm",
+        "reviewed_on": "2026-12-17"
+      },
+      {
+        "id": "pi-swarm",
+        "name": "Pi Swarm",
+        "kind": "workflow",
+        "url": "https://github.com/huggingface/pi-swarm",
+        "purpose": "Coordinates coding workers, worktrees and verifier handoffs under an approved plan.",
+        "scope": "A separate coding extension. Math benchmark scores come from the Legion/Pi rollout harness.",
+        "source": "https://github.com/huggingface/pi-swarm",
+        "reviewed_on": "2026-12-17"
       }
     ],
     "milestones": [
@@ -1319,6 +1339,17 @@
         "source": "https://arxiv.org/abs/2611.09798",
         "tools": [
           "parallel-agent-teams"
+        ]
+      },
+      {
+        "id": "smolswarm-release",
+        "date": "2026-12-17",
+        "kind": "release",
+        "title": "Hugging Face releases SmolSwarm-9B and FineSwarms-Math",
+        "change": "Four trained agents achieved 76.0% mean individual correctness on AoPS using about 75,600 output tokens in the report’s comparison with sixteen base agents.",
+        "source": "https://huggingface.co/blog/smolswarm",
+        "tools": [
+          "smolswarm"
         ]
       }
     ]

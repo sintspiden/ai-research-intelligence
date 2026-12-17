@@ -15,6 +15,7 @@
   "investigations/qwen4-r9700.md": "runtimes-18",
   "investigations/resolution-of-singularities.md": "formal-01",
   "investigations/resource-aware-post-training.md": "training-08",
+  "investigations/smolswarm.md": "multi-agent-systems",
   "investigations/tencent-hymath-hyprover.md": "autoresearch",
   "investigations/tla-authoring-benchmarks.md": "formal-02",
   "investigations/tracetoon.md": "harness-11",
