@@ -322,8 +322,6 @@ The objective of adversarial engineering is not autonomous software development 
 
 It is the construction of engineering institutions capable of producing increasingly sophisticated and reliable systems from imperfect, interchangeable computational participants.
 
-In that sense, StraitJacket.NET, ontology-derived obligations, formal verification, resource-aware execution, harness autoresearch and domain-specific swarm post-training are not necessarily separate research projects. They can be understood as components of a broader adversarial engineering programme.
-
 The proposed discipline and maturity model are a synthesis, not an established academic taxonomy. Its strongest claims — particularly those concerning autocatalytic improvement and the automatic derivation of correctness obligations — remain research hypotheses requiring empirical validation.
 
 Its governing philosophy, however, can be expressed succinctly:
