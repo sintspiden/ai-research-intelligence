@@ -935,5 +935,10 @@
     "id": "gradiated-grad-show-hn",
     "title": "Grad Show HN: developer claims and discussion",
     "url": "https://news.ycombinator.com/item?id=50893397"
+  },
+  {
+    "id": "nemochonk-nano-radiance",
+    "title": "Repacker’s native and IQ8R Radiance containers and dual-R9700 measurements",
+    "url": "https://huggingface.co/1337Hero/nemochonk-nano-native-radiance"
   }
 ]

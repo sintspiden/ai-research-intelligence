@@ -76,13 +76,15 @@
     "question": "Can a controlled evaluation run a reference operator on each claimed backend and record version-specific failures?",
     "promotion": "Run a reference operator on each claimed backend and record version-specific failures.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
+    "assessed": "2026-12-19",
     "state": "Backend support varies by feature and build options. A successful build establishes neither parity nor throughput.",
     "sources": [
       "matrix",
       "buildopts"
     ],
-    "history": []
+    "history": [
+      "nemochonk-nano-radiance"
+    ]
   },
   {
     "id": "runtimes-05",

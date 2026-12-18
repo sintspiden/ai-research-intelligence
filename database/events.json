@@ -408,5 +408,26 @@
     },
     "outcome": "Reference-image generation, mesh processing and material outputs are available without custom nodes.",
     "changed": "Simplifies a fixed-reference export trial."
+  },
+  {
+    "id": "nemochonk-nano-radiance",
+    "date": "2026-12-19",
+    "title": "NemoChonk Nano Radiance conversion and dual-Radeon serving report",
+    "kind": "integration",
+    "tier": "author-reported",
+    "capability": "inference",
+    "dimensions": [
+      "speed",
+      "context"
+    ],
+    "sources": [
+      "nemochonk-nano-radiance"
+    ],
+    "scope": {
+      "setting": "December 19 briefing: repacker reports TP2 on two R9700s, host-resident experts, BF16 KV and MTP depth 3.",
+      "limitation": "Most single-stream runs hit the token cap while thinking. Measured cold prefill reached 47,694 tokens. Occupied-256K coding accuracy and mixed-card performance remain unverified."
+    },
+    "outcome": "Reported single-stream medians across sampled BetterBench runs were 100.8 tokens/s native and 123.6 IQ8R.",
+    "changed": "The repacker published native and trunk-quantized containers for the stock Nano Preview weights."
   }
 ]
