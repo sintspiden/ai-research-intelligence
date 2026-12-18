@@ -160,7 +160,10 @@ def render(records, coverage):
         if topic=="generative":
             menu.extend(link("cap-"+c["id"],c["title"]) for c in members)
     dataset = "https://github.com/sintspiden/ai-research-intelligence/tree/main/database"
-    sidenav = '<aside class="topic-menu"><button aria-expanded="false" aria-controls="topics">Browse topics</button><nav id="topics" aria-label="Research topics">'+link("map","Capability map")+link("coverage","Coverage and backlog")+'<label for="topic-search">Find a topic</label><input type="search" id="topic-search" placeholder="Search research topics"><output id="topic-matches" aria-live="polite"></output><div class="topic-tree">'+topic_tree+'</div>'+link("changes","Development history")+link("briefings","Briefing archive")+f'<a href="{dataset}" rel="noreferrer">Dataset and format</a></nav></aside>'
+    featured = ('<section aria-label="Featured research"><h3>Featured research</h3>'
+                + link("doc-aW52ZXN0aWdhdGlvbnMvYWR2ZXJzYXJpYWwtZW5naW5lZXJpbmcubWQ", "Adversarial Engineering")
+                + '</section>')
+    sidenav = '<aside class="topic-menu"><button aria-expanded="false" aria-controls="topics">Browse topics</button><nav id="topics" aria-label="Research topics">'+featured+link("map","Capability map")+link("coverage","Coverage and backlog")+'<label for="topic-search">Find a topic</label><input type="search" id="topic-search" placeholder="Search research topics"><output id="topic-matches" aria-live="polite"></output><div class="topic-tree">'+topic_tree+'</div>'+link("changes","Development history")+link("briefings","Briefing archive")+f'<a href="{dataset}" rel="noreferrer">Dataset and format</a></nav></aside>'
     history_page = topic_page("changes", "Development history", link("map", "Capability map"),
                               link("change-history", "Dated developments"),
                               topic_overview("Evidence history", "<p>Dated releases, measurements and other reviewed outcomes.</p>")
