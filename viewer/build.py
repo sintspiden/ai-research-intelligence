@@ -17,6 +17,25 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "viewer"
 SECTIONS = ("briefings", "investigations", "landscape", "research", "watchlists", "evidence")
 esc = html.escape
+TRANSCRIPT = "investigations/adversarial-engineering.md"
+TRANSCRIPT_IMAGES = tuple(
+    f"investigations/assets/adversarial-engineering/{name}.jpg"
+    for name in ("model", "foundations", "lifecycle", "obligation", "knowledge", "cycle", "maturity")
+)
+
+
+def transcript_images(root, manifest):
+    images = {}
+    for name in TRANSCRIPT_IMAGES:
+        path = root / name
+        if path.resolve() != path or not path.is_file() or path.stat().st_size > 256 * 1024:
+            raise ValueError(f"Missing or invalid transcript JPEG: {name}")
+        data = path.read_bytes()
+        if (hashlib.sha256(data).hexdigest() != manifest.get(name)
+                or not data.startswith(bytes.fromhex("ffd8ff")) or not data.endswith(bytes.fromhex("ffd9"))):
+            raise ValueError(f"Unreviewed transcript JPEG: {name}")
+        images[name] = base64.b64encode(data).decode("ascii")
+    return images
 
 
 def key(path):
@@ -58,19 +77,28 @@ def inline(line, path, docs, targets):
     return "".join(pieces) + esc(line[last:])
 
 
-def render(path, raw, docs, ids, targets):
+def render(path, raw, docs, ids, targets, images=None):
     if path.endswith(".json"):
         return "", "<pre>" + esc(json.dumps(json.loads(raw), indent=2, ensure_ascii=False)) + "</pre>", []
     out = []
     chapters = []
     fence = False
     lines = []
+    placed = []
     for line in raw.splitlines():
         if line.startswith("```"):
             fence = not fence
             lines.append(("literal", "<pre><code>" if fence else "</code></pre>"))
         elif fence:
             lines.append(("literal", esc(line) + "\n"))
+        elif path == TRANSCRIPT and "![" in line:
+            image = re.fullmatch(r"!\[([^\]]+)\]\(([^)]+)\)", line)
+            name = "investigations/" + image[2] if image else ""
+            if not images or name not in images:
+                raise ValueError("Unapproved transcript image")
+            placed.append(name)
+            lines.append(("literal", f'<img style="max-width:100%;height:auto" alt="{esc(image[1])}" '
+                                     f'src="data:image/jpeg;base64,{images[name]}">'))
         elif line.startswith("|"):
             lines.append(("table", line))
         elif re.match(r"^\d+\. ", line):
@@ -79,11 +107,15 @@ def render(path, raw, docs, ids, targets):
             lines.append(("ul", line[2:]))
         else:
             lines.append(("text", line))
+    if path == TRANSCRIPT and tuple(placed) != TRANSCRIPT_IMAGES:
+        raise ValueError("Missing or out-of-order transcript image")
     if fence:
         raise ValueError(f"{path}: unclosed code fence")
     for kind, group in groupby(lines, lambda row: row[0]):
         rows = [v for _, v in group]
         def fmt(s):
+            if path == TRANSCRIPT and re.fullmatch(r"\*[^*]+\*", s):
+                return "<em>" + esc(s[1:-1]) + "</em>"
             return inline(s, path, docs, targets)
         if kind == "literal":
             out.extend(rows)
@@ -152,10 +184,11 @@ def build(public=False):
         paths.extend((ROOT / section).rglob("*.md"))
     paths.extend((ROOT / "evidence").rglob("*.json"))
     available = {p.relative_to(ROOT).as_posix(): p for p in paths}
+    manifest = json.loads((HERE / "public-sources.json").read_text())
     approved = {}
     if public:
-        approved = json.loads((HERE / "public-sources.json").read_text())
-        paths = [available[name] for name in approved if not name.startswith("database/")]
+        approved = manifest
+        paths = [available[name] for name in approved if not name.startswith("database/") and name not in TRANSCRIPT_IMAGES]
     docs = {}
     for p in paths:
         if p.resolve() != p or not p.is_file():
@@ -201,7 +234,7 @@ def build(public=False):
             del lines[title_at]
             raw = "\n".join(lines)
         else:
-            title = Path(p).stem
+            title = "Adversarial Engineering" if p == TRANSCRIPT else Path(p).stem
             title_html = esc(title)
         jump = link("briefings", "Archive")
         crumbs = link("map", "Capability map") + " / " + jump
@@ -213,7 +246,14 @@ def build(public=False):
             related = ('<aside class="source-list"><h4>Related topic</h4>' + parent
                        + link("papers-" + lane, "Research Papers") + '</aside>')
             lane_notes.setdefault(lane, []).append((note_id, title))
-        intro, content, chapters = render(p, raw, docs, ids, targets)
+        images = None
+        if p == TRANSCRIPT:
+            images = transcript_images(ROOT, manifest)
+            related += ('<aside class="source-list"><h4>Source</h4>'
+                        '<a href="https://chatgpt.com/share/6b248228-3904-83e8-a381-042567cd70be" '
+                        'rel="noreferrer noopener">Shared conversation · conceptual research note</a>'
+                        + link("lane-formal-07", "Related formal verification topic") + '</aside>')
+        intro, content, chapters = render(p, raw, docs, ids, targets, images)
         note_anchors.update({i: note_id for i in ids - previous_ids})
         if content and not chapters:
             detail_id = note_id + "-content"
@@ -249,7 +289,7 @@ def build(public=False):
                                 topic_layout.overview("Find a research record", filters) + archive_table)
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Research intelligence</title><style>{css}</style></head><body>
 <header><b>Research intelligence</b><div><a href="#map">Capability map</a> <a href="#tools-index">Tools &amp; ecosystems</a> <a href="#changes">History</a> <a href="#briefings">Briefing archive</a></div></header>
 <div class="layout">{topic_menu}<div class="content"><main class="map" id="database">{capability_map}{archive}{''.join(articles)}</main>

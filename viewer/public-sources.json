@@ -53,5 +53,13 @@
   "briefings/daily/2026-12-17.md": "83cde0f89f1392948ed7a1795b2673ffe53f4d2f51b0bf243ca820c123753408",
   "investigations/lampas.md": "924e1035d1933e9d1d3bf5157bd702434c1b3e94388df177a5930bffb6264d84",
   "investigations/smolswarm.md": "6650ff0a3ed37557f2824a4e0c676bc2446a35227c7681060603c13946304c57",
-  "briefings/daily/2026-12-18.md": "2da236dc12bae4942773e4ae5c7854e3db46d0884ac14cbe32d0db103b138e18"
+  "briefings/daily/2026-12-18.md": "2da236dc12bae4942773e4ae5c7854e3db46d0884ac14cbe32d0db103b138e18",
+  "investigations/adversarial-engineering.md": "21c3b3f3b87f181c5bb4ba44dad93d3ee3adf9c5fa1ead3e93e95357763396f8",
+  "investigations/assets/adversarial-engineering/cycle.jpg": "6b44a2b642a36eab6534c06801f52cf5c484f1c6dc5652f9c4b7b39b0ccccdab",
+  "investigations/assets/adversarial-engineering/foundations.jpg": "cbccd20afdfc02ee8b0b0773141b65dbb3dd8672e50ead648d8871b8f6f57820",
+  "investigations/assets/adversarial-engineering/knowledge.jpg": "2fc5e112b7661de23d95042ecc09a3b8ac143790ae6e862002b3c14a533d7bdb",
+  "investigations/assets/adversarial-engineering/lifecycle.jpg": "f6c09472c9e9c8208565c1cea9fe7555ea374d397b7d11d274093a65306342d9",
+  "investigations/assets/adversarial-engineering/maturity.jpg": "1dc301093c47fc16deea2ff647038b8090e58b9ba3401de73abb6e6215b15a55",
+  "investigations/assets/adversarial-engineering/model.jpg": "dc5b527a1d0dea2111e94bab5a6a4a3f7a116b10e8675e656a7a2e35e2030105",
+  "investigations/assets/adversarial-engineering/obligation.jpg": "a761d44927ce2f301791fcb25f21ecc88ce11d6c1dcd301c77aae837483827ca"
 }
