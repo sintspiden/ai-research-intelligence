@@ -3310,7 +3310,7 @@
     "schema_version": 1,
     "title": "Weight-Space Programming",
     "summary": "The strongest portability evidence depends on what travels. WeightCode reruns programs on related vision transformers; Ariadne fits an update to paired activations; Plato’s Key transfers a temporary activation. Each requires a different artifact and a different test of retained behavior.",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-19",
     "tools": [
       {
         "id": "weightcode",
@@ -3371,6 +3371,26 @@
         "purpose": "Provides a task registry, evaluation harness and leaderboard.",
         "scope": "Compare common tasks and retain the tested model and task-count denominator.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "dual-rtn",
+        "name": "Dual-RTN",
+        "kind": "research-method",
+        "url": "https://github.com/nokeepai/dual-rtn",
+        "source": "https://github.com/nokeepai/dual-rtn",
+        "purpose": "Projects directional edits onto existing fixed-scale MXFP4 and FP8 grids.",
+        "scope": "Public low-rank delta fold-in example targets FP8. Tensor-level survival does not measure task performance.",
+        "reviewed_on": "2026-12-19"
+      },
+      {
+        "id": "deepseek-unbound-overlay",
+        "name": "DeepSeek V4.1 Flash 1214 Unbound overlay",
+        "kind": "packaging",
+        "url": "https://huggingface.co/nokeepai/DeepSeek-V4.1-Flash-1214-Unbound",
+        "source": "https://huggingface.co/nokeepai/DeepSeek-V4.1-Flash-1214-Unbound",
+        "purpose": "Distributes a checkpoint-specific edit with an applier and checksums.",
+        "scope": "Requires the stock 510.3 GB checkpoint. The second-stage training pipeline is proprietary.",
+        "reviewed_on": "2026-12-19"
       }
     ],
     "milestones": [
@@ -3391,6 +3411,18 @@
         "source": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
         "kind": "published-experiment",
         "tools": []
+      },
+      {
+        "id": "unbound-1214-v1",
+        "date": "2026-12-16",
+        "kind": "release",
+        "title": "Fixed-grid solver and checkpoint overlay documented",
+        "change": "NoKeepAI reports 99.48% directional edit survival on routed MXFP4 experts versus 0.04% for coordinate rounding. This comparison measures the projection, separately from downstream model evaluations.",
+        "source": "https://huggingface.co/nokeepai/DeepSeek-V4.1-Flash-1214-Unbound",
+        "tools": [
+          "dual-rtn",
+          "deepseek-unbound-overlay"
+        ]
       }
     ]
   },

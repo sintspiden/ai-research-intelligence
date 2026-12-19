@@ -3,6 +3,7 @@
   "investigations/agent-memory-verification.md": "harness-07",
   "investigations/agent-memory.md": "harness-07",
   "investigations/december-11-12-research-synthesis.md": "harness-14",
+  "investigations/dual-rtn-unbound.md": "weight-space-programming",
   "investigations/executable-reasoning.md": "formal-06",
   "investigations/grad-specialist-post-training.md": "training-08",
   "investigations/inference-topology-kv-restart.md": "runtimes-08",

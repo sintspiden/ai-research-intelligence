@@ -13,11 +13,11 @@
   "database/events.json": "b1d1a2f26465eadb6f8f610d25c452aebba68fcfa377a92dedfe5b705e94d2b2",
   "database/sources.json": "8e67b9191c2dfbc21c4411ff987171e386b3f5bac7cc4c39698ceabc4acb5673",
   "database/assessments.json": "82c570aed23dac92009fbf9fcbc484321084153f08ce38cd598d613be2ffbb60",
-  "database/lanes.json": "3ed4e51a4294f7b7612501eddec888b1cfd312564112696211c51b6acdccb801",
+  "database/lanes.json": "1ff50c261475ef0f3d08f2ac56583a9ca73dd1e91ce53543985adf8a178120fb",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "ac3a20e6bc0abbf58a44d8be51d003cb4b5375aadcac23c6a1d3a75feccf733e",
-  "database/landscapes.json": "e19d7a6f838d4451e18ae28f04a61accf7c91fa2dbe13ff44c6278b99852c447",
+  "database/landscapes.json": "f7823ff76fb2daa2f67eaa9366a5373faf4b1e3a8df08d94bc18697118786056",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -62,5 +62,6 @@
   "investigations/assets/adversarial-engineering/maturity.jpg": "1dc301093c47fc16deea2ff647038b8090e58b9ba3401de73abb6e6215b15a55",
   "investigations/assets/adversarial-engineering/model.jpg": "dc5b527a1d0dea2111e94bab5a6a4a3f7a116b10e8675e656a7a2e35e2030105",
   "investigations/assets/adversarial-engineering/obligation.jpg": "a761d44927ce2f301791fcb25f21ecc88ce11d6c1dcd301c77aae837483827ca",
-  "briefings/daily/2026-12-19.md": "ca5966ecbdadb4829c60a747d0214fc2dcf4188d03c4f9bb77030576f7ed0538"
+  "briefings/daily/2026-12-19.md": "ca5966ecbdadb4829c60a747d0214fc2dcf4188d03c4f9bb77030576f7ed0538",
+  "investigations/dual-rtn-unbound.md": "7beda05dee631e34a99b23ca40cbe520c96383cc5b9e2b6c33489de4e0f8fa3f"
 }

@@ -116,7 +116,9 @@
     "related_capabilities": [
       "inference"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "weight-space-programming"
+    ],
     "question": "Can a controlled evaluation measure held-out divergence and task success at equal artifact size?",
     "promotion": "Measure held-out divergence and task success at equal artifact size.",
     "status": "not-assessed",
@@ -2106,7 +2108,8 @@
       "training-01",
       "training-02",
       "training-05",
-      "training-06"
+      "training-06",
+      "weight-space-programming"
     ],
     "question": "Can a controlled evaluation compare quality gain per unit of training compute at fixed evaluation settings?",
     "promotion": "Compare quality gain per unit of training compute at fixed evaluation settings.",
