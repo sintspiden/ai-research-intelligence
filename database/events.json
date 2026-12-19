@@ -429,5 +429,27 @@
     },
     "outcome": "Reported single-stream medians across sampled BetterBench runs were 100.8 tokens/s native and 123.6 IQ8R.",
     "changed": "The repacker published native and trunk-quantized containers for the stock Nano Preview weights."
+  },
+  {
+    "id": "nemochonk-dual-r9700-task-results",
+    "date": "2026-12-19",
+    "title": "Independent dual-R9700 tests extend the Radiance IQ8R integration evidence",
+    "kind": "measurement",
+    "tier": "independent-measurement",
+    "capability": "inference",
+    "dimensions": [
+      "speed",
+      "context"
+    ],
+    "sources": [
+      "nemochonk-dual-r9700-task-results",
+      "nemochonk-nano-radiance"
+    ],
+    "scope": {
+      "setting": "One tester, two 32 GB R9700s, MTP3 and the Pearcenator Radiance fork. Some LongBench V2 prompts occupied 180K–226K tokens.",
+      "limitation": "46 output truncations and 19 length errors. Multiple tuning changes moved together; no paired incumbent, mixed-card test or occupied-256K coding result."
+    },
+    "outcome": "LongBench V2 returned 284/503 correct. Four-stream BetterBench throughput rose from 144 to 276 tokens/s after tuning.",
+    "changed": "A separate tester evaluated the repacker’s IQ8R artifact on long prompts and coding tasks."
   }
 ]
