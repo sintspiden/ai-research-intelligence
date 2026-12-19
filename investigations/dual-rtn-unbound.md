@@ -16,11 +16,14 @@ The [DeepSeek release](https://nokeep.ai/labs/models/deepseek-v41-1214-unbound/)
 
 The [model repository](https://huggingface.co/nokeepai/DeepSeek-V4.1-Flash-1214-Unbound) lists a 22.65 MB overlay, checksums and applier. The overlay is Apache-2.0 with NOTICE, the applier is MIT, and the upstream base has its own MIT terms. The authors’ roughly 2.5 minutes on one GPU measures patching a 510.3 GB stock checkpoint. Their serving setup used two B300s with 576 GB in total, 313.3 GB of GPU weights and 197 GB of offloaded Engram tables. The reported $552 is total research compute expenditure. None of these figures specifies a consumer training budget.
 
+The [package metadata](https://github.com/nokeepai/dual-rtn/blob/main/pyproject.toml) identifies beta version 0.2.0 and declares Python 3.10 or later and PyTorch 2.3 or later. These are dependency floors; the metadata does not validate a GPU or backend.
+
 ## Outcome evidence
 
 | Author comparison | Reported outcome | Interpretation |
 | --- | --- | --- |
 | Stock versus edited checkpoint | MMLU 82.3→83.7 (300 items), GPQA Diamond 87.9→88.4 (198), GSM8K 98→99 (100) | Authors describe the differences as within error. These samples do not establish a general capability gain. |
+| [Matched author ablation](https://github.com/nokeepai/dual-rtn/blob/main/benchmarks/all_8_models_shootout.json): stage 1 only (1.90 MB) versus both stages (22.65 MB) | Bison/Jev lecturing fell from 26.7%/34.6% to 13.8%/22.9%. Delivery scores rose from 82.87/76.19 to 83.79/77.60. GPQA fell from 89.9% to 88.4%, versus 87.9% for stock. | The published JSON confirms the aggregate comparison and shows that the measures moved in different directions. It supplies no independent per-example replication. |
 | Vendor unboundBench | Bison 83.79 and Jev 77.60. Bison classified 13.8% as lecturing versus 25.4–37.1% for five derivatives. | Grader-specific behavioral assessments on a vendor benchmark. Per-example receipts were not independently validated. Neither engineering outcomes nor coding parity were tested here. |
 | [Separate Qwen4 adapter release](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-LoRA) | The 110.17 MB q4lora adapter reconstructs Unbound 1.4 BF16 from Unbound 1.3 BF16 with CUDA-enabled PyTorch. The authors report hash verification across 250 modified tensors and 33 shards, and Tool-Eval-Bench 87.0→91.7 across three matched BF16 runs. | This requires the earlier edited checkpoint. It is neither stock-to-Unbound reconstruction nor evidence for Dual-RTN on FP4 or for accuracy in a quantized runtime. |
 
