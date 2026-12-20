@@ -54,7 +54,7 @@
   "investigations/lampas.md": "924e1035d1933e9d1d3bf5157bd702434c1b3e94388df177a5930bffb6264d84",
   "investigations/smolswarm.md": "6650ff0a3ed37557f2824a4e0c676bc2446a35227c7681060603c13946304c57",
   "briefings/daily/2026-12-18.md": "2da236dc12bae4942773e4ae5c7854e3db46d0884ac14cbe32d0db103b138e18",
-  "investigations/adversarial-engineering.md": "f663e0cbc88318d0a1ce502bdc8fddc76a1155d6a3cb943f85c57beefc398d9a",
+  "investigations/adversarial-engineering.md": "41c22be365fcfdc6efbb310ff1abd5303d3676a11636274706177138e9da4393",
   "investigations/assets/adversarial-engineering/cycle.jpg": "6b44a2b642a36eab6534c06801f52cf5c484f1c6dc5652f9c4b7b39b0ccccdab",
   "investigations/assets/adversarial-engineering/foundations.jpg": "cbccd20afdfc02ee8b0b0773141b65dbb3dd8672e50ead648d8871b8f6f57820",
   "investigations/assets/adversarial-engineering/knowledge.jpg": "2fc5e112b7661de23d95042ecc09a3b8ac143790ae6e862002b3c14a533d7bdb",
@@ -64,5 +64,6 @@
   "investigations/assets/adversarial-engineering/obligation.jpg": "a761d44927ce2f301791fcb25f21ecc88ce11d6c1dcd301c77aae837483827ca",
   "briefings/daily/2026-12-19.md": "ca5966ecbdadb4829c60a747d0214fc2dcf4188d03c4f9bb77030576f7ed0538",
   "investigations/dual-rtn-unbound.md": "60301ab5a3fe3619b4ef9e2c5436f6bcf9a52e175c2ffd4335fb82a92a7476b8",
-  "briefings/daily/2026-12-20.md": "c1a8844b98618cbc722cf01650e5485337475b32048cc9553944eeb50f961d1f"
+  "briefings/daily/2026-12-20.md": "c1a8844b98618cbc722cf01650e5485337475b32048cc9553944eeb50f961d1f",
+  "investigations/anneal-case-study.md": "9ce4b9761bb642a22d198acc7a5589820fa95174d371a07694d0e1b3f2115b5e"
 }

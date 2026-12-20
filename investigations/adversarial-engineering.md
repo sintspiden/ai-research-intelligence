@@ -94,6 +94,10 @@ Unlike adversarial machine learning or conventional security engineering, its ad
 
 These axioms apply equally to human engineers, AI agents and automated engineering infrastructure.
 
+### Catalogue commentary · Who determines the statement?
+
+A1–A4 apply to the origin of the statement as well as the origin of the proof. A separate mechanism can assemble the statement even when one person writes both program and specification. Someone still has to judge whether the stated property expresses human intent. Review its transitive meaning dependencies, including helpers, macros, proof guidance that can influence the statement, and the environment in which they are interpreted.
+
 ## 3. Intellectual foundations
 
 Adversarial engineering synthesizes several existing disciplines into a unified engineering methodology.
@@ -155,6 +159,10 @@ Its targets include acceptance gates, agent harnesses, verification infrastructu
 Improves engineering participants and infrastructure through verified adversarial outcomes.
 
 This encompasses domain-specific post-training, adversarial self-play, collaborative distillation, counterexample-driven learning and harness autoresearch.
+
+### Catalogue commentary · How sensitive is the verifier?
+
+A5–A8 suggest two distinct checks on verification. First ask whether the guard rejects an invalid case while accepting a valid neighbor. Then ask whether the modeled distinction predicts something observable outside the verifier. Recursing on the guard improves sensitivity. An externally grounded hypothesis gives that sensitivity a meaning.
 
 ## 5. The adversarial engineering lifecycle
 
@@ -223,6 +231,10 @@ Where possible, authority should reside in deterministic mechanisms rather than 
 
 This is more fundamental than simply assigning multiple agents to review one another. Multiple agents operating under the same incentives, assumptions and permissions may provide very little meaningful independence.
 
+### Catalogue commentary · Who owns the acceptance policy?
+
+Separate base-owned policy from the candidate it judges. A fresh-context, read-only reviewer can challenge a result without inheriting its author’s narrative. Mechanical read-only access and independent acceptance authority require enforceable permissions. Bounded human review has two objects: the stated specifications whose meaning people endorse, and the trusted components and environmental assumptions on which the inference depends.
+
 ## 8. The correctness obligation as the fundamental unit
 
 Traditional software engineering organizes work around requirements, features, tickets and tests.
@@ -238,6 +250,10 @@ For example:
 ![Illustrative correctness obligation TXN-ATOMICITY-001](assets/adversarial-engineering/obligation.jpg)
 
 The long-term objective is to make correctness obligations a **computable consequence of declared system semantics**, rather than relying on an engineer or agent to discover every relevant property independently.
+
+### Catalogue commentary · What must an obligation identify?
+
+A portable obligation registry could give each independently owned property an ID, revision and semantic definition. Each provider would bind its decision to source, artifact, dependency, toolchain and configuration digests, scope, assumptions, degraded modes and provenance. Preserve typed outcomes such as a bounded TLA+ check, a Lean theorem under stated axioms, or observed test results. An unsupported case should fail closed within the admitted semantics; weakening the evidence must remain visible to consumers.
 
 ## 9. Adversarial knowledge accumulation
 
@@ -280,6 +296,12 @@ Adversarial engineering requires metrics beyond conventional productivity, test 
 **Agent substitutability** is an especially important metric.
 
 A sufficiently mature engineering system should become less dependent on the intelligence, reliability and identity of any individual agent.
+
+### Catalogue commentary · What does independent evaluation measure?
+
+For A9–A10, distinguish implementation mutations (does the test detect wrong behavior?), specification mutations (can an independent witness distinguish a weakened property?) and enforcement mutations (does the check notice a changed acceptance rule?). Report selected, applicable and executed cases, detected changes, survivors, equivalent or unresolved cases and infrastructure failures. Include a valid positive control and a negative control with an independently known outcome. A large detection percentage without those denominators can reward a gate that rejects everything.
+
+Contextual independence removes the author’s narrative. Cognitive independence uses genuinely different models or reasoners. Mechanistic independence compares different evidence modes; implementation independence compares independently written implementations of a compatible check. Semantic independence grounds the meaning in an external requirement or observation. Increasing the number of agents alone establishes none of these.
 
 ## 12. Maturity model
 
@@ -327,3 +349,7 @@ The proposed discipline and maturity model are a synthesis, not an established a
 Its governing philosophy, however, can be expressed succinctly:
 
 **Assume fallibility. Institutionalize opposition. Establish correctness independently. Accumulate knowledge permanently. Make intelligence a property of the engineering system rather than a prerequisite of its participants.**
+
+## Case studies
+
+Catalogue editorial addition. [Anneal case study: who decides what a Rust proof proves?](anneal-case-study.md) traces one conditional verdict from compiler capture through proof replay and receipt review. The commentary above is the catalogue’s interpretation of this case.

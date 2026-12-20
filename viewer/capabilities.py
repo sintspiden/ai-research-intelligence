@@ -162,6 +162,7 @@ def render(records, coverage):
     dataset = "https://github.com/sintspiden/ai-research-intelligence/tree/main/database"
     featured = ('<section aria-label="Featured research"><h3>Featured research</h3>'
                 + link("doc-aW52ZXN0aWdhdGlvbnMvYWR2ZXJzYXJpYWwtZW5naW5lZXJpbmcubWQ", "Adversarial Engineering")
+                + link("doc-aW52ZXN0aWdhdGlvbnMvYW5uZWFsLWNhc2Utc3R1ZHkubWQ", "Anneal case study")
                 + '</section>')
     sidenav = '<aside class="topic-menu"><button aria-expanded="false" aria-controls="topics">Browse topics</button><nav id="topics" aria-label="Research topics">'+featured+link("map","Capability map")+link("coverage","Coverage and backlog")+'<label for="topic-search">Find a topic</label><input type="search" id="topic-search" placeholder="Search research topics"><output id="topic-matches" aria-live="polite"></output><div class="topic-tree">'+topic_tree+'</div>'+link("changes","Development history")+link("briefings","Briefing archive")+f'<a href="{dataset}" rel="noreferrer">Dataset and format</a></nav></aside>'
     history_page = topic_page("changes", "Development history", link("map", "Capability map"),

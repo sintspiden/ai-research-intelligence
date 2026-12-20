@@ -15,7 +15,7 @@ class TranscriptTest(unittest.TestCase):
         self.raw = (build.ROOT / build.TRANSCRIPT).read_text()
 
     def render(self, raw):
-        intro, content, _ = build.render(build.TRANSCRIPT, raw, {}, set(), set(), self.images)
+        intro, content, _ = build.render(build.TRANSCRIPT, raw, self.manifest, set(), set(), self.images)
         return intro + content
 
     def test_rejects_other_sources_and_missing_placement(self):
