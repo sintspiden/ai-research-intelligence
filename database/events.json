@@ -451,5 +451,26 @@
     },
     "outcome": "LongBench V2 returned 284/503 correct. Four-stream BetterBench throughput rose from 144 to 276 tokens/s after tuning.",
     "changed": "A separate tester evaluated the repacker’s IQ8R artifact on long prompts and coding tasks."
+  },
+  {
+    "id": "nvai-tela-h3-5060ti",
+    "date": "2026-12-20",
+    "title": "MiniMax H3 clip timing on a 16 GB RTX 5060 Ti",
+    "kind": "measurement",
+    "tier": "author-reported",
+    "capability": "video",
+    "dimensions": [
+      "format",
+      "fit"
+    ],
+    "sources": [
+      "nvai-tela-h3-5060ti"
+    ],
+    "scope": {
+      "setting": "Windows 11, 5.2 seconds at 1344×768, Ryzen 7 5700X and 64 GB RAM.",
+      "limitation": "NVFP4 streams 20/50 blocks. PCIe link and matched perceptual fidelity were unreported; Linux performance remains open."
+    },
+    "outcome": "ComfyUI INT8 took 532 seconds. Dense tela INT8 took 607; with Spark and LiteCa, tela INT8 took 306 and NVFP4 took 266.",
+    "changed": "NVAI-open 1.9.11 added the CUDA tela video path."
   }
 ]

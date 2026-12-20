@@ -10,10 +10,10 @@
   "watchlists/active.md": "425eec5e946f446cfc5f700167797b7453f14724a70b11813a8d0f96b0c2108b",
   "database/capabilities.json": "f6faaa0a860ecbc04c759620a9043896b764c1ce2ee0a7f681c767931ade21af",
   "database/schema.json": "c6d0fccf2c6cdc7c2180f71e92aca4b49c602d69bba6705be54d683a01f166ca",
-  "database/events.json": "cecb93fc465df438f9dce41eb92d8d9c18d643bc7780f2c1ca31b9b7da5c0e55",
-  "database/sources.json": "244c815e77745afe34be22863b42f1d4355e30f86faa44cd53ae7bf0c91841b9",
+  "database/events.json": "acbca7ca09480df20b4bea7085bd92f5bc7393bec2c46436ba99a4013743c668",
+  "database/sources.json": "f7e99d5b65743c21e4d93950a73a1eff516e2b959ced95bbc0889f3035e6b905",
   "database/assessments.json": "82c570aed23dac92009fbf9fcbc484321084153f08ce38cd598d613be2ffbb60",
-  "database/lanes.json": "cf259b865e0193aa48664ad8b31ca11ca07e1fa7cd964790acdd33953f1fe860",
+  "database/lanes.json": "91be02d20803f6588f43fc96d109c23804c7ddb0266d7565c980395bf1a36c09",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "ac3a20e6bc0abbf58a44d8be51d003cb4b5375aadcac23c6a1d3a75feccf733e",
@@ -65,5 +65,7 @@
   "briefings/daily/2026-12-19.md": "ca5966ecbdadb4829c60a747d0214fc2dcf4188d03c4f9bb77030576f7ed0538",
   "investigations/dual-rtn-unbound.md": "60301ab5a3fe3619b4ef9e2c5436f6bcf9a52e175c2ffd4335fb82a92a7476b8",
   "briefings/daily/2026-12-20.md": "c1a8844b98618cbc722cf01650e5485337475b32048cc9553944eeb50f961d1f",
-  "investigations/anneal-case-study.md": "9ce4b9761bb642a22d198acc7a5589820fa95174d371a07694d0e1b3f2115b5e"
+  "investigations/anneal-case-study.md": "9ce4b9761bb642a22d198acc7a5589820fa95174d371a07694d0e1b3f2115b5e",
+  "briefings/daily/2026-12-21.md": "8a480f44b8efb07c92cf369d04118dfeee46d7602ff04832e95c77c8596e8ced",
+  "briefings/weekly/2026-12-20.md": "3367387f800aed1d03b21c4e1d29f4f667116f43f2d7fadb5771750cb74be115"
 }

@@ -945,5 +945,10 @@
     "id": "nemochonk-dual-r9700-task-results",
     "title": "Independent dual-R9700 NemoChonk Nano IQ8R task and throughput report",
     "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yop27m/mistral_5_nano_95ba7b_iq8r_on_2x_radeon_ai_pro/"
+  },
+  {
+    "id": "nvai-tela-h3-5060ti",
+    "title": "NVAI-open 1.9.11 release and MiniMax H3 clip timings",
+    "url": "https://github.com/Mantux775/NVAI-open/releases/tag/v1.9.11"
   }
 ]

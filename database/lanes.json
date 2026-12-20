@@ -2665,13 +2665,15 @@
     "question": "Can a controlled evaluation measure time to an acceptable clip at matched quality and duration?",
     "promotion": "Measure time to an acceptable clip at matched quality and duration.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
+    "assessed": "2026-12-21",
     "state": "The distilled workflow shortens the sampling path; usable-clip latency at matched quality remains open.",
     "sources": [
-      "ltx25"
+      "ltx25",
+      "nvai-tela-h3-5060ti"
     ],
     "history": [
-      "ltx-multi"
+      "ltx-multi",
+      "nvai-tela-h3-5060ti"
     ]
   },
   {
