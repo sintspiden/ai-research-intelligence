@@ -17,7 +17,7 @@
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "ac3a20e6bc0abbf58a44d8be51d003cb4b5375aadcac23c6a1d3a75feccf733e",
-  "database/landscapes.json": "f7823ff76fb2daa2f67eaa9366a5373faf4b1e3a8df08d94bc18697118786056",
+  "database/landscapes.json": "617227ec001ecafc46db95844ca8e5b65dbcb6b7cf3f70ed5ef8ecb83f1e9f0b",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -67,5 +67,6 @@
   "briefings/daily/2026-12-20.md": "c1a8844b98618cbc722cf01650e5485337475b32048cc9553944eeb50f961d1f",
   "investigations/anneal-case-study.md": "9ce4b9761bb642a22d198acc7a5589820fa95174d371a07694d0e1b3f2115b5e",
   "briefings/daily/2026-12-21.md": "8a480f44b8efb07c92cf369d04118dfeee46d7602ff04832e95c77c8596e8ced",
-  "briefings/weekly/2026-12-20.md": "3367387f800aed1d03b21c4e1d29f4f667116f43f2d7fadb5771750cb74be115"
+  "briefings/weekly/2026-12-20.md": "3367387f800aed1d03b21c4e1d29f4f667116f43f2d7fadb5771750cb74be115",
+  "investigations/prodigy-triton-megakernel.md": "75a8259c7279bb406894ee06638b4daa580924cd190836a5872a301b7c1894e6"
 }

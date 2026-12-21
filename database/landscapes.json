@@ -3685,7 +3685,7 @@
     "lane_id": "training-08",
     "title": "Efficient post-training",
     "summary": "For supervised fine-tuning on fixed examples, TRL with PEFT can update adapters without running a rollout service. Online RL adds two stages: generate attempts and verify their outcomes. A faster learner helps little if it waits for long generations or slow checks. Compare time and total accelerator-hours to the same held-out quality target.",
-    "reviewed_on": "2026-12-15",
+    "reviewed_on": "2026-12-21",
     "tools": [
       {
         "id": "verl",
@@ -3906,6 +3906,16 @@
         "scope": "Single-GPU CUDA worker per job or slower CPU. Small short-record LoRA is plausible on consumer NVIDIA; no verified RDNA4 worker, mixed-vendor sharding, full-weight offload or independently reproduced specialist wins.",
         "source": "https://github.com/Gradiated/grad/tree/a9864b8a02bb98ceb71729f9a451b025d39a7304",
         "reviewed_on": "2026-12-15"
+      },
+      {
+        "id": "prodigy-triton-megakernel",
+        "name": "Prodigy Plus Schedule-Free · Triton optimizer step",
+        "kind": "research-method",
+        "url": "https://github.com/woct0rdho/prodigy-plus-schedule-free",
+        "purpose": "Batches eligible adapter matrices within one parameter group using address tables and three ordered GPU phases.",
+        "scope": "Author timing on a rank-64 Anima LoRA and RTX 3080 Ti Laptop. Full-step training throughput, exact target GPU parity and peak training memory remain unverified.",
+        "source": "https://github.com/woct0rdho/prodigy-plus-schedule-free/tree/fd7dcaf54e0b0c82dd5eaba0cc36aed7bebdc926",
+        "reviewed_on": "2026-12-21"
       }
     ],
     "milestones": []
