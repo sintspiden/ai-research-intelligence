@@ -472,5 +472,26 @@
     },
     "outcome": "ComfyUI INT8 took 532 seconds. Dense tela INT8 took 607; with Spark and LiteCa, tela INT8 took 306 and NVFP4 took 266.",
     "changed": "NVAI-open 1.9.11 added the CUDA tela video path."
+  },
+  {
+    "id": "tensorfold-dual-r9700-03e39d5c",
+    "date": "2026-12-20",
+    "title": "TensorFold HIP serves NemoChonk Nano across two peer-connected R9700s",
+    "kind": "measurement",
+    "tier": "author-reported",
+    "capability": "inference",
+    "dimensions": [
+      "speed",
+      "context"
+    ],
+    "sources": [
+      "tensorfold-dual-r9700-03e39d5c"
+    ],
+    "scope": {
+      "setting": "IQ8R-MXFP4 on two stock 300 W R9700s with Gen5 x8/x8 peer access. Build 03e39d5c, BetterBench 0.6.1, temperature 0.7 and fresh prompt nonces.",
+      "limitation": "The largest prefill group had a median of 185,620 input tokens. Held-out coding quality, single-card speed and the speed of the recommended EXL3 pack remain unmeasured by this receipt."
+    },
+    "outcome": "Combined single-stream decode reached 234.5 tokens/s. In a separate concurrency sweep, aggregate throughput rose from 231.0 at one stream to 654.5 tokens/s at sixteen.",
+    "changed": "The author published per-run data for a two-card tensor-parallel configuration and separate tool-call and retrieval checks."
   }
 ]

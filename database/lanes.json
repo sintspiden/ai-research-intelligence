@@ -275,13 +275,16 @@
     "question": "Can a controlled evaluation attribute communication and compute time separately for each partition strategy?",
     "promotion": "Attribute communication and compute time separately for each partition strategy.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
+    "assessed": "2026-12-22",
     "state": "The guides document partition strategies; useful routing and communication costs depend on the actual device topology.",
     "sources": [
       "expert",
-      "multi-gpu"
+      "multi-gpu",
+      "tensorfold-dual-r9700-03e39d5c"
     ],
-    "history": []
+    "history": [
+      "tensorfold-dual-r9700-03e39d5c"
+    ]
   },
   {
     "id": "runtimes-14",

@@ -950,5 +950,10 @@
     "id": "nvai-tela-h3-5060ti",
     "title": "NVAI-open 1.9.11 release and MiniMax H3 clip timings",
     "url": "https://github.com/Mantux775/NVAI-open/releases/tag/v1.9.11"
+  },
+  {
+    "id": "tensorfold-dual-r9700-03e39d5c",
+    "title": "TensorFold HIP dual-R9700 recipe, benchmark and acceptance receipts",
+    "url": "https://github.com/jayleaton/mistral5-nano-r9700-tensorfold/blob/0792d75ed9968f369057f49893a3e676af35492e/README.md"
   }
 ]
