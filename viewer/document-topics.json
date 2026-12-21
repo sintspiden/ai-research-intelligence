@@ -6,6 +6,7 @@
   "investigations/december-11-12-research-synthesis.md": "harness-14",
   "investigations/dual-rtn-unbound.md": "weight-space-programming",
   "investigations/executable-reasoning.md": "formal-06",
+  "investigations/gguf-native-lora.md": "training-06",
   "investigations/grad-specialist-post-training.md": "training-08",
   "investigations/inference-topology-kv-restart.md": "runtimes-08",
   "investigations/lampas.md": "runtimes-13",

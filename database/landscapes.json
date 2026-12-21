@@ -3604,7 +3604,7 @@
     "schema_version": 1,
     "lane_id": "training-06",
     "title": "LoRA and parameter-efficient training",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-21",
     "summary": "LoRA freezes the base and learns low-rank changes in selected layers. QLoRA stores the frozen base in a training-supported 4-bit format and backpropagates into higher-precision adapters. The base still participates in the forward and backward computation. Optimizer state for trainable parameters, activations and temporary buffers also contribute to peak memory; sequence length and microbatch size matter.",
     "tools": [
       {
@@ -3636,6 +3636,16 @@
         "purpose": "Provides optimized model training paths and worked adapter recipes. The AMD guide includes a Qwen3-14B example and documents Radeon and Instinct targets.",
         "scope": "The reviewed AMD path requires ROCm 6.0 or newer and matching ROCm PyTorch and Triton; the NVIDIA CUDA build and CUDA-only xformers package are different dependencies. A text recipe does not qualify a vision encoder, longer context or arbitrary quantized base.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "gguf-native-lora",
+        "name": "GGUF-native LoRA training recipe",
+        "kind": "trainer",
+        "url": "https://github.com/woct0rdho/transformers5-qwen3.5-recipe",
+        "purpose": "Trains dense and routed adapter factors over frozen packed GGUF weights with a file-backed Engram lookup.",
+        "scope": "Author reports 13.39 GiB peak allocated on gfx1151 for rank 4, batch 1 and 2,048 positions. Discrete-GPU parity and held-out task benefit are unverified.",
+        "source": "https://github.com/woct0rdho/transformers5-qwen3.5-recipe/blob/49f5221bddae9905a4487c15c62ecac76b1e9385/docs/plan_qwen4_35b.md",
+        "reviewed_on": "2026-12-21"
       }
     ],
     "milestones": []
