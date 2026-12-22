@@ -1009,7 +1009,7 @@
     "schema_version": 1,
     "lane_id": "autoresearch",
     "title": "Autoresearch",
-    "reviewed_on": "2026-12-13",
+    "reviewed_on": "2026-12-22",
     "summary": "Start with a greedy baseline when a cheap, repeatable metric gives clear feedback. In FML-bench, greedy search nearly matched the strongest tree-search agent; widening exploration after a plateau did best among seven strategies. Fork-and-Flush separately found that fixed-budget branches and fresh chats improved normalized scores on its 13-task suite. These are different experiments. For a C# build-time trial, the practical inference is to preserve correctness checks, freeze the scorer, and rerun the winner on a separately held-out build before adopting it.",
     "tools": [
       {
@@ -1151,6 +1151,16 @@
         "scope": "Tencent Hy License. Portability and performance of a smaller backend remain open.",
         "reviewed_on": "2026-12-13",
         "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvdGVuY2VudC1oeW1hdGgtaHlwcm92ZXIubWQ"
+      },
+      {
+        "id": "mesm-tts-benchmarks",
+        "name": "Mesm TTS hill-climbing benchmarks",
+        "kind": "research-method",
+        "url": "https://huggingface.co/mesmertech/mesm-tts/blob/40a3b2aa25ac9f1eea64b7ecb1da39891590820e/benchmarks/README.md",
+        "purpose": "Compares single-thread synthesis, browser runtime, first audio, compressed package size and voice-quality proxies across released Heart systems.",
+        "scope": "Author measurements and a short artifact self-check. The release documents human steering and selection but leaves the full search and rejected trials unavailable for replay.",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbWVzbS10dHMtaGlsbC1jbGltYmluZy5tZA",
+        "reviewed_on": "2026-12-22"
       }
     ],
     "milestones": [

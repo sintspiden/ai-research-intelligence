@@ -353,3 +353,5 @@ Its governing philosophy, however, can be expressed succinctly:
 ## Case studies
 
 Catalogue editorial addition. [Anneal case study: who decides what a Rust proof proves?](anneal-case-study.md) traces one conditional verdict from compiler capture through proof replay and receipt review. The commentary above is the catalogue’s interpretation of this case.
+
+Catalogue editorial addition. In the [Mesm TTS hill-climbing case](mesm-tts-hill-climbing.md), listening led the author to reject seven voices that passed automated checks. This suggests an additional acceptance question for a performance search: which failure would matter to the user but remain invisible to every current metric? Retain examples of those failures and an independent release decision while qualifying any replacement for human review.

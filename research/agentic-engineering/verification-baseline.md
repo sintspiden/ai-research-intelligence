@@ -8,3 +8,7 @@
 4. Compare one-shot generation, verifier feedback, and adaptive harness repair against equal budgets. Record pass@budget, failures repaired, new regressions, verifier latency, and cost per successful task. Change the harness only on repeated failure classes and require no loss on a known-good set.
 
 Watch [EnvOpt](https://microsoft.github.io/EnvOpt/) and adjacent research for reusable environment optimization methodology, not as proof this specific pipeline works. Priority: run one bounded, mutation-checked cloud prototype before designing a general platform.
+
+## Extending verification to performance changes
+
+When the search moves across a component boundary, repeat the acceptance check at the user-facing boundary. For the reservation example, pair a faster transition check with a complete trace through persistence, retry and the final inventory read. A candidate that returns success sooner by omitting persistence must fail even if its modeled transitions pass. Preserve the original per-component results to identify where time moved. This is a proposed extension informed by the [Mesm TTS case study](../../investigations/mesm-tts-hill-climbing.md), where runtime costs dominated a smaller model and listening exposed failures the automated checks admitted.
