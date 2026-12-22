@@ -3585,7 +3585,7 @@
     "lane_id": "training-05",
     "title": "Distillation",
     "summary": "Distillation changes student weights so the student can later answer alone. Sampled teacher answers provide text targets; teacher probabilities also reveal which alternatives the teacher considered. Whose prefix the teacher scores matters: a fixed trace can miss errors the student encounters during its own rollout. Combining predictions at inference still requires the contributing models and produces no trained student.",
-    "reviewed_on": "2026-12-06",
+    "reviewed_on": "2026-12-22",
     "tools": [
       {
         "id": "distillkit",
@@ -3606,6 +3606,36 @@
         "purpose": "Hosted training recipes separate fixed teacher demonstrations from teacher feedback on the student’s own generations.",
         "scope": "In the authors’ math study, on-policy training starting from their 400k-prompt supervised checkpoint reached 70% on AIME 2024 after about 150 additional steps. This includes prior supervised preparation and gives no matched local memory or cost estimate.",
         "reviewed_on": "2026-12-06"
+      },
+      {
+        "id": "paradee-training",
+        "name": "Paradee single-voice TTS distillation recipe (Kokoro and Mesm lineage)",
+        "kind": "trainer",
+        "url": "https://github.com/sahilmahendrakar/paradee/tree/2de547e45da92840a636c499eb0782e988be1e47/training",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvcGFyYWRlZS1tZXNtLWNvbXBvbmVudC1kaXN0aWxsYXRpb24ubWQ",
+        "purpose": "Captures a fixed voice’s teacher targets, trains two smaller modules separately, and assembles and evaluates the student.",
+        "scope": "Released upstream recipe for Paradee v1.0 and v1.1. Mesm documents further distillation and packaging steps separately.",
+        "reviewed_on": "2026-12-22"
+      },
+      {
+        "id": "paradee-8m-v1-0",
+        "name": "Paradee-8M v1.0 weights",
+        "kind": "research-method",
+        "url": "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.0/tree/c7f83f86c04e84d0ae94cbe1aad7618e0544f80a",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvcGFyYWRlZS1tZXNtLWNvbXBvbmVudC1kaXN0aWxsYXRpb24ubWQ",
+        "purpose": "Single-voice student weights corresponding to the published component-distillation study.",
+        "scope": "Apache-2.0. 8.07M parameters. The paper’s PyTorch timing and the released int8 ONNX timing use different execution paths.",
+        "reviewed_on": "2026-12-22"
+      },
+      {
+        "id": "paradee-8m-v1-1",
+        "name": "Paradee-8M v1.1 weights",
+        "kind": "research-method",
+        "url": "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.1/tree/330617ad1f097b4f6b02c103e54b39006c090b45",
+        "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvcGFyYWRlZS1tZXNtLWNvbXBvbmVudC1kaXN0aWxsYXRpb24ubWQ",
+        "purpose": "Single-voice checkpoint with a redesigned synthesis head, used as the reference for Mesm’s Heart ladder.",
+        "scope": "Apache-2.0. 7.88M parameters on the official card. The matched ONNX comparison is distinct from the earlier paper’s PyTorch row.",
+        "reviewed_on": "2026-12-22"
       }
     ],
     "milestones": []

@@ -2422,5 +2422,20 @@
       "formal-05"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2610-06817",
+    "date": "2026-10-05",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2610.06817",
+    "title": "Paradee: Distilling Kokoro-82M into an 8M-Parameter Single-Voice Text-to-Speech Model",
+    "url": "https://arxiv.org/abs/2610.06817",
+    "summary": "Sahil Mahendrakar trained smaller text and waveform modules separately on one Kokoro voice, using saved durations, pitch, energy and phonetic features as the interface. Joined without further training, the 8.07M-parameter v1.0 student achieved 4.41 predicted naturalness versus 4.52 for the teacher on 200 held-out sentences. Single-thread PyTorch timing used eight sentences on an Apple M4 Pro.",
+    "lanes": [
+      "training-05"
+    ],
+    "kind": "preprint",
+    "artifact_status": "public-code-and-weights"
   }
 ]

@@ -16,8 +16,8 @@
   "database/lanes.json": "a84e992ccdc6dd72c64169ee98f200f3932975d2b26d4c85ed51c1d15d9c80cf",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
-  "database/papers.json": "ac3a20e6bc0abbf58a44d8be51d003cb4b5375aadcac23c6a1d3a75feccf733e",
-  "database/landscapes.json": "55188799aaa9b5fb6aa930d72966b48edc690908236b7c9b32e503ef08c157b0",
+  "database/papers.json": "4249aa0f3bf4a761f9e8b14f11bad6226938d1db3348ffbc3a558f1076b00db6",
+  "database/landscapes.json": "694030e72b739600bbadd540727f8ee40fee6112e8512aa721afa21dae083760",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -71,5 +71,6 @@
   "investigations/prodigy-triton-megakernel.md": "75a8259c7279bb406894ee06638b4daa580924cd190836a5872a301b7c1894e6",
   "investigations/gguf-native-lora.md": "afb00851d3867f290184ddfbda2b1c09240e99b052f70ddbc978f259642d4e90",
   "briefings/daily/2026-12-22.md": "f727a60a1d11750efe97385d29ce78de2ba4462e7cd96d54a303f17e372f701f",
-  "investigations/mesm-tts-hill-climbing.md": "033c835ad055b4767bb46e8b11ca0024cc4b33aa9196a7b42178588fb1369489"
+  "investigations/mesm-tts-hill-climbing.md": "6d1833db3804697bfe7a0363c7f3a31f3f2dd8972e2d246ae68a8be9b4b38075",
+  "investigations/paradee-mesm-component-distillation.md": "4fae2d76c59d484cac680c2d7d3426c715d1a0168660ef1a90d738b031fbc9a6"
 }
