@@ -4,6 +4,7 @@
   "investigations/agent-memory.md": "harness-07",
   "investigations/anneal-case-study.md": "formal-01",
   "investigations/december-11-12-research-synthesis.md": "harness-14",
+  "investigations/draw-things-llm-quantization.md": "runtimes-06",
   "investigations/dual-rtn-unbound.md": "weight-space-programming",
   "investigations/executable-reasoning.md": "formal-06",
   "investigations/gguf-native-lora.md": "training-06",

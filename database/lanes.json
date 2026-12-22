@@ -118,14 +118,19 @@
       "inference"
     ],
     "related_lanes": [
-      "weight-space-programming"
+      "weight-space-programming",
+      "frontier-07",
+      "runtimes-07",
+      "training-05"
     ],
     "question": "Can a controlled evaluation measure held-out divergence and task success at equal artifact size?",
     "promotion": "Measure held-out divergence and task success at equal artifact size.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-22",
+    "state": "Draw Things measured how a fixed byte budget can be allocated across layers, then compared Qwen4 presets with the original model. Teacher divergence favored different checkpoints on conversations and prose. The published comparison used different auxiliary table sizes and leaves held-out coding quality at equal total size unresolved.",
+    "sources": [
+      "draw-things-llm-quantization"
+    ],
     "history": []
   },
   {

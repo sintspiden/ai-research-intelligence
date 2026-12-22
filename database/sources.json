@@ -955,5 +955,10 @@
     "id": "tensorfold-dual-r9700-03e39d5c",
     "title": "TensorFold HIP dual-R9700 recipe, benchmark and acceptance receipts",
     "url": "https://github.com/jayleaton/mistral5-nano-r9700-tensorfold/blob/0792d75ed9968f369057f49893a3e676af35492e/README.md"
+  },
+  {
+    "id": "draw-things-llm-quantization",
+    "title": "Draw Things: LLM & Quantization",
+    "url": "https://engineering.drawthings.ai/p/llm-and-quantization"
   }
 ]

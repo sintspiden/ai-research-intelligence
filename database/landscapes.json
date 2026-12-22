@@ -4572,5 +4572,45 @@
         ]
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "runtimes-06",
+    "title": "Quantization methods and quality-to-size improvements",
+    "reviewed_on": "2026-12-22",
+    "summary": "These tools cover weight encoding, runtime decoding and application-level evaluation. A format payload excludes scales and auxiliary tables. The useful comparison is held-out task behavior at a complete storage and memory budget.",
+    "tools": [
+      {
+        "id": "draw-things-local-code",
+        "name": "Draw Things Local Code",
+        "kind": "runtime",
+        "url": "https://github.com/drawthingsai/local-code-community",
+        "source": "https://github.com/drawthingsai/local-code-community/blob/829f9405ccb3a017533171b9153bc23e6a6e3e05/README.md",
+        "purpose": "Runs native quantized checkpoints on Apple devices and publishes project evaluations against the original model and between size presets.",
+        "scope": "The published Qwen task comparisons use the Mac engine. The checkpoint sizes in the fidelity table account for text and n-grams separately.",
+        "reviewed_on": "2026-12-22"
+      },
+      {
+        "id": "ccv-rowwise-int8",
+        "name": "ccv rowwise INT8 quantization",
+        "kind": "research-method",
+        "url": "https://github.com/liuliu/ccv",
+        "source": "https://github.com/liuliu/ccv/blob/e83d9bda46f5f27833a5ab1d164ba6aa4bb4c861/lib/nnc/ccv_nnc_8i_rowwise.c",
+        "purpose": "Implements row-scaled formats for direct INT8 decoding, including flexible trellis tiles.",
+        "scope": "The Draw Things report describes payload rates from 1 through 5.5 bits per weight. Scales and metadata affect storage.",
+        "reviewed_on": "2026-12-22"
+      },
+      {
+        "id": "flexible-trellis-quantization",
+        "name": "FTQ: Flexible Trellis Quantization",
+        "kind": "research-method",
+        "url": "https://github.com/lifeiteng/FTQ",
+        "source": "https://github.com/lifeiteng/FTQ/tree/dc476305d0af21b0a51ea57b4ae6ae96c331d36e",
+        "purpose": "Standalone encoder and kernels with 57 payload rates and a separate llama.cpp fork for FTQ GGUF.",
+        "scope": "The reviewed revision documents CPU, Metal and CUDA backends. Its broader 1–8 bit range and license belong to this implementation. New hardware and runtime integrations require their own evidence.",
+        "reviewed_on": "2026-12-22"
+      }
+    ],
+    "milestones": []
   }
 ]
