@@ -4526,7 +4526,7 @@
     "lane_id": "formal-08",
     "title": "Simulation-based verification",
     "summary": "Controlled async simulation and trace conformance are complementary. A scheduler chooses a repeatable implementation execution; a model-based oracle checks observed state or transitions. Existing examples provide bounded checks, not whole-system equivalence.",
-    "reviewed_on": "2026-12-14",
+    "reviewed_on": "2026-12-23",
     "tools": [
       {
         "id": "fast-check-scheduler",
@@ -4547,6 +4547,16 @@
         "scope": "Use as a concrete example of the architecture, not as a test result on another program. The modeled trace cannot see behaviors that were neither exercised nor represented.",
         "source": "https://github.com/etcd-io/raft/blob/main/tla/README.md",
         "reviewed_on": "2026-12-14"
+      },
+      {
+        "id": "anomaly-blood",
+        "name": "Blood language and verify package (Anomaly)",
+        "url": "https://github.com/anomalyco/blood",
+        "source": "https://github.com/anomalyco/blood/tree/92d8817345d467c3f8eb04d7ccbc1b4f6660338e/pkg/verify",
+        "purpose": "Pairs replaceable environment services with deterministic testing, finite-state exploration, replay and implementation conformance checks.",
+        "scope": "MIT pre-alpha. Model bounds, observations, provider fidelity and incomplete ownership checks limit the conclusions. No production Rust replacement was qualified.",
+        "kind": "verifier",
+        "reviewed_on": "2026-12-23"
       }
     ],
     "milestones": []
