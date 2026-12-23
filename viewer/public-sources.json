@@ -17,7 +17,7 @@
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "2ca53326a295ac4f56d392148cfb4b5e776844cb54f6f1fb581621b61c121bde",
-  "database/landscapes.json": "70a81888d57bc78e83308cc9bc0ca3b7688d484e6dee7cac54ffe8d432e275f3",
+  "database/landscapes.json": "c4faca4789f77be7f8c202ddc8bca8c97c145e6212a5b21f09bcd8088817dbf9",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -75,6 +75,7 @@
   "investigations/paradee-mesm-component-distillation.md": "4fae2d76c59d484cac680c2d7d3426c715d1a0168660ef1a90d738b031fbc9a6",
   "investigations/draw-things-llm-quantization.md": "d1933d445382034792957751a0c3de58253f3a178ecb58648655555a4a404e60",
   "briefings/daily/2026-12-23.md": "3f77439d308b7917b54c2ae55200d09f1ff4f758df22eeb961ac7847893e2b18",
-  "investigations/nemochonk-engram-graft.md": "d20e961a29f3ec516d902448be8e4de62c73e6433beffaba6a17d5b31250776b",
-  "investigations/blood-systems-language.md": "ea5225f858600d4237d97cc92c518061cbdc20ec488b4ac8b8b525d0bce8e94a"
+  "investigations/nemochonk-engram-graft.md": "7c799332c25afa627974059ed15ef6035b4bbb120e51697ed322a7a0e95f9535",
+  "investigations/blood-systems-language.md": "ea5225f858600d4237d97cc92c518061cbdc20ec488b4ac8b8b525d0bce8e94a",
+  "investigations/nemosand.md": "37edaa1611f3b0599ce99fe6f9655e258595668e11670b83312c4e83b6604f7b"
 }

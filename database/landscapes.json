@@ -3411,6 +3411,16 @@
         "scope": "Native adapter is 72.05 MiB. Separate recipient and donor assets are required. Author measurements cover a trained pair on two Intel B70s and a BF16 evaluation.",
         "kind": "research-method",
         "reviewed_on": "2026-12-23"
+      },
+      {
+        "id": "nemosand",
+        "name": "NemoSand M4-Sparse Engram sidecar",
+        "url": "https://github.com/RNA4219/NemoSand",
+        "source": "https://github.com/RNA4219/NemoSand/tree/8daeed473b134b5d449faa974084494052331878",
+        "purpose": "Connects hashed donor rows to a frozen recipient through a learned lexical alignment and a sparse Layer-1 gate in a patched llama.cpp runtime.",
+        "scope": "DGX Spark measurements for one donor and recipient. The v0.2 runtime reuses the v0.1 M4-Sparse adapter; the gate fires far less often with shuffled rows.",
+        "kind": "research-method",
+        "reviewed_on": "2026-12-23"
       }
     ],
     "milestones": [
