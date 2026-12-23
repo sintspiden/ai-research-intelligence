@@ -845,7 +845,7 @@
     "schema_version": 1,
     "lane_id": "training-03",
     "title": "Synthetic training data",
-    "reviewed_on": "2026-12-05",
+    "reviewed_on": "2026-12-24",
     "summary": "For structured supervised examples, Data Designer makes schemas and checks explicit; Distilabel gives finer control over a multi-stage pipeline. For engineering tasks, start from trusted tests or replayable state transitions. A toy .NET inventory API can check stock conservation and idempotency with xUnit and expose a plausible but wrong call. Hold out whole repositories or scenario families before generating variants. Record the seed, teacher, verifier and license; sample disagreements where judgment is unavoidable. Export fixed traces for supervised fine-tuning or package executable tasks for RL. Compare verified outcomes on the held-out student tasks. Training cost and local GPU fit remain unmeasured.",
     "tools": [
       {
@@ -967,6 +967,26 @@
         "scope": "Generation documentation includes C# sources. The reported student benchmark does not establish .NET gains or affordable local training.",
         "source": "https://github.com/open-thoughts/OpenThoughts-Agent/blob/main/docs/DATASET_GENERATION.md",
         "reviewed_on": "2026-12-05"
+      },
+      {
+        "id": "dataset-cartography",
+        "name": "Dataset Cartography",
+        "kind": "research-method",
+        "url": "https://github.com/allenai/cartography",
+        "source": "https://arxiv.org/abs/2009.10795",
+        "purpose": "Ranks examples by training confidence and variability across checkpoints.",
+        "scope": "Classification recipe; per-token LLM and denoising diagnostics require objective-aware adaptation.",
+        "reviewed_on": "2026-12-24"
+      },
+      {
+        "id": "cleanlab-label-issues",
+        "name": "Cleanlab label-issue detection",
+        "kind": "research-method",
+        "url": "https://github.com/cleanlab/cleanlab",
+        "source": "https://arxiv.org/abs/1911.00068",
+        "purpose": "Uses out-of-sample class probabilities to prioritize possible labeling issues.",
+        "scope": "Flags for review. Not a generic loss-based or open-ended text cleanup rule.",
+        "reviewed_on": "2026-12-24"
       }
     ],
     "milestones": [

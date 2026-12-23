@@ -2537,5 +2537,75 @@
       "training-08"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2402-04333",
+    "date": "2024-02-06",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2402.04333",
+    "title": "LESS: Selecting Influential Data for Targeted Instruction Tuning",
+    "url": "https://arxiv.org/abs/2402.04333",
+    "summary": "Selects targeted instruction data via gradient features rather than raw loss; the authors report that a selected 5% can outperform the full training pool in studied settings.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2303-09556",
+    "date": "2023-03-16",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2303.09556",
+    "title": "Efficient Diffusion Training via Min-SNR Weighting Strategy",
+    "url": "https://arxiv.org/abs/2303.09556",
+    "summary": "Balances diffusion training objectives across timesteps. Different noise levels and objective weights are confounders when interpreting per-example loss.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2009-10795",
+    "date": "2020-09-22",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2009.10795",
+    "title": "Dataset Cartography: Mapping and Diagnosing Datasets with Training Dynamics",
+    "url": "https://arxiv.org/abs/2009.10795",
+    "summary": "Tracks confidence in the labeled class and variability over epochs. The hard region surfaced many labeling errors, whereas ambiguous cases aided out-of-distribution generalization on the studied tasks.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-1911-00068",
+    "date": "2019-10-31",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/1911.00068",
+    "title": "Confident Learning: Estimating Uncertainty in Dataset Labels",
+    "url": "https://arxiv.org/abs/1911.00068",
+    "summary": "Uses predicted probabilities to estimate classification label issues. An issue score calls for review and is not equivalent to training loss or proof of a bad label.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-1812-05159",
+    "date": "2018-12-12",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/1812.05159",
+    "title": "An Empirical Study of Example Forgetting during Deep Neural Network Learning",
+    "url": "https://arxiv.org/abs/1812.05159",
+    "summary": "Counts correct-to-incorrect transitions during training and tests pruning unforgettable examples in selected image-classification settings; a high loss observed once is not a forgetting event.",
+    "lanes": [
+      "training-03"
+    ],
+    "kind": "preprint"
   }
 ]
