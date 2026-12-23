@@ -2508,5 +2508,34 @@
       "harness-14"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2410-06541",
+    "date": "2024-10-09",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2410.06541",
+    "title": "Chip-Tuning: Classify Before Language Models Say",
+    "url": "https://arxiv.org/abs/2410.06541",
+    "summary": "Layer-specific probes learn classification on a frozen backbone. Selecting a fixed probe permits removing later layers, allowing a task-specific accuracy and compute comparison against a full-depth readout.",
+    "lanes": [
+      "training-08"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2406-18665",
+    "date": "2024-06-26",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2406.18665",
+    "title": "RouteLLM: Learning to Route LLMs with Preference Data",
+    "url": "https://arxiv.org/abs/2406.18665",
+    "summary": "Preference-trained routers choose between stronger and weaker models at inference time. A routing threshold trades quality against cost, with results conditional on the workload and candidate models.",
+    "lanes": [
+      "harness-03",
+      "training-08"
+    ],
+    "kind": "preprint"
   }
 ]

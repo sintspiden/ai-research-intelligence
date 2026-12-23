@@ -3996,6 +3996,16 @@
         "scope": "Published workflow, prompts, example traces and author evaluation. Full implementation and independent replay of the managed training and prompt-search service were not verified.",
         "kind": "research-method",
         "reviewed_on": "2026-12-23"
+      },
+      {
+        "id": "linden-1",
+        "name": "Linden-1 · specialized decision models",
+        "url": "https://huggingface.co/gradiated/linden-1",
+        "source": "https://huggingface.co/gradiated/linden-1/blob/ca21f84254e58d108e49747deefe08ceb3dfe939/README.md",
+        "purpose": "Scores a finite set of answers after full-depth prefill. The separate Grad recipe trains per-question heads over cached frozen features.",
+        "scope": "Apache-2.0 31B checkpoint. Published single-client B300 timing and vendor-scored public benchmarks. Calibration and serving fit need qualification for each new workload.",
+        "kind": "research-method",
+        "reviewed_on": "2026-12-23"
       }
     ],
     "milestones": []

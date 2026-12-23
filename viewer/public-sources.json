@@ -16,8 +16,8 @@
   "database/lanes.json": "245fb6dd67cbf21349ba1c97da3db7c7da4d139f8d08c7dd6e4cd85714a69809",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
-  "database/papers.json": "ff64bf0e03635b6b8e03bb8fdba1f303c8d2f199262681e898bfd612ac83a435",
-  "database/landscapes.json": "0f800eed740b452cb102a44db1c86189f3b5b945589dd85bfee32c04f12eb496",
+  "database/papers.json": "909b222467b1117a4af29ab171d16477f390903e50b5b5f9cf80bbfa00579d3f",
+  "database/landscapes.json": "1e16b1a3dc4a26ba358f2c2651d6a57e798c81c620eea008e2006b09e9073d4c",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -78,5 +78,6 @@
   "investigations/nemochonk-engram-graft.md": "7c799332c25afa627974059ed15ef6035b4bbb120e51697ed322a7a0e95f9535",
   "investigations/blood-systems-language.md": "ea5225f858600d4237d97cc92c518061cbdc20ec488b4ac8b8b525d0bce8e94a",
   "investigations/nemosand.md": "37edaa1611f3b0599ce99fe6f9655e258595668e11670b83312c4e83b6604f7b",
-  "investigations/model-specializer.md": "c5aa9cbdebcd8772117cab3727a8aefbee633405c0771aab00d21af838b2ce62"
+  "investigations/model-specializer.md": "c5aa9cbdebcd8772117cab3727a8aefbee633405c0771aab00d21af838b2ce62",
+  "investigations/specialized-decision-models.md": "bc429dded267852e5bd4e8418d32679a8ba4d868add511b3b1019dc9290a42ec"
 }
