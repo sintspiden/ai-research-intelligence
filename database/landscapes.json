@@ -1877,7 +1877,7 @@
     "schema_version": 1,
     "lane_id": "runtimes-12",
     "title": "Heterogeneous AMD and NVIDIA inference",
-    "reviewed_on": "2026-12-16",
+    "reviewed_on": "2026-12-24",
     "summary": "Start with independent placement: keep the latency-sensitive model on one supported device and route a separate workload to another. This avoids moving intermediate activations between vendors. For a model that exceeds one card’s memory, layer splitting is a capacity candidate. The sources reviewed do not demonstrate a stable AMD–NVIDIA split at occupied 256k context or a decode advantage over one card. On a PCIe Gen3 ×4 path, compare the same model, quantization and actual prompt length. Record cold prefill, single-stream decode, host transfers per generated token, memory peaks and correctness separately from aggregate throughput.",
     "tools": [
       {
@@ -1969,6 +1969,16 @@
         "scope": "A reader verified R9700/RTX 3090 Ti transfers on CPU lanes; RTX 50, target topology, and production KV integration are unverified.",
         "source": "https://github.com/Cinderella-Man/vramshare/pull/3",
         "reviewed_on": "2026-12-16"
+      },
+      {
+        "id": "warpgrid",
+        "name": "Warpgrid v0.11.0",
+        "kind": "runtime",
+        "url": "https://github.com/cglab-public/warpgrid",
+        "source": "https://github.com/cglab-public/warpgrid/releases/tag/v0.11.0",
+        "purpose": "Splits layer pipelines and MoE expert compute across TCP peers; replays recoverable inference state and can splice text streams after Head failure.",
+        "scope": "Author measurements and tests only; after tool-call emission the proxy refuses splicing. No exact R9700 heterogeneous replication.",
+        "reviewed_on": "2026-12-24"
       }
     ],
     "milestones": []
