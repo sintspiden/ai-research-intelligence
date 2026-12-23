@@ -3755,7 +3755,7 @@
     "lane_id": "training-08",
     "title": "Efficient post-training",
     "summary": "For supervised fine-tuning on fixed examples, TRL with PEFT can update adapters without running a rollout service. Online RL adds two stages: generate attempts and verify their outcomes. A faster learner helps little if it waits for long generations or slow checks. Compare time and total accelerator-hours to the same held-out quality target.",
-    "reviewed_on": "2026-12-21",
+    "reviewed_on": "2026-12-23",
     "tools": [
       {
         "id": "verl",
@@ -3986,6 +3986,16 @@
         "scope": "Author timing on a rank-64 Anima LoRA and RTX 3080 Ti Laptop. Full-step training throughput, exact target GPU parity and peak training memory remain unverified.",
         "source": "https://github.com/woct0rdho/prodigy-plus-schedule-free/tree/fd7dcaf54e0b0c82dd5eaba0cc36aed7bebdc926",
         "reviewed_on": "2026-12-21"
+      },
+      {
+        "id": "google-model-specializer",
+        "name": "Google Research Model Specializer",
+        "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+        "source": "https://arxiv.org/html/2612.25603v2",
+        "purpose": "Research preview that gates specialization on split and baseline artifacts and reviews draft claims against execution records.",
+        "scope": "Published workflow, prompts, example traces and author evaluation. Full implementation and independent replay of the managed training and prompt-search service were not verified.",
+        "kind": "research-method",
+        "reviewed_on": "2026-12-23"
       }
     ],
     "milestones": []

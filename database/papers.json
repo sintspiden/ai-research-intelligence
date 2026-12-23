@@ -2493,5 +2493,20 @@
       "runtimes-06"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2612-25603",
+    "date": "2026-12-15",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.25603",
+    "title": "Model Specializer: An Agentic System to Democratize LLM Fine-Tuning",
+    "url": "https://arxiv.org/abs/2612.25603",
+    "summary": "Four agents use recorded artifacts to gate specialization and audit claims. Adding response review reduced failed simulated-user trajectories from 11/75 to 4/75. In a separate comparison, 38/50 primary runs improved on the untuned model. Reported average gains count retained baselines as zero improvement.",
+    "lanes": [
+      "training-08",
+      "harness-14"
+    ],
+    "kind": "preprint"
   }
 ]

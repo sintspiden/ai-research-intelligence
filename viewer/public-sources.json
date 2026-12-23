@@ -16,8 +16,8 @@
   "database/lanes.json": "245fb6dd67cbf21349ba1c97da3db7c7da4d139f8d08c7dd6e4cd85714a69809",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
-  "database/papers.json": "2ca53326a295ac4f56d392148cfb4b5e776844cb54f6f1fb581621b61c121bde",
-  "database/landscapes.json": "c4faca4789f77be7f8c202ddc8bca8c97c145e6212a5b21f09bcd8088817dbf9",
+  "database/papers.json": "ff64bf0e03635b6b8e03bb8fdba1f303c8d2f199262681e898bfd612ac83a435",
+  "database/landscapes.json": "0f800eed740b452cb102a44db1c86189f3b5b945589dd85bfee32c04f12eb496",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -54,7 +54,7 @@
   "investigations/lampas.md": "924e1035d1933e9d1d3bf5157bd702434c1b3e94388df177a5930bffb6264d84",
   "investigations/smolswarm.md": "6650ff0a3ed37557f2824a4e0c676bc2446a35227c7681060603c13946304c57",
   "briefings/daily/2026-12-18.md": "2da236dc12bae4942773e4ae5c7854e3db46d0884ac14cbe32d0db103b138e18",
-  "investigations/adversarial-engineering.md": "00d3b83785492cd27938cba03c0c09be5d5e64e2457fd5f6e192d3be7ef544e0",
+  "investigations/adversarial-engineering.md": "f8dadbfcbda1dd3a64ec9afba027c827c751d9ac04dbbddf8039ec0700887861",
   "investigations/assets/adversarial-engineering/cycle.jpg": "6b44a2b642a36eab6534c06801f52cf5c484f1c6dc5652f9c4b7b39b0ccccdab",
   "investigations/assets/adversarial-engineering/foundations.jpg": "cbccd20afdfc02ee8b0b0773141b65dbb3dd8672e50ead648d8871b8f6f57820",
   "investigations/assets/adversarial-engineering/knowledge.jpg": "2fc5e112b7661de23d95042ecc09a3b8ac143790ae6e862002b3c14a533d7bdb",
@@ -77,5 +77,6 @@
   "briefings/daily/2026-12-23.md": "3f77439d308b7917b54c2ae55200d09f1ff4f758df22eeb961ac7847893e2b18",
   "investigations/nemochonk-engram-graft.md": "7c799332c25afa627974059ed15ef6035b4bbb120e51697ed322a7a0e95f9535",
   "investigations/blood-systems-language.md": "ea5225f858600d4237d97cc92c518061cbdc20ec488b4ac8b8b525d0bce8e94a",
-  "investigations/nemosand.md": "37edaa1611f3b0599ce99fe6f9655e258595668e11670b83312c4e83b6604f7b"
+  "investigations/nemosand.md": "37edaa1611f3b0599ce99fe6f9655e258595668e11670b83312c4e83b6604f7b",
+  "investigations/model-specializer.md": "c5aa9cbdebcd8772117cab3727a8aefbee633405c0771aab00d21af838b2ce62"
 }
