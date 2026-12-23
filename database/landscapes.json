@@ -3320,7 +3320,7 @@
     "schema_version": 1,
     "title": "Weight-Space Programming",
     "summary": "The strongest portability evidence depends on what travels. WeightCode reruns programs on related vision transformers; Ariadne fits an update to paired activations; Plato’s Key transfers a temporary activation. Each requires a different artifact and a different test of retained behavior.",
-    "reviewed_on": "2026-12-19",
+    "reviewed_on": "2026-12-23",
     "tools": [
       {
         "id": "weightcode",
@@ -3401,6 +3401,16 @@
         "purpose": "Distributes a checkpoint-specific edit with an applier and checksums.",
         "scope": "Requires the stock 510.3 GB checkpoint. The second-stage training pipeline is proprietary.",
         "reviewed_on": "2026-12-19"
+      },
+      {
+        "id": "nemochonk-engram-l1-graft-v3",
+        "name": "NemoChonk Nano Engram L1 Graft V3",
+        "url": "https://huggingface.co/nxtlvltech/NemoChonk-Nano-95B-A7B-Engram-L1-Graft-V3",
+        "source": "https://huggingface.co/nxtlvltech/NemoChonk-Nano-95B-A7B-Engram-L1-Graft-V3/blob/af3183bb0a81b9a8f59488e48775546dffeb92d0/README.md",
+        "purpose": "Uses learned key and value projections and a sparse gate to connect a frozen DeepSeek conditional-memory table to stream 2 of frozen NemoChonk Nano.",
+        "scope": "Native adapter is 72.05 MiB. Separate recipient and donor assets are required. Author measurements cover a trained pair on two Intel B70s and a BF16 evaluation.",
+        "kind": "research-method",
+        "reviewed_on": "2026-12-23"
       }
     ],
     "milestones": [
