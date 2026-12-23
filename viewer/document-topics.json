@@ -39,5 +39,6 @@
   "landscape/inference-engines.md": "runtimes-01",
   "landscape/models.md": "models-01",
   "landscape/performance-frontier.md": "runtimes-18",
-  "research/agentic-engineering/verification-baseline.md": "harness-14"
+  "research/agentic-engineering/verification-baseline.md": "harness-14",
+  "investigations/fitq2.md": "runtimes-06"
 }

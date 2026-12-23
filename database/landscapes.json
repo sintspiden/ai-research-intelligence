@@ -4627,7 +4627,7 @@
     "schema_version": 1,
     "lane_id": "runtimes-06",
     "title": "Quantization methods and quality-to-size improvements",
-    "reviewed_on": "2026-12-22",
+    "reviewed_on": "2026-12-23",
     "summary": "These tools cover weight encoding, runtime decoding and application-level evaluation. A format payload excludes scales and auxiliary tables. The useful comparison is held-out task behavior at a complete storage and memory budget.",
     "tools": [
       {
@@ -4659,6 +4659,16 @@
         "purpose": "Standalone encoder and kernels with 57 payload rates and a separate llama.cpp fork for FTQ GGUF.",
         "scope": "The reviewed revision documents CPU, Metal and CUDA backends. Its broader 1–8 bit range and license belong to this implementation. New hardware and runtime integrations require their own evidence.",
         "reviewed_on": "2026-12-22"
+      },
+      {
+        "id": "fitq2",
+        "name": "FITQ2 · mixed-width trellis quantization",
+        "kind": "research-method",
+        "url": "https://github.com/Morrowmake/fitq",
+        "source": "https://github.com/tpurtell/cuteafd/tree/2a69c327b231b17629d1d5f801d9f7640d6d795d",
+        "purpose": "Encodes rotated, mixed-width MoE weights; released v2 checkpoints and engine-specific code can be inspected separately from the v1 standalone converter.",
+        "scope": "Publisher quality and serving evidence on distinct NemoChonk variants; no verified native v2 Radiance or RDNA4 serving path.",
+        "reviewed_on": "2026-12-23"
       }
     ],
     "milestones": []
