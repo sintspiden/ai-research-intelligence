@@ -3623,7 +3623,9 @@
       "wsp-partial",
       "wsp-openwsp",
       "wsp-discovery",
-      "wsp-tangent"
+      "wsp-tangent",
+      "uni-merge-source",
+      "uni-merge-9b-domainmix"
     ],
     "history": [],
     "facets": [
@@ -3640,7 +3642,7 @@
       {
         "id": "merging",
         "label": "Merging and task arithmetic",
-        "state": "Task arithmetic combines differences relative to a compatible base. Git Re-Basin first matches permutation-equivalent units. The 2023 tangent-space paper is a separate follow-up to the December 2022 original."
+        "state": "Task arithmetic combines differences relative to a compatible base. Git Re-Basin first matches permutation-equivalent units. The 2023 tangent-space paper is a separate follow-up to the December 2022 original. Uni-Merge fits same-base specialist deltas with prompt activations, optional general anchoring and one fixed-size serving checkpoint. Author averages improve over WUDI in a four-donor comparison, not on every task."
       },
       {
         "id": "alignment",

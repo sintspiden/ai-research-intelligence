@@ -2607,5 +2607,19 @@
       "training-03"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2612-38977",
+    "date": "2026-12-23",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2612.38977",
+    "title": "CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging",
+    "url": "https://arxiv.org/abs/2612.38977",
+    "summary": "Uses specialist prompt activations and weight updates to fit a single same-base checkpoint, optionally anchoring general behavior to the base. In one four-donor comparison, raw general and specialist means improved to 70.46 and 86.36 versus WUDI’s 69.59 and 85.46, both still below their respective reference models.",
+    "lanes": [
+      "weight-space-programming"
+    ],
+    "kind": "preprint"
   }
 ]

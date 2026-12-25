@@ -960,5 +960,15 @@
     "id": "draw-things-llm-quantization",
     "title": "Draw Things: LLM & Quantization",
     "url": "https://engineering.drawthings.ai/p/llm-and-quantization"
+  },
+  {
+    "id": "uni-merge-source",
+    "title": "Uni-Merge source and calibration recipes",
+    "url": "https://github.com/inclusionAI/Uni-merge/tree/d798db0cbbf1782565558cd808c54c960de6844f"
+  },
+  {
+    "id": "uni-merge-9b-domainmix",
+    "title": "Uni-Merge Qwen3.5-9B DomainMix model and evaluation card",
+    "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1"
   }
 ]

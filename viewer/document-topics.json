@@ -42,5 +42,6 @@
   "research/agentic-engineering/verification-baseline.md": "harness-14",
   "investigations/fitq2.md": "runtimes-06",
   "investigations/high-loss-exemplars.md": "training-03",
-  "investigations/warpgrid.md": "runtimes-12"
+  "investigations/warpgrid.md": "runtimes-12",
+  "investigations/uni-merge.md": "weight-space-programming"
 }

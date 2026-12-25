@@ -3350,7 +3350,7 @@
     "schema_version": 1,
     "title": "Weight-Space Programming",
     "summary": "The strongest portability evidence depends on what travels. WeightCode reruns programs on related vision transformers; Ariadne fits an update to paired activations; Plato’s Key transfers a temporary activation. Each requires a different artifact and a different test of retained behavior.",
-    "reviewed_on": "2026-12-23",
+    "reviewed_on": "2026-12-25",
     "tools": [
       {
         "id": "weightcode",
@@ -3451,6 +3451,16 @@
         "scope": "DGX Spark measurements for one donor and recipient. The v0.2 runtime reuses the v0.1 M4-Sparse adapter; the gate fires far less often with shuffled rows.",
         "kind": "research-method",
         "reviewed_on": "2026-12-23"
+      },
+      {
+        "id": "uni-merge",
+        "name": "Uni-Merge",
+        "url": "https://github.com/inclusionAI/Uni-merge",
+        "source": "https://github.com/inclusionAI/Uni-merge/tree/d798db0cbbf1782565558cd808c54c960de6844f",
+        "purpose": "Composes same-base language and vision-language specialists using CADS-Flow, CalibFlow or hierarchical ModuleFit, producing one checkpoint rather than a runtime ensemble.",
+        "scope": "Apache-2.0 toolkit, public BF16 Qwen3.5 0.8B–9B releases and author evaluations. No verified cross-base, routed MoE or mixed-vendor reproduction.",
+        "kind": "research-method",
+        "reviewed_on": "2026-12-25"
       }
     ],
     "milestones": [
@@ -3482,6 +3492,17 @@
         "tools": [
           "dual-rtn",
           "deepseek-unbound-overlay"
+        ]
+      },
+      {
+        "id": "calibflow-v1",
+        "date": "2026-12-23",
+        "title": "General-domain anchor for specialist merging",
+        "change": "The authors report better general and specialist means than WUDI in a four-donor comparison. The merge preserves the architecture; it does not establish per-task retention or arbitrary capability transfer.",
+        "source": "https://arxiv.org/abs/2612.38977",
+        "kind": "published-experiment",
+        "tools": [
+          "uni-merge"
         ]
       }
     ]
