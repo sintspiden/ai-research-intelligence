@@ -985,5 +985,25 @@
     "id": "basalt-deepseek-flash-source",
     "title": "ExTV Basalt patches, source and DeepSeek V4.1 Flash measurements",
     "url": "https://github.com/ExTV/basalt-deepseek-5090-4070/tree/6928ca2a0d0fa9f558dcfc556056a6bdb720fe6b"
+  },
+  {
+    "id": "tierstream-source",
+    "title": "Tierstream pinned implementation and multi-drive results",
+    "url": "https://github.com/hyukudan/tierstream/tree/e1ae236bca2eb7809078570c414714fa993d15a4"
+  },
+  {
+    "id": "ssd-llama-v1",
+    "title": "SSD-LLaMA preprint and consumer PC experiments",
+    "url": "https://arxiv.org/abs/2609.18110"
+  },
+  {
+    "id": "magnitude-storage-bench",
+    "title": "Magnitude SSD-inference benchmarks",
+    "url": "https://magnitude.dev/benchmarks"
+  },
+  {
+    "id": "lmcache-storage-study",
+    "title": "SK hynix LMCache storage-tier evaluation",
+    "url": "https://github.com/skhynix/LMCache/wiki/Storage-as-a-Performance-Tier-for-LLM-Serving"
   }
 ]

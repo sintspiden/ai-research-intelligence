@@ -4787,5 +4787,57 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "runtimes-14",
+    "title": "CPU, iGPU, RAM and NVMe offloading",
+    "summary": "Keep routed expert delivery, token-indexed tables and KV snapshots distinct. Compare actual critical-path bytes and latency, not aggregate SSD specifications.",
+    "reviewed_on": "2026-12-28",
+    "tools": [
+      {
+        "id": "tierstream-source",
+        "name": "Tierstream",
+        "url": "https://github.com/hyukudan/tierstream",
+        "source": "https://github.com/hyukudan/tierstream/tree/e1ae236bca2eb7809078570c414714fa993d15a4",
+        "kind": "interface",
+        "purpose": "Residency, demand and lookahead reads, multi-volume copies and CUDA/HIP adapters.",
+        "scope": "MIT library. One RTX PRO 6000 author benchmark, not a measured dual-R9700 path.",
+        "reviewed_on": "2026-12-28"
+      },
+      {
+        "id": "ssd-llama-v1",
+        "name": "SSD-LLaMA",
+        "url": "https://arxiv.org/abs/2609.18110",
+        "source": "https://arxiv.org/abs/2609.18110",
+        "kind": "research-method",
+        "purpose": "Exact selected-expert execution using SSD/RAM/VRAM staging.",
+        "scope": "Consumer RTX 5090 experiments. Public artifact and independent reproduction not verified.",
+        "reviewed_on": "2026-12-28"
+      },
+      {
+        "id": "magnitude-storage-bench",
+        "name": "Magnitude",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "source": "https://magnitude.dev/benchmarks",
+        "kind": "runtime",
+        "purpose": "Runs large MoEs with demand and predicted reads from SSD.",
+        "scope": "Published short-prompt DSpark results do not establish long-context quality or RDNA4 throughput.",
+        "reviewed_on": "2026-12-28"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "tierstream-multi-nvme",
+        "date": "2026-12-22",
+        "title": "Tierstream documents selective multi-drive model streaming",
+        "source": "https://github.com/hyukudan/tierstream/tree/e1ae236bca2eb7809078570c414714fa993d15a4",
+        "change": "Two Gen4 SSDs cut one RTX PRO 6000 DeepSeek Q2 8K prefill from 13.2 to 10.6 seconds; the 128K gain was much smaller.",
+        "kind": "published-experiment",
+        "tools": [
+          "tierstream-source"
+        ]
+      }
+    ]
   }
 ]

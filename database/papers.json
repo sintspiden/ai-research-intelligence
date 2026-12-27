@@ -2621,5 +2621,20 @@
       "weight-space-programming"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2609-18110",
+    "date": "2026-09-16",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2609.18110",
+    "title": "SSD-LLaMA: SSD-Native Inference for Trillion-Parameter MoE at 1+ Token/s on a Consumer PC",
+    "url": "https://arxiv.org/abs/2609.18110",
+    "summary": "Packs and streams exact selected experts through SSD, RAM and VRAM with asynchronous delivery and CPU–GPU work partitioning. The authors report over 1 tok/s for Q4 trillion-class Kimi-K2.7-Code on one RTX 5090, not modern-engine or long-context parity.",
+    "lanes": [
+      "runtimes-14",
+      "runtimes-15"
+    ],
+    "kind": "preprint"
   }
 ]

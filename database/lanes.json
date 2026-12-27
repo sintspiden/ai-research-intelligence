@@ -166,12 +166,13 @@
     "question": "Can a controlled evaluation compare occupied-cache bytes and retrieval accuracy at equal token count?",
     "promotion": "Compare occupied-cache bytes and retrieval accuracy at equal token count.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-27",
+    "assessed": "2026-12-28",
     "state": "Choose by bottleneck. For one long prompt limited by resident memory, compare cache precision at fixed weights and attention architecture. For several active requests, measure how tightly blocks pack. For repeated prompts, measure saved prefill. CPU or storage tiers trade recomputation for transfer and miss latency. At a 256k target, record actual occupied input tokens and reserve output space. Compare one filled stream and simultaneous filled streams separately. Report peak GPU and host memory in GiB, cold and warm time to first token, decode rate, repeat-run stability and task correctness. Reserve headroom for weights, recurrent or index state, draft models and runtime buffers. zLLM shows short document-prefix caching using either quantized tensor pages or native llama.cpp slots. Neither establishes lower live KV memory or occupied long-context fidelity.",
     "sources": [
       "hicache",
       "trial",
-      "zllm-v021"
+      "zllm-v021",
+      "lmcache-storage-study"
     ],
     "history": []
   },
@@ -306,10 +307,13 @@
     "question": "Can a controlled evaluation measure cold page faults and warm transfers with each offload tier isolated?",
     "promotion": "Measure cold page faults and warm transfers with each offload tier isolated.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-27",
-    "state": "ExTV moves early-layer routed experts off NVMe and a slow helper link. Its RTX 5090 and 4070 Ti SUPER test reports 160 to 26 GiB SSD traffic on a 103K prompt; transfer to other hardware is unverified.",
+    "assessed": "2026-12-28",
+    "state": "ExTV moves early-layer routed experts off NVMe and a slow helper link. Its RTX 5090 and 4070 Ti SUPER test reports 160 to 26 GiB SSD traffic on a 103K prompt; transfer to other hardware is unverified. Tierstream demonstrates selective second-drive copies improving author prefill on RTX PRO 6000, with smaller gains at longer prompts. No same-topology consumer RAID comparison establishes an upgrade.",
     "sources": [
-      "basalt-deepseek-flash-source"
+      "basalt-deepseek-flash-source",
+      "tierstream-source",
+      "ssd-llama-v1",
+      "magnitude-storage-bench"
     ],
     "history": []
   },

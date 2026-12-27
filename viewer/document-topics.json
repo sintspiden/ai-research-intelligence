@@ -46,5 +46,6 @@
   "investigations/uni-merge.md": "weight-space-programming",
   "investigations/zllm.md": "runtimes-08",
   "investigations/live-weights.md": "weight-space-programming",
-  "investigations/basalt-deepseek-flash.md": "runtimes-13"
+  "investigations/basalt-deepseek-flash.md": "runtimes-13",
+  "investigations/ssd-native-inference.md": "runtimes-14"
 }
