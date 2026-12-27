@@ -281,12 +281,13 @@
     "question": "Can a controlled evaluation attribute communication and compute time separately for each partition strategy?",
     "promotion": "Attribute communication and compute time separately for each partition strategy.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-22",
-    "state": "The guides document partition strategies; useful routing and communication costs depend on the actual device topology.",
+    "assessed": "2026-12-27",
+    "state": "The guides document partition strategies; useful routing and communication costs depend on the actual device topology. ExTV demonstrates phase-aware expert placement and compact activation exchange on one asymmetric two-CUDA-card setup; this is not mixed-vendor peer transfer.",
     "sources": [
       "expert",
       "multi-gpu",
-      "tensorfold-dual-r9700-03e39d5c"
+      "tensorfold-dual-r9700-03e39d5c",
+      "basalt-deepseek-flash-source"
     ],
     "history": [
       "tensorfold-dual-r9700-03e39d5c"
@@ -304,10 +305,12 @@
     "related_lanes": [],
     "question": "Can a controlled evaluation measure cold page faults and warm transfers with each offload tier isolated?",
     "promotion": "Measure cold page faults and warm transfers with each offload tier isolated.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-27",
+    "state": "ExTV moves early-layer routed experts off NVMe and a slow helper link. Its RTX 5090 and 4070 Ti SUPER test reports 160 to 26 GiB SSD traffic on a 103K prompt; transfer to other hardware is unverified.",
+    "sources": [
+      "basalt-deepseek-flash-source"
+    ],
     "history": []
   },
   {
@@ -348,11 +351,12 @@
     "question": "Can a controlled evaluation ablate the memory or recurrence mechanism at fixed compute and test retention?",
     "promotion": "Ablate the memory or recurrence mechanism at fixed compute and test retention.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "Engram documents conditional table lookup and a serving integration. Recurrence and loop depth require independent evidence.",
+    "assessed": "2026-12-27",
+    "state": "Engram documents conditional table lookup and a serving integration. Recurrence and loop depth require independent evidence. ExTV separates the original Engram bytes into an optional file for small random reads. This is an I/O optimization, not a new memory mechanism or a quality result.",
     "sources": [
       "engram",
-      "engram-runtime"
+      "engram-runtime",
+      "basalt-deepseek-flash-source"
     ],
     "history": [],
     "facets": [

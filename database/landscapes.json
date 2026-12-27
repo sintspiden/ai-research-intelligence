@@ -4690,7 +4690,7 @@
     "lane_id": "runtimes-13",
     "title": "Tensor, pipeline and expert parallelism",
     "summary": "Partition strategies place different demands on the links between devices. In a wide-area layer pipeline, activations cross each stage boundary and the number of accepted tokens per pass affects how much network latency each generated token incurs.",
-    "reviewed_on": "2026-12-17",
+    "reviewed_on": "2026-12-27",
     "tools": [
       {
         "id": "lampas",
@@ -4701,6 +4701,16 @@
         "purpose": "Serves consecutive layer groups on separate internet-connected GPUs, with drafting and verification at the final stage.",
         "scope": "Single-party rented GPU ring. The authors report serial per-sequence rates. Concurrent throughput, churn recovery and mixed-vendor portability remain unverified.",
         "reviewed_on": "2026-12-17"
+      },
+      {
+        "id": "basalt-deepseek-flash",
+        "name": "Basalt DeepSeek V4.1 Flash patch series",
+        "kind": "runtime",
+        "url": "https://github.com/ExTV/basalt-deepseek-5090-4070",
+        "source": "https://github.com/ExTV/basalt-deepseek-5090-4070/tree/6928ca2a0d0fa9f558dcfc556056a6bdb720fe6b",
+        "purpose": "Places experts by layer across GPU, RAM and NVMe and reduces helper-link traffic with producer-side aggregation and compact activations.",
+        "scope": "One RTX 5090 + 4070 Ti SUPER (Gen3 x1 helper). Author cold 103K prompt 52.6 to 21.1 s in earlier stack; no RDNA4 or mixed-vendor validation.",
+        "reviewed_on": "2026-12-27"
       }
     ],
     "milestones": [
@@ -4713,6 +4723,17 @@
         "source": "https://github.com/PluralisResearch/lampas/releases/tag/v0.1.0",
         "tools": [
           "lampas"
+        ]
+      },
+      {
+        "id": "basalt-deepseek-flash-tier-placement",
+        "date": "2026-12-27",
+        "title": "Basalt patches move early-layer experts off the slow tiers",
+        "change": "On one asymmetric two-CUDA-card system, layer-aware placement and I/O reduced cold 103K prefill time and SSD reads. Later profile-assisted decode figures include tuning on benchmark prompts.",
+        "source": "https://github.com/ExTV/basalt-deepseek-5090-4070/tree/6928ca2a0d0fa9f558dcfc556056a6bdb720fe6b",
+        "kind": "published-experiment",
+        "tools": [
+          "basalt-deepseek-flash"
         ]
       }
     ]

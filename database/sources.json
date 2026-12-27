@@ -980,5 +980,10 @@
     "id": "live-weights-source",
     "title": "Live Weights source and controlled Qwen4 editing study",
     "url": "https://github.com/Aero-by-AI/live-weights/tree/89f190c0d1f333407248c0564ff1d66459a53037"
+  },
+  {
+    "id": "basalt-deepseek-flash-source",
+    "title": "ExTV Basalt patches, source and DeepSeek V4.1 Flash measurements",
+    "url": "https://github.com/ExTV/basalt-deepseek-5090-4070/tree/6928ca2a0d0fa9f558dcfc556056a6bdb720fe6b"
   }
 ]
