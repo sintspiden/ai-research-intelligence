@@ -87,5 +87,7 @@
   "investigations/zllm.md": "6b28ec8b33387a59c63086c0f4ea117b6a047ddd0c1fa1b8797763213722042c",
   "investigations/live-weights.md": "7d8a39acc0e413a7e6bdc6e81dbbc3f437f9575951cd0d3b406acb850943d55f",
   "investigations/basalt-deepseek-flash.md": "74f27b637733e455752597e1f542b9f6d935f23961de28a850f9f6c632355ddb",
-  "investigations/ssd-native-inference.md": "5b79c3a53c2a79b4f77e7cb24ec558fc63cf8981333cf85a41abc0e54674d6c6"
+  "investigations/ssd-native-inference.md": "5b79c3a53c2a79b4f77e7cb24ec558fc63cf8981333cf85a41abc0e54674d6c6",
+  "briefings/daily/2026-12-28.md": "a7385bc533f786909c5be8f85be999eabe9c4168e0eb36d996c265514fa7c8c9",
+  "briefings/weekly/2026-12-27.md": "7cb8e88f8470a975d0c38181f6d4269527ec4596b6fbaaeedc12d28c6ddf17bb"
 }
