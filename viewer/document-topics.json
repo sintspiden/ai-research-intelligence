@@ -43,5 +43,6 @@
   "investigations/fitq2.md": "runtimes-06",
   "investigations/high-loss-exemplars.md": "training-03",
   "investigations/warpgrid.md": "runtimes-12",
-  "investigations/uni-merge.md": "weight-space-programming"
+  "investigations/uni-merge.md": "weight-space-programming",
+  "investigations/zllm.md": "runtimes-08"
 }

@@ -970,5 +970,10 @@
     "id": "uni-merge-9b-domainmix",
     "title": "Uni-Merge Qwen3.5-9B DomainMix model and evaluation card",
     "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1"
+  },
+  {
+    "id": "zllm-v021",
+    "title": "zLLM v0.2.1 source and benchmark methodology",
+    "url": "https://github.com/MuhammadSadiyev/zllm/tree/07ac7f3cad16440ef48944f1aaa79be7a3a1147b"
   }
 ]

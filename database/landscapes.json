@@ -2057,7 +2057,7 @@
     "schema_version": 1,
     "lane_id": "runtimes-08",
     "title": "KV cache compression and memory management",
-    "reviewed_on": "2026-12-13",
+    "reviewed_on": "2026-12-27",
     "summary": "Choose by bottleneck. For one long prompt limited by resident memory, compare cache precision at fixed weights and attention architecture. For several active requests, measure how tightly blocks pack. For repeated prompts, measure saved prefill. CPU or storage tiers trade recomputation for transfer and miss latency. At a 256k target, record actual occupied input tokens and reserve output space. Compare one filled stream and simultaneous filled streams separately. Report peak GPU and host memory in GiB, cold and warm time to first token, decode rate, repeat-run stability and task correctness. Reserve headroom for weights, recurrent or index state, draft models and runtime buffers.",
     "tools": [
       {
@@ -2169,9 +2169,31 @@
         "scope": "Public CUDA connector. Top-level reuse license and parity with the paper version unverified.",
         "source": "https://arxiv.org/abs/2611.09109",
         "reviewed_on": "2026-12-13"
+      },
+      {
+        "id": "zllm-kv",
+        "name": "zLLM KV pages and llama.cpp slot store",
+        "kind": "runtime",
+        "url": "https://github.com/MuhammadSadiyev/zllm",
+        "source": "https://github.com/MuhammadSadiyev/zllm/tree/07ac7f3cad16440ef48944f1aaa79be7a3a1147b",
+        "purpose": "Persists document-prefix tensors using a custom INT4 codec or compresses opaque native llama.cpp slot dumps using a separate adapter.",
+        "scope": "Author TTFT gains against re-prefill at about 1K tokens; no portable model checkpoint, occupied 256K Q8 validation, live GPU memory benefit or workstation reproduction.",
+        "reviewed_on": "2026-12-27"
       }
     ],
-    "milestones": []
+    "milestones": [
+      {
+        "id": "zllm-slot-store-v021",
+        "date": "2026-12-26",
+        "title": "zLLM adds a llama.cpp slot-store adapter",
+        "change": "Native llama-server slot save/restore adds a separate compressed cache path, not the experimental INT4 tensor codec.",
+        "source": "https://github.com/MuhammadSadiyev/zllm/releases/tag/v0.2.1",
+        "kind": "release",
+        "tools": [
+          "zllm-kv"
+        ]
+      }
+    ]
   },
   {
     "schema_version": 1,
