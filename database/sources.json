@@ -975,5 +975,10 @@
     "id": "zllm-v021",
     "title": "zLLM v0.2.1 source and benchmark methodology",
     "url": "https://github.com/MuhammadSadiyev/zllm/tree/07ac7f3cad16440ef48944f1aaa79be7a3a1147b"
+  },
+  {
+    "id": "live-weights-source",
+    "title": "Live Weights source and controlled Qwen4 editing study",
+    "url": "https://github.com/Aero-by-AI/live-weights/tree/89f190c0d1f333407248c0564ff1d66459a53037"
   }
 ]

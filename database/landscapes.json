@@ -3372,7 +3372,7 @@
     "schema_version": 1,
     "title": "Weight-Space Programming",
     "summary": "The strongest portability evidence depends on what travels. WeightCode reruns programs on related vision transformers; Ariadne fits an update to paired activations; Plato’s Key transfers a temporary activation. Each requires a different artifact and a different test of retained behavior.",
-    "reviewed_on": "2026-12-25",
+    "reviewed_on": "2026-12-27",
     "tools": [
       {
         "id": "weightcode",
@@ -3483,6 +3483,16 @@
         "scope": "Apache-2.0 toolkit, public BF16 Qwen3.5 0.8B–9B releases and author evaluations. No verified cross-base, routed MoE or mixed-vendor reproduction.",
         "kind": "research-method",
         "reviewed_on": "2026-12-25"
+      },
+      {
+        "id": "live-weights",
+        "name": "Live Weights",
+        "kind": "research-method",
+        "url": "https://github.com/Aero-by-AI/live-weights",
+        "source": "https://github.com/Aero-by-AI/live-weights/tree/89f190c0d1f333407248c0564ff1d66459a53037",
+        "purpose": "Inspects and edits mapped GGUF tensors in a loaded model, with readback, rollback and experimental model-led proposals.",
+        "scope": "Gufo and one AMD UMA system; a Qwen4 behavior change did not establish learning or pass a sealed test. Radiance and discrete RDNA4 unverified.",
+        "reviewed_on": "2026-12-27"
       }
     ],
     "milestones": [
@@ -3525,6 +3535,17 @@
         "kind": "published-experiment",
         "tools": [
           "uni-merge"
+        ]
+      },
+      {
+        "id": "live-weights-qwen4-controls",
+        "date": "2026-12-26",
+        "title": "Runtime Qwen4 edit tested against matched controls",
+        "change": "The authors measured a one-mode behavioral change and collateral errors from a model-proposed live edit. No sealed improvement or repeatable self-improvement was shown.",
+        "source": "https://github.com/Aero-by-AI/live-weights/blob/89f190c0d1f333407248c0564ff1d66459a53037/findings/04-self-edit-controls.md",
+        "kind": "published-experiment",
+        "tools": [
+          "live-weights"
         ]
       }
     ]

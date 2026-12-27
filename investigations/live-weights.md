@@ -1,0 +1,40 @@
+# Live Weights: reversible model editing during inference
+
+Reviewed December 27, 2026. [Aero-by-AI source, pinned at 89f190c](https://github.com/Aero-by-AI/live-weights/tree/89f190c0d1f333407248c0564ff1d66459a53037) · [Discussion](https://www.reddit.com/r/LocalLLaMA/comments/1yttdnd/aerobyailiveweights_live_weight_editor_for_a/). AGPL-3.0 project; the bundled engine patches have separate MIT notices. The result is a shorter experiment loop on one loaded model, not evidence of recursive self-improvement. No edit has passed the project's sealed test, and the published Qwen4 self-selected edit was never submitted to it.
+
+## What exists
+
+| Capability | Demonstration | Boundary |
+| --- | --- | --- |
+| Runtime weight editor | Maps loaded GGUF tensors to process-visible device allocations, edits in the tensor's storage format and can restore original bytes from the checkpoint. The authors report access to 412 of 882 tensors on Qwen4-35B-A3B Q8_0 with Gufo 0.42, on one Strix Halo 8050S UMA system with Linux HIP. | Root process-memory access is part of this implementation. The basic llama-server route is less tested. An edit to a live allocation is neither a permanent file patch nor proof that switching across active requests is safe. |
+| Observability | Pulse scans layer bands against a known answer and control directions; layer tracing observes activations and route choices. Tracing on the documented full Gufo/Qwen4 setup can replay computation. The separately patched debugger can stop, inspect/change activation state, step and resume without recomputing that held pass. | The real-engine debugger parity check used a four-layer fixture without MTP, not the full model. Crash recovery and some comparison/breakpoint affordances were tested only on a simulator. Activations, router traffic, packed weights and persistent patch recipes are different artifacts. |
+| Agent proposal and acceptance | The authors gave rules, constrained measurement actions and a script that records attempts. The project also provides a sandbox and code-controlled grading, with no write access through its outside-sandbox MCP interface. | The scripted Qwen4 run is not a validation of all sandbox features. The source says the formal sandbox, validation, persistence and partial loading paths were measured on Qwen3.8-Flash-Next, not the Qwen4 setup. The published cleaned runner was checked against a simulator, not independently replayed on the live model. |
+
+[Engine debugger test record](https://github.com/Aero-by-AI/live-weights/tree/89f190c0d1f333407248c0564ff1d66459a53037/engine/gufo-debugger) · [Self-edit attempts, controls and logs](https://github.com/Aero-by-AI/live-weights/tree/89f190c0d1f333407248c0564ff1d66459a53037/examples/self-edit).
+
+## What the self-selected edit showed
+
+The agent selected a direction and layer band for a question where an existing fact was not disclosed in one mode. The authors report 26 of 40 available actions in about 25 minutes. An earlier attempt was rejected because random directions matched its apparent gain. In the surviving exploratory example, the edited model produced a numerical answer on **6/12** paraphrases, compared with **0/12** for base, **2/120** with unrelated real directions, and **3/60** with random directions. These are answers containing a number, not accuracy of the number. Thinking-on base already answered all 12; the result does not establish acquisition of factual knowledge.
+
+The original and edited model each scored **130/134** on the selected hardest MATH-500 subset with thinking on. That controlled check is not a tight regression bound and does not cover thinking-off behavior. Mean reported top-token KL on unrelated text was about 0.0105 for the edit; broader related-topic testing found added factual errors and some worse answers. The study mixes pre-registered and post-hoc checks and does not test extended conversations. The source provides exploratory evidence of behavioral steering, not independently reproduced capability gain. [Author follow-up, predicates and denominators](https://github.com/Aero-by-AI/live-weights/blob/89f190c0d1f333407248c0564ff1d66459a53037/findings/04-self-edit-controls.md).
+
+## Companion tools
+
+| Repository | Role and scope |
+| --- | --- |
+| [weight-shapes](https://github.com/Aero-by-AI/weight-shapes) and [model-inspection](https://github.com/Aero-by-AI/model-inspection) | Weight visualization and offline GGUF inspection/comparison, including tokenizer, metadata and tensor differences. Useful before any live write; neither is a causal explanation. |
+| [moe-scanner](https://github.com/Aero-by-AI/moe-scanner) | Offline expert inspection without running the model. Separate tensor statistics from evidence that changing an expert causes a task-level effect. |
+| [weight-edits](https://github.com/Aero-by-AI/weight-edits) | NumPy low-rank edit recipes bound to an original tensor fingerprint. Portable as artifacts across compatible readers, not across arbitrary checkpoints. The project's own Q8_0/Q5_1/Q4_K study reports format-dependent survival of one edit, not generic transfer. |
+| [model-debugger](https://github.com/Aero-by-AI/model-debugger) and [partial-load](https://github.com/Aero-by-AI/partial-load) | Standalone debugger and partial-residency work with mock engines. Mock behavior is useful for control-plane development, not proof of full-model or discrete-GPU compatibility. |
+
+## Reusable pattern for weight-space autoresearch
+
+1. **Separate propose, mutate and accept.** Let the agent propose a bounded edit and forecast target and collateral effects. Give a separate executor only the allowed tensor ranges on a disposable replica; keep acceptance data and scoring outside the proposal process. Bind receipts to base, runtime, edit, decoding settings and readback.
+2. **Treat rollback as a tested outcome.** The authors' [amdgpu incident report](https://github.com/Aero-by-AI/live-weights/blob/89f190c0d1f333407248c0564ff1d66459a53037/findings/03-vram-write-spill.md) records neighboring-tensor corruption that initially escaped the editor's changed-tensor list; restoring its known edits did not repair it. Compare expected versus realized quantized changes; test neighboring allocations, readback, interruption and restoration. On inconsistency discard the process and reload from an immutable artifact. Rebuild or reject stale cache and recurrent state after changing a model generation.
+3. **Use meaningful negative controls.** Include no-op, norm- and scope-matched random edits, and semantically unrelated real directions. Demand a small effect that survives nearby strengths and held-out paraphrases, precision changes and unrelated workload slices. Score actual correctness separately from target-token likelihood, refusal rate or style. Only retain cumulative gains that survive locked regression tests across versions; no such loop has been demonstrated here.
+
+## Radiance and RDNA4
+
+The demonstrated platform is **Strix Halo UMA with Gufo**, not a discrete R9700. Radiance's native packed .rad layouts, tensor ownership, quantization metadata, graph dependencies, cache state and TP sharding are not established as compatible with this editor. Prefer a proposed engine-native, authenticated experiment interface over external privileged writes: quiesce a disposable worker, bind a candidate to immutable tensor/model identity, apply with verified format-aware semantics, invalidate state, compare outputs and roll back independently. Start with offline and mock checks before a real GPU experiment. No functional Radiance port, long-context regression receipt or independent RDNA4 validation was identified. Nothing was installed or run for this entry.
+
+Related: [Dual-RTN and native quantized deltas](dual-rtn-unbound.md), [Uni-Merge and same-base composition](uni-merge.md), [Adversarial Engineering](adversarial-engineering.md), [Model Specializer](model-specializer.md), and [autoresearch experiment methodology](mesm-tts-hill-climbing.md). Live in-memory editing differs from permanent merging, activation steering and post-training.

@@ -44,5 +44,6 @@
   "investigations/high-loss-exemplars.md": "training-03",
   "investigations/warpgrid.md": "runtimes-12",
   "investigations/uni-merge.md": "weight-space-programming",
-  "investigations/zllm.md": "runtimes-08"
+  "investigations/zllm.md": "runtimes-08",
+  "investigations/live-weights.md": "weight-space-programming"
 }

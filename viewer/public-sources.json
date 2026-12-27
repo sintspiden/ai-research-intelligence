@@ -11,13 +11,13 @@
   "database/capabilities.json": "f6faaa0a860ecbc04c759620a9043896b764c1ce2ee0a7f681c767931ade21af",
   "database/schema.json": "c6d0fccf2c6cdc7c2180f71e92aca4b49c602d69bba6705be54d683a01f166ca",
   "database/events.json": "0f420e52954e20a8d3a1a10b3fab74a98486ac62afa20ec505ba0b995e27b708",
-  "database/sources.json": "42d25932acdc27501575060b415154c9e6c0cfa87ad7081571d29970a019a1dc",
+  "database/sources.json": "d26493bea874c57ef24fb407f5b4f546749ce2ae1bda9c6c3fefb24854bc4cd1",
   "database/assessments.json": "82c570aed23dac92009fbf9fcbc484321084153f08ce38cd598d613be2ffbb60",
-  "database/lanes.json": "4c1d9c6a577d492cf8f2bc1d1f66d2b70e6d8ee81a6769661318402965b723f1",
+  "database/lanes.json": "5cffb4792e485dd440e77f4b4472bcb83013852f982dd28fb5ade767c4568c26",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "33b7c9df5ad3cb87dadfe0af31bd40547481b6672875d7c2f03062b0f92296cb",
-  "database/landscapes.json": "04f88de62662fe0fd65601ef52dec07bca5fb3fdf6c624c147722ac48cd6620b",
+  "database/landscapes.json": "4b003022443b2ee5404fbba59d8a1a09f3647a2fe00338fce5f4cd7f4c87e9d0",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -84,5 +84,6 @@
   "investigations/high-loss-exemplars.md": "5a89a75ce0814a346e8814e2ec43b43285b1cdf0105b59acaec339d672fe3423",
   "investigations/warpgrid.md": "15434bf002e69cb8c4d9619e3701bf0916267b36927385f6667b8b6011f80acb",
   "investigations/uni-merge.md": "c044892b0d1e4ec183faa017aa6be016cd766f05476d2146bca00008902d055d",
-  "investigations/zllm.md": "6b28ec8b33387a59c63086c0f4ea117b6a047ddd0c1fa1b8797763213722042c"
+  "investigations/zllm.md": "6b28ec8b33387a59c63086c0f4ea117b6a047ddd0c1fa1b8797763213722042c",
+  "investigations/live-weights.md": "7d8a39acc0e413a7e6bdc6e81dbbc3f437f9575951cd0d3b406acb850943d55f"
 }
