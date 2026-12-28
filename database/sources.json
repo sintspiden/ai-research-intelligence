@@ -1005,5 +1005,10 @@
     "id": "lmcache-storage-study",
     "title": "SK hynix LMCache storage-tier evaluation",
     "url": "https://github.com/skhynix/LMCache/wiki/Storage-as-a-Performance-Tier-for-LLM-Serving"
+  },
+  {
+    "id": "gpu-lab-source",
+    "title": "GPU Lab: pinned toolkit and author R9700 benchmark evidence",
+    "url": "https://github.com/Dyluhn/gpu-lab/tree/fdca710d217bb72b970d41c1906a7b333d4a37f1"
   }
 ]

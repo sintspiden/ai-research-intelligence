@@ -1029,7 +1029,7 @@
     "schema_version": 1,
     "lane_id": "autoresearch",
     "title": "Autoresearch",
-    "reviewed_on": "2026-12-22",
+    "reviewed_on": "2026-12-28",
     "summary": "Start with a greedy baseline when a cheap, repeatable metric gives clear feedback. In FML-bench, greedy search nearly matched the strongest tree-search agent; widening exploration after a plateau did best among seven strategies. Fork-and-Flush separately found that fixed-budget branches and fresh chats improved normalized scores on its 13-task suite. These are different experiments. For a C# build-time trial, the practical inference is to preserve correctness checks, freeze the scorer, and rerun the winner on a separately held-out build before adopting it.",
     "tools": [
       {
@@ -1181,6 +1181,16 @@
         "scope": "Author measurements and a short artifact self-check. The release documents human steering and selection but leaves the full search and rejected trials unavailable for replay.",
         "source": "https://sintspiden.github.io/ai-research-intelligence/#doc-aW52ZXN0aWdhdGlvbnMvbWVzbS10dHMtaGlsbC1jbGltYmluZy5tZA",
         "reviewed_on": "2026-12-22"
+      },
+      {
+        "id": "gpu-lab-source",
+        "name": "GPU Lab",
+        "url": "https://github.com/Dyluhn/gpu-lab",
+        "source": "https://github.com/Dyluhn/gpu-lab/tree/fdca710d217bb72b970d41c1906a7b333d4a37f1",
+        "kind": "workflow",
+        "purpose": "Calibrates device rates, ranks traces, compares kernels and gates workload regressions.",
+        "scope": "Physical R9700 evidence; CUDA and Level Zero experimental. Lean checks decision arithmetic only.",
+        "reviewed_on": "2026-12-28"
       }
     ],
     "milestones": [
@@ -4836,6 +4846,38 @@
         "kind": "published-experiment",
         "tools": [
           "tierstream-source"
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "runtimes-03",
+    "title": "GPU kernels and architecture-specific optimizations",
+    "summary": "Separate device-level kernel improvements from matched serving gains. Check numerical behavior independently of timing.",
+    "reviewed_on": "2026-12-28",
+    "tools": [
+      {
+        "id": "gpu-lab-source",
+        "name": "GPU Lab",
+        "url": "https://github.com/Dyluhn/gpu-lab",
+        "source": "https://github.com/Dyluhn/gpu-lab/tree/fdca710d217bb72b970d41c1906a7b333d4a37f1",
+        "kind": "workflow",
+        "purpose": "Calibrates device rates, ranks traces, compares kernels and gates workload regressions.",
+        "scope": "Physical R9700 evidence; CUDA and Level Zero experimental. Lean checks decision arithmetic only.",
+        "reviewed_on": "2026-12-28"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "gpu-lab-r9700-public",
+        "date": "2026-12-27",
+        "title": "GPU Lab publishes calibrated kernel feedback and R9700 results",
+        "source": "https://github.com/Dyluhn/gpu-lab/tree/fdca710d217bb72b970d41c1906a7b333d4a37f1",
+        "change": "All 42 changed GEMM shapes improved in author tests, with a 12.6% median reduction. The paired engine test showed a smaller TTFT improvement.",
+        "kind": "published-experiment",
+        "tools": [
+          "gpu-lab-source"
         ]
       }
     ]

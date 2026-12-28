@@ -57,10 +57,12 @@
     "related_lanes": [],
     "question": "Can a controlled evaluation profile the operator before and after dispatch on the same GPU architecture?",
     "promotion": "Profile the operator before and after dispatch on the same GPU architecture.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-28",
+    "state": "GPU Lab provides calibrated kernel comparisons and workload regression checks. Its Lean replay checks decision arithmetic, not kernel correctness.",
+    "sources": [
+      "gpu-lab-source"
+    ],
     "history": []
   },
   {
@@ -3414,8 +3416,8 @@
     "question": "How does experiment search perform under matched budgets?",
     "promotion": "Confirm the selected result with independent held-out evaluation.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "Start with a greedy baseline when a cheap, repeatable metric gives clear feedback. In FML-bench, greedy search nearly matched the strongest tree-search agent; widening exploration after a plateau did best among seven strategies. Fork-and-Flush separately found that fixed-budget branches and fresh chats improved normalized scores on its 13-task suite. These are different experiments. For a C# build-time trial, the practical inference is to preserve correctness checks, freeze the scorer, and rerun the winner on a separately held-out build before adopting it.",
+    "assessed": "2026-12-28",
+    "state": "Start with a greedy baseline when a cheap, repeatable metric gives clear feedback. In FML-bench, greedy search nearly matched the strongest tree-search agent; widening exploration after a plateau did best among seven strategies. Fork-and-Flush separately found that fixed-budget branches and fresh chats improved normalized scores on its 13-task suite. These are different experiments. For a C# build-time trial, the practical inference is to preserve correctness checks, freeze the scorer, and rerun the winner on a separately held-out build before adopting it. GPU Lab provides calibrated kernel comparisons and workload regression checks. Its Lean replay checks decision arithmetic, not kernel correctness.",
     "sources": [
       "fork-flush",
       "shopify-autoresearch",
@@ -3423,7 +3425,8 @@
       "auto-case-liquid",
       "auto-case-scroll",
       "auto-case-eigh",
-      "fml-bench-study"
+      "fml-bench-study",
+      "gpu-lab-source"
     ],
     "history": [],
     "facets": [

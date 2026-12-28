@@ -11,13 +11,13 @@
   "database/capabilities.json": "f6faaa0a860ecbc04c759620a9043896b764c1ce2ee0a7f681c767931ade21af",
   "database/schema.json": "c6d0fccf2c6cdc7c2180f71e92aca4b49c602d69bba6705be54d683a01f166ca",
   "database/events.json": "0f420e52954e20a8d3a1a10b3fab74a98486ac62afa20ec505ba0b995e27b708",
-  "database/sources.json": "31df348a2a195e9d35775c3312dbedd162af00a30d5371ad9d96af97cde7244f",
+  "database/sources.json": "8af8d51dd0c1155c648898414b0cd0964d95a8c22cc7e6e25a676479760c3aef",
   "database/assessments.json": "82c570aed23dac92009fbf9fcbc484321084153f08ce38cd598d613be2ffbb60",
-  "database/lanes.json": "4de4ea83829e9630b19ae0b09161e3a192ab447742d147aa22615778da887a20",
+  "database/lanes.json": "35f8c4a8e9c0fa9f87778e3c7f6b83ac6c06b133ae554023cd14cfa3a3492a4c",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "84613274d6555af869b652bccd6b232ef15dbe414d249a0176c44a240ee11006",
-  "database/landscapes.json": "f3acbd15f4d5e831e5d48f9e23dfafe024b1fef3b833b386ccc22bf66a1de086",
+  "database/landscapes.json": "08ee917888b1b9d4a9abea5723dcb12826239f313e93990fd9e53c5ba151a440",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -54,7 +54,7 @@
   "investigations/lampas.md": "924e1035d1933e9d1d3bf5157bd702434c1b3e94388df177a5930bffb6264d84",
   "investigations/smolswarm.md": "6650ff0a3ed37557f2824a4e0c676bc2446a35227c7681060603c13946304c57",
   "briefings/daily/2026-12-18.md": "2da236dc12bae4942773e4ae5c7854e3db46d0884ac14cbe32d0db103b138e18",
-  "investigations/adversarial-engineering.md": "f8dadbfcbda1dd3a64ec9afba027c827c751d9ac04dbbddf8039ec0700887861",
+  "investigations/adversarial-engineering.md": "3b9dab9ff4d47ac2851a319dc6af37ce60198e465a38ed76aff466a6c2bfa367",
   "investigations/assets/adversarial-engineering/cycle.jpg": "6b44a2b642a36eab6534c06801f52cf5c484f1c6dc5652f9c4b7b39b0ccccdab",
   "investigations/assets/adversarial-engineering/foundations.jpg": "cbccd20afdfc02ee8b0b0773141b65dbb3dd8672e50ead648d8871b8f6f57820",
   "investigations/assets/adversarial-engineering/knowledge.jpg": "2fc5e112b7661de23d95042ecc09a3b8ac143790ae6e862002b3c14a533d7bdb",
@@ -89,5 +89,6 @@
   "investigations/basalt-deepseek-flash.md": "74f27b637733e455752597e1f542b9f6d935f23961de28a850f9f6c632355ddb",
   "investigations/ssd-native-inference.md": "5b79c3a53c2a79b4f77e7cb24ec558fc63cf8981333cf85a41abc0e54674d6c6",
   "briefings/daily/2026-12-28.md": "a7385bc533f786909c5be8f85be999eabe9c4168e0eb36d996c265514fa7c8c9",
-  "briefings/weekly/2026-12-27.md": "7cb8e88f8470a975d0c38181f6d4269527ec4596b6fbaaeedc12d28c6ddf17bb"
+  "briefings/weekly/2026-12-27.md": "7cb8e88f8470a975d0c38181f6d4269527ec4596b6fbaaeedc12d28c6ddf17bb",
+  "investigations/gpu-lab.md": "455c4051a6114e7d6b755a04fd18a8a440d0ccc6e4424865c96762b39446171b"
 }
