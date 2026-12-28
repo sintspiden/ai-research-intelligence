@@ -2636,5 +2636,21 @@
       "runtimes-15"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2609-37829",
+    "date": "2026-09-29",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2609.37829",
+    "title": "DIET: Deletion-response Expert Trimming for Video Diffusion Transformers",
+    "url": "https://arxiv.org/abs/2609.37829",
+    "summary": "Replays layer-local expert deletions and routing redistribution from cached outputs. At 50% retention, LingBot-Video shrank from 57 GB to 30 GB without fine-tuning; held-out VBench alone did not establish a quality improvement.",
+    "lanes": [
+      "runtimes-06",
+      "video-10",
+      "video-11"
+    ],
+    "kind": "preprint"
   }
 ]

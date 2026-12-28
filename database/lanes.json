@@ -128,10 +128,12 @@
     "question": "Can a controlled evaluation measure held-out divergence and task success at equal artifact size?",
     "promotion": "Measure held-out divergence and task success at equal artifact size.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-22",
-    "state": "Draw Things measured how a fixed byte budget can be allocated across layers, then compared Qwen4 presets with the original model. Teacher divergence favored different checkpoints on conversations and prose. The published comparison used different auxiliary table sizes and leaves held-out coding quality at equal total size unresolved.",
+    "assessed": "2026-12-29",
+    "state": "Draw Things measured how a fixed byte budget can be allocated across layers, then compared Qwen4 presets with the original model. Teacher divergence favored different checkpoints on conversations and prose. The published comparison used different auxiliary table sizes and leaves held-out coding quality at equal total size unresolved. DIET cut LingBot-Video BF16 checkpoint size from 57 GB to 30 GB at half expert retention; active experts and FLOPs were unchanged. The single-card result uses 48 GB, not 32 GiB. MAGI-2 transfer is untested.",
     "sources": [
-      "draw-things-llm-quantization"
+      "draw-things-llm-quantization",
+      "diet-video",
+      "diet-video-code"
     ],
     "history": []
   },
@@ -2684,11 +2686,13 @@
     "question": "Can a controlled evaluation measure time to an acceptable clip at matched quality and duration?",
     "promotion": "Measure time to an acceptable clip at matched quality and duration.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-21",
-    "state": "The distilled workflow shortens the sampling path; usable-clip latency at matched quality remains open.",
+    "assessed": "2026-12-29",
+    "state": "The distilled workflow shortens the sampling path; usable-clip latency at matched quality remains open. DIET cut LingBot-Video BF16 checkpoint size from 57 GB to 30 GB at half expert retention; active experts and FLOPs were unchanged. The single-card result uses 48 GB, not 32 GiB. MAGI-2 transfer is untested.",
     "sources": [
       "ltx25",
-      "nvai-tela-h3-5060ti"
+      "nvai-tela-h3-5060ti",
+      "diet-video",
+      "diet-video-code"
     ],
     "history": [
       "ltx-multi",
@@ -2708,10 +2712,12 @@
     "question": "Can a controlled evaluation log cold and warm peak memory plus host transfers for the entire clip workflow?",
     "promotion": "Log cold and warm peak memory plus host transfers for the entire clip workflow.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "Windows H3 BF16 validation uses staged offload and cache reuse. Linux transfer and memory peaks remain unverified.",
+    "assessed": "2026-12-29",
+    "state": "Windows H3 BF16 validation uses staged offload and cache reuse. Linux transfer and memory peaks remain unverified. DIET cut LingBot-Video BF16 checkpoint size from 57 GB to 30 GB at half expert retention; active experts and FLOPs were unchanged. The single-card result uses 48 GB, not 32 GiB. MAGI-2 transfer is untested.",
     "sources": [
-      "h3-fit"
+      "h3-fit",
+      "diet-video",
+      "diet-video-code"
     ],
     "history": []
   },

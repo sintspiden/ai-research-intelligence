@@ -4752,7 +4752,7 @@
     "schema_version": 1,
     "lane_id": "runtimes-06",
     "title": "Quantization methods and quality-to-size improvements",
-    "reviewed_on": "2026-12-23",
+    "reviewed_on": "2026-12-29",
     "summary": "These tools cover weight encoding, runtime decoding and application-level evaluation. A format payload excludes scales and auxiliary tables. The useful comparison is held-out task behavior at a complete storage and memory budget.",
     "tools": [
       {
@@ -4794,6 +4794,16 @@
         "purpose": "Encodes rotated, mixed-width MoE weights; released v2 checkpoints and engine-specific code can be inspected separately from the v1 standalone converter.",
         "scope": "Publisher quality and serving evidence on distinct NemoChonk variants; no verified native v2 Radiance or RDNA4 serving path.",
         "reviewed_on": "2026-12-23"
+      },
+      {
+        "id": "diet-video-code",
+        "name": "DIET",
+        "url": "https://github.com/Eric-Zhang007/Video-DiT-MoE-Pruning",
+        "source": "https://github.com/Eric-Zhang007/Video-DiT-MoE-Pruning/tree/e9c60419282f95b03e56a64b9b78bfd9f633366e",
+        "kind": "research-method",
+        "purpose": "Replays routing after expert removal, then selects and slices a compact expert bank.",
+        "scope": "LingBot-Video 30B-A3B only; no MAGI-2 or ROCm result.",
+        "reviewed_on": "2026-12-29"
       }
     ],
     "milestones": []
@@ -4881,5 +4891,57 @@
         ]
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "video-11",
+    "title": "Memory-efficient video generation",
+    "summary": "Separate checkpoint compression from active compute and peak runtime memory.",
+    "reviewed_on": "2026-12-29",
+    "tools": [
+      {
+        "id": "diet-video-code",
+        "name": "DIET",
+        "url": "https://github.com/Eric-Zhang007/Video-DiT-MoE-Pruning",
+        "source": "https://github.com/Eric-Zhang007/Video-DiT-MoE-Pruning/tree/e9c60419282f95b03e56a64b9b78bfd9f633366e",
+        "kind": "research-method",
+        "purpose": "Replays routing after expert removal, then selects and slices a compact expert bank.",
+        "scope": "LingBot-Video 30B-A3B only; no MAGI-2 or ROCm result.",
+        "reviewed_on": "2026-12-29"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "diet-lingbot-50",
+        "date": "2026-09-29",
+        "title": "DIET shows half-expert LingBot-Video checkpoint compaction",
+        "source": "https://arxiv.org/abs/2609.37829",
+        "change": "57 to 30 GB BF16; one 48 GB replica at the tested 240p workload, with no reduction in active expert count.",
+        "kind": "published-experiment",
+        "tools": [
+          "diet-video-code"
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "video-10",
+    "title": "Inference acceleration",
+    "summary": "Separate checkpoint compression from active compute and peak runtime memory.",
+    "reviewed_on": "2026-12-29",
+    "tools": [
+      {
+        "id": "diet-video-code",
+        "name": "DIET",
+        "url": "https://github.com/Eric-Zhang007/Video-DiT-MoE-Pruning",
+        "source": "https://github.com/Eric-Zhang007/Video-DiT-MoE-Pruning/tree/e9c60419282f95b03e56a64b9b78bfd9f633366e",
+        "kind": "research-method",
+        "purpose": "Replays routing after expert removal, then selects and slices a compact expert bank.",
+        "scope": "LingBot-Video 30B-A3B only; no MAGI-2 or ROCm result.",
+        "reviewed_on": "2026-12-29"
+      }
+    ],
+    "milestones": []
   }
 ]

@@ -1010,5 +1010,15 @@
     "id": "gpu-lab-source",
     "title": "GPU Lab: pinned toolkit and author R9700 benchmark evidence",
     "url": "https://github.com/Dyluhn/gpu-lab/tree/fdca710d217bb72b970d41c1906a7b333d4a37f1"
+  },
+  {
+    "id": "diet-video",
+    "title": "DIET video expert pruning: paper and VBench evidence",
+    "url": "https://arxiv.org/abs/2609.37829"
+  },
+  {
+    "id": "diet-video-code",
+    "title": "DIET: pinned LingBot pruning implementation and artifacts",
+    "url": "https://github.com/Eric-Zhang007/Video-DiT-MoE-Pruning/tree/e9c60419282f95b03e56a64b9b78bfd9f633366e"
   }
 ]
