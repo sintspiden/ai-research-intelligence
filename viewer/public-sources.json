@@ -17,7 +17,7 @@
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "99e9e1ac18d53998d0b17c4a4616849fd5c32e96eeb068350d072dbe0e5ab0a4",
-  "database/landscapes.json": "372500284f85f280c088a3230bffe45a02d3358664851f28fc5150c316e1a658",
+  "database/landscapes.json": "5cc69d5cb51811ef73d5a0758fd44ea1b4dff447589669d65e8b2de80fd695e3",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -91,5 +91,6 @@
   "briefings/daily/2026-12-28.md": "a7385bc533f786909c5be8f85be999eabe9c4168e0eb36d996c265514fa7c8c9",
   "briefings/weekly/2026-12-27.md": "7cb8e88f8470a975d0c38181f6d4269527ec4596b6fbaaeedc12d28c6ddf17bb",
   "investigations/gpu-lab.md": "455c4051a6114e7d6b755a04fd18a8a440d0ccc6e4424865c96762b39446171b",
-  "investigations/diet-video-expert-pruning.md": "054ae03eb5895d9d43280fde1347bb3247684c995818c2455dab4cf0e8209568"
+  "investigations/diet-video-expert-pruning.md": "054ae03eb5895d9d43280fde1347bb3247684c995818c2455dab4cf0e8209568",
+  "briefings/daily/2026-12-29.md": "cff2ad14506b4014520dd1b2f888fad16addefbeae86f2882f059615393e87a4"
 }

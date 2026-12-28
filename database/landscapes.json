@@ -4908,6 +4908,16 @@
         "purpose": "Replays routing after expert removal, then selects and slices a compact expert bank.",
         "scope": "LingBot-Video 30B-A3B only; no MAGI-2 or ROCm result.",
         "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "vllm-omni-magi2",
+        "name": "vLLM-Omni distributed layerwise offload for MAGI-2",
+        "kind": "runtime",
+        "url": "https://github.com/vllm-project/vllm-omni",
+        "purpose": "Prefetches weights for nonresident layers from host memory while resident layers execute.",
+        "scope": "Four-B300 trace: 28 of 40 layers resident, 71.61 GiB copied per GPU per denoising step. A separate development-weight prompt study on eight RTX PRO 6000 Server Edition GPUs used NVFP4 experts and eight resident layers to compare approximate and dense attention. The single-5090 measurement times one attention operator.",
+        "source": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+        "reviewed_on": "2026-12-29"
       }
     ],
     "milestones": [
@@ -4939,6 +4949,16 @@
         "kind": "research-method",
         "purpose": "Replays routing after expert removal, then selects and slices a compact expert bank.",
         "scope": "LingBot-Video 30B-A3B only; no MAGI-2 or ROCm result.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "sglang-magi2",
+        "name": "SGLang Diffusion for MAGI-2",
+        "kind": "runtime",
+        "url": "https://github.com/sgl-project/sglang",
+        "purpose": "Serves the released MAGI-2 weights for joint text-to-video-and-audio generation.",
+        "scope": "Integration-team warm 10 s, 720p, 250-frame, 16-step benchmark through decoding. Balanced FP8 took 137.0 s on four MI355Xs (193.3 GiB/GPU) and 68.5 s on eight. Fast MXFP4 took 56.6 s on eight; the authors favor Balanced for speech. Cold load and muxing are excluded.",
+        "source": "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support",
         "reviewed_on": "2026-12-29"
       }
     ],
