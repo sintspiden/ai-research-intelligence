@@ -1120,5 +1120,10 @@
     "id": "basalt-modelfile-spec",
     "title": "Basalt BASALTMF section specification",
     "url": "https://github.com/jesdga95/basalt/blob/f3f0a0d9d9c66c4a6e4624ee295224ef11b15c42/docs/model-file.md"
+  },
+  {
+    "id": "strata-0245-r9700-qwen4",
+    "title": "Strata 0.2.45 release benchmark against 0.2.44 on R9700 (release revision 233fe3b)",
+    "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.45"
   }
 ]

@@ -451,11 +451,12 @@
     "question": "Can a controlled evaluation require identified hardware, runtime revision, actual workload and a reproducible timing scope?",
     "promotion": "Require identified hardware, runtime revision, actual workload and a reproducible timing scope.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "A single-card tester reports nominal long-context timings; WumboLabs supplies a separate 239-token Vulkan control.",
+    "assessed": "2026-12-30",
+    "state": "A single-card tester reports nominal long-context timings; WumboLabs supplies a separate 239-token Vulkan control. Strata’s release comparison on one 32 GB R9700 with 128 GB host RAM and Qwen4-35B-A3B UD-Q4_K_XL shows why prompt and generation rates need separate reporting. From 0.2.44 to 0.2.45, the 8K plain run rose from 7,310 to 7,792 prompt tokens/s and from 121 to 188 generated tokens/s. At 32K, prompt speed rose from 8,162 to 8,422 while generation fell from 152 to 141. The release gives no matched 256K Q8 coding outcome for this comparison.",
     "sources": [
       "egpu",
-      "wumbo"
+      "wumbo",
+      "strata-0245-r9700-qwen4"
     ],
     "history": [
       "radiance-long",
