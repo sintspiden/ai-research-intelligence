@@ -4813,7 +4813,7 @@
     "lane_id": "runtimes-14",
     "title": "CPU, iGPU, RAM and NVMe offloading",
     "summary": "Keep routed expert delivery, token-indexed tables and KV snapshots distinct. Compare actual critical-path bytes and latency, not aggregate SSD specifications.",
-    "reviewed_on": "2026-12-28",
+    "reviewed_on": "2026-12-29",
     "tools": [
       {
         "id": "tierstream-source",
@@ -4844,6 +4844,26 @@
         "purpose": "Runs large MoEs with demand and predicted reads from SSD.",
         "scope": "Published short-prompt DSpark results do not establish long-context quality or RDNA4 throughput.",
         "reviewed_on": "2026-12-28"
+      },
+      {
+        "id": "fastflowlm",
+        "name": "FastFlowLM",
+        "kind": "runtime",
+        "url": "https://github.com/ROCm/FastFlowLM",
+        "source": "https://github.com/ROCm/FastFlowLM/tree/31faed33bf44c175aad2752a508a7d584bdd0123",
+        "purpose": "Run routed expert projections on CPU from memory-mapped IQ weights while keeping dense and shared projections on XDNA 2.",
+        "scope": "MIT engine and dev kit. LowMem+DFlash 2 batches one sequence on Ryzen AI; discrete ROCm/CUDA and cross-session compute reuse are not demonstrated.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "qwen4-lowmem-npu2",
+        "name": "Qwen4-35B-A3B LowMem NPU2",
+        "kind": "packaging",
+        "url": "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2",
+        "source": "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2/tree/c0587b45f7d53883b95a08344136d26b0825946e",
+        "purpose": "Package the Qwen4 target with mixed-bit expert tensors, a separately mapped Q8_0 Engram table and accelerator-ready dense weights.",
+        "scope": "Apache 2.0 package, 38.4 GB download and 4.0 GB pinned on NPU. CPU AVX-512 VNNI and compatible XDNA 2 are required; the 4 GB figure is not total RAM.",
+        "reviewed_on": "2026-12-29"
       }
     ],
     "milestones": [
@@ -4856,6 +4876,30 @@
         "kind": "published-experiment",
         "tools": [
           "tierstream-source"
+        ]
+      },
+      {
+        "id": "fastflowlm-v1016-lowmem",
+        "date": "2026-12-12",
+        "title": "FastFlowLM v1.0.16 adds CPU-routed Qwen4 LowMem",
+        "source": "https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.16",
+        "change": "Compress and map routed expert weights for host VNNI arithmetic, reducing pinned NPU memory from about 22 GB to 4 GB with slower prefill.",
+        "kind": "release",
+        "tools": [
+          "fastflowlm",
+          "qwen4-lowmem-npu2"
+        ]
+      },
+      {
+        "id": "fastflowlm-v1018-lowmem-dflash",
+        "date": "2026-12-29",
+        "title": "LowMem verification batches CPU experts across DFlash 2 positions",
+        "source": "https://fastflowlm.com/docs/benchmarks/qwen4_results/",
+        "change": "Publisher reports 12.6 to 28.9 tok/s on six non-thinking prompts on a 32 GB HX 370; creative prose is flat. Reuse applies to one verified sequence, not concurrent sessions.",
+        "kind": "published-experiment",
+        "tools": [
+          "fastflowlm",
+          "qwen4-lowmem-npu2"
         ]
       }
     ]

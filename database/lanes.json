@@ -307,17 +307,26 @@
     "related_capabilities": [
       "inference"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "runtimes-05",
+      "runtimes-11",
+      "runtimes-12",
+      "runtimes-13",
+      "runtimes-16"
+    ],
     "question": "Can a controlled evaluation measure cold page faults and warm transfers with each offload tier isolated?",
     "promotion": "Measure cold page faults and warm transfers with each offload tier isolated.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-28",
-    "state": "ExTV moves early-layer routed experts off NVMe and a slow helper link. Its RTX 5090 and 4070 Ti SUPER test reports 160 to 26 GiB SSD traffic on a 103K prompt; transfer to other hardware is unverified. Tierstream demonstrates selective second-drive copies improving author prefill on RTX PRO 6000, with smaller gains at longer prompts. No same-topology consumer RAID comparison establishes an upgrade.",
+    "assessed": "2026-12-29",
+    "state": "ExTV moves early-layer routed experts off NVMe and a slow helper link. Its RTX 5090 and 4070 Ti SUPER test reports 160 to 26 GiB SSD traffic on a 103K prompt; transfer to other hardware is unverified. Tierstream demonstrates selective second-drive copies improving author prefill on RTX PRO 6000, with smaller gains at longer prompts. No same-topology consumer RAID comparison establishes an upgrade. AMD FastFlowLM moves packed Qwen4 routed experts to CPU page-cache-backed storage, cutting NPU-pinned memory from 22.2 to 4.0 GB while slowing prefill and increasing first-token KL in the cited comparison. DFlash 2 groups expert work across verification positions; mixed-discrete-GPU and cross-session gains remain unverified.",
     "sources": [
       "basalt-deepseek-flash-source",
       "tierstream-source",
       "ssd-llama-v1",
-      "magnitude-storage-bench"
+      "magnitude-storage-bench",
+      "fastflowlm-source",
+      "fastflowlm-qwen4-lowmem",
+      "fastflowlm-qwen4-bench"
     ],
     "history": []
   },

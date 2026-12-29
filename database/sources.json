@@ -1020,5 +1020,20 @@
     "id": "diet-video-code",
     "title": "DIET: pinned LingBot pruning implementation and artifacts",
     "url": "https://github.com/Eric-Zhang007/Video-DiT-MoE-Pruning/tree/e9c60419282f95b03e56a64b9b78bfd9f633366e"
+  },
+  {
+    "id": "fastflowlm-source",
+    "title": "FastFlowLM: pinned v1.0.18 engine and kernel dev kit",
+    "url": "https://github.com/ROCm/FastFlowLM/tree/31faed33bf44c175aad2752a508a7d584bdd0123"
+  },
+  {
+    "id": "fastflowlm-qwen4-lowmem",
+    "title": "Qwen4-35B-A3B LowMem: pinned package and model card",
+    "url": "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2/tree/c0587b45f7d53883b95a08344136d26b0825946e"
+  },
+  {
+    "id": "fastflowlm-qwen4-bench",
+    "title": "FastFlowLM: Qwen4 LowMem, cache and DFlash 2 measurements",
+    "url": "https://fastflowlm.com/docs/benchmarks/qwen4_results/"
   }
 ]

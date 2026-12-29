@@ -11,13 +11,13 @@
   "database/capabilities.json": "f6faaa0a860ecbc04c759620a9043896b764c1ce2ee0a7f681c767931ade21af",
   "database/schema.json": "c6d0fccf2c6cdc7c2180f71e92aca4b49c602d69bba6705be54d683a01f166ca",
   "database/events.json": "0f420e52954e20a8d3a1a10b3fab74a98486ac62afa20ec505ba0b995e27b708",
-  "database/sources.json": "195a5efaf8ec1f26820d6d8472b4ef28d5c37a9311d90ca6fe80718b6118fc12",
+  "database/sources.json": "196fa067ead27f5ef11c4cedd94eff7782f0547d64dca42a95e9973eccbf5ce6",
   "database/assessments.json": "82c570aed23dac92009fbf9fcbc484321084153f08ce38cd598d613be2ffbb60",
-  "database/lanes.json": "2c2e5d24643820fff8273f3169b1f6f8597cf04c2e8f652cdc4bd3d1282b21a7",
+  "database/lanes.json": "21bc30f1bed05bb6874efedd71c9734a3b6482e6fd06c9535bf755d95943a8a0",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "99e9e1ac18d53998d0b17c4a4616849fd5c32e96eeb068350d072dbe0e5ab0a4",
-  "database/landscapes.json": "5cc69d5cb51811ef73d5a0758fd44ea1b4dff447589669d65e8b2de80fd695e3",
+  "database/landscapes.json": "483cac0f14d3326f4f3ca80d9f9a8bd04736a88df2d38da74787328c5cee0682",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -92,5 +92,6 @@
   "briefings/weekly/2026-12-27.md": "7cb8e88f8470a975d0c38181f6d4269527ec4596b6fbaaeedc12d28c6ddf17bb",
   "investigations/gpu-lab.md": "455c4051a6114e7d6b755a04fd18a8a440d0ccc6e4424865c96762b39446171b",
   "investigations/diet-video-expert-pruning.md": "054ae03eb5895d9d43280fde1347bb3247684c995818c2455dab4cf0e8209568",
-  "briefings/daily/2026-12-29.md": "cff2ad14506b4014520dd1b2f888fad16addefbeae86f2882f059615393e87a4"
+  "briefings/daily/2026-12-29.md": "cff2ad14506b4014520dd1b2f888fad16addefbeae86f2882f059615393e87a4",
+  "investigations/fastflowlm.md": "ce6a24eb85c22977d42506efd419e43bc3c7313d0974230ee59e0525b3bfc582"
 }
