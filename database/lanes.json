@@ -146,14 +146,20 @@
     "related_capabilities": [
       "inference"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "runtimes-06",
+      "runtimes-12",
+      "runtimes-13"
+    ],
     "question": "Can a controlled evaluation confirm that the packed operator actually dispatches and improves end-to-end decode?",
     "promotion": "Confirm that the packed operator actually dispatches and improves end-to-end decode.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-05",
-    "state": "TensorRT-LLM documents hardware-dependent quantized paths. An available representation alone does not establish kernel dispatch or fidelity.",
+    "assessed": "2026-12-29",
+    "state": "TensorRT-LLM documents hardware-dependent quantized paths. An available representation alone does not establish kernel dispatch or fidelity. EXL3 Turing and Strata forks show device-specific kernels and model paths; neither establishes cross-vendor native execution on the same checkpoint.",
     "sources": [
-      "trt-quant"
+      "trt-quant",
+      "exllamav3-turing",
+      "strata-exl3-native"
     ],
     "history": []
   },
@@ -260,16 +266,24 @@
       "hardware-03",
       "hardware-05",
       "hardware-06",
-      "hardware-07"
+      "hardware-07",
+      "runtimes-07",
+      "runtimes-13",
+      "runtimes-14"
     ],
     "question": "Can a controlled evaluation compare split execution to independent placement with identical workload and transfer traces?",
     "promotion": "Compare split execution to independent placement with identical workload and transfer traces.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-06",
-    "state": "Start with independent placement: keep the latency-sensitive model on one supported device and route a separate workload to another. This avoids moving intermediate activations between vendors. For a model that exceeds one card’s memory, layer splitting is a capacity candidate. The sources reviewed do not demonstrate a stable AMD–NVIDIA split at occupied 256k context or a decode advantage over one card. On a PCIe Gen3 ×4 path, compare the same model, quantization and actual prompt length. Record cold prefill, single-stream decode, host transfers per generated token, memory peaks and correctness separately from aggregate throughput.",
+    "assessed": "2026-12-29",
+    "state": "Patched Strata and Seabraid show same-host AMD/NVIDIA expert or layer execution over host staging. The RTX 5060 Ti / RX 9060 XT helper improves a storage-spilling solo baseline; Warpgrid shows functioning cross-vendor RPC as well as an expensive timeout-heavy failure mode. No source establishes faster native CUDA/HIP TP on the R9700/5060 Ti or matched occupied 256K correctness. Start with static expert placement and prove device participation.",
     "sources": [
       "p2p",
-      "multi-gpu"
+      "multi-gpu",
+      "seabraid",
+      "strata-cuda-hip-expert-helper",
+      "strata-mixedgpu",
+      "warpgrid-expert-pool-262",
+      "warpgrid-expert-pool-270"
     ],
     "history": []
   },
@@ -282,17 +296,34 @@
     "related_capabilities": [
       "inference"
     ],
-    "related_lanes": [],
+    "related_lanes": [
+      "runtimes-05",
+      "runtimes-06",
+      "runtimes-07",
+      "runtimes-11",
+      "runtimes-12",
+      "runtimes-14"
+    ],
     "question": "Can a controlled evaluation attribute communication and compute time separately for each partition strategy?",
     "promotion": "Attribute communication and compute time separately for each partition strategy.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-27",
-    "state": "The guides document partition strategies; useful routing and communication costs depend on the actual device topology. ExTV demonstrates phase-aware expert placement and compact activation exchange on one asymmetric two-CUDA-card setup; this is not mixed-vendor peer transfer.",
+    "assessed": "2026-12-29",
+    "state": "The guides document partition strategies; useful routing and communication costs depend on the actual device topology. ExTV demonstrates phase-aware expert placement and compact activation exchange on one asymmetric two-CUDA-card setup; this is not mixed-vendor peer transfer. Radiance reports same-vendor scaling with native MXFP4 expert bytes in a modified checkpoint. Basalt documents hybrid dense TP and whole-expert placement. Datacenter collectives and asymmetric simulations do not validate mixed CUDA/HIP small-message latency.",
     "sources": [
       "expert",
       "multi-gpu",
       "tensorfold-dual-r9700-03e39d5c",
-      "basalt-deepseek-flash-source"
+      "basalt-deepseek-flash-source",
+      "hetccl-kim",
+      "hetccl-wang",
+      "msccl",
+      "hexgen",
+      "hexgen-2",
+      "asymgroup",
+      "radiance-native-tp",
+      "basalt-native-hybrid",
+      "radiance-nano-native-mxfp4-tp",
+      "basalt-modelfile-spec"
     ],
     "history": [
       "tensorfold-dual-r9700-03e39d5c"

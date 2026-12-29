@@ -1887,8 +1887,8 @@
     "schema_version": 1,
     "lane_id": "runtimes-12",
     "title": "Heterogeneous AMD and NVIDIA inference",
-    "reviewed_on": "2026-12-24",
-    "summary": "Start with independent placement: keep the latency-sensitive model on one supported device and route a separate workload to another. This avoids moving intermediate activations between vendors. For a model that exceeds one card’s memory, layer splitting is a capacity candidate. The sources reviewed do not demonstrate a stable AMD–NVIDIA split at occupied 256k context or a decode advantage over one card. On a PCIe Gen3 ×4 path, compare the same model, quantization and actual prompt length. Record cold prefill, single-stream decode, host transfers per generated token, memory peaks and correctness separately from aggregate throughput.",
+    "reviewed_on": "2026-12-29",
+    "summary": "Mixed AMD–NVIDIA expert and layer splits run in published prototypes, usually with host staging. Compare against fitting solo native execution and independent placement. The exact R9700/5060 Ti native MXFP4, occupied-256K target is unverified.",
     "tools": [
       {
         "id": "llama-layer",
@@ -1989,9 +1989,62 @@
         "purpose": "Splits layer pipelines and MoE expert compute across TCP peers; replays recoverable inference state and can splice text streams after Head failure.",
         "scope": "Author measurements and tests only; after tool-call emission the proxy refuses splicing. No exact R9700 heterogeneous replication.",
         "reviewed_on": "2026-12-24"
+      },
+      {
+        "id": "seabraid",
+        "name": "Seabraid",
+        "kind": "runtime",
+        "url": "https://github.com/saltwater-research/seabraid/tree/98e1c41affbd38f73b9097c05603713c74592036",
+        "source": "https://github.com/saltwater-research/seabraid/tree/98e1c41affbd38f73b9097c05603713c74592036",
+        "purpose": "Versioned expert-provider ABI and host-staged HIP/CUDA execution in patched Strata.",
+        "scope": "R9700 and RTX 3090 author results; not cross-vendor TP or an established fitting-solo speedup.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "strata-cuda-hip-expert-helper",
+        "name": "Strata CUDA/HIP expert helper prototype",
+        "kind": "runtime",
+        "url": "https://github.com/alizand1992/Strata/tree/abb684a1bd0a420e15489d5578f6a218d1603c44",
+        "source": "https://github.com/alizand1992/Strata/tree/abb684a1bd0a420e15489d5578f6a218d1603c44",
+        "purpose": "Use registered shared host buffers for routed expert work across two vendor processes.",
+        "scope": "RTX 5060 Ti plus RX 9060 XT. Historical gains against SSD spill; not direct P2P or merged upstream.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "strata-mixedgpu",
+        "name": "Strata-MixedGPU",
+        "kind": "runtime",
+        "url": "https://github.com/civcode/Strata-MixedGPU/blob/49ff29aa9ac41144b51e516b397be8f257cb6f51/docs/MIXED_SPLIT.md",
+        "source": "https://github.com/civcode/Strata-MixedGPU/blob/49ff29aa9ac41144b51e516b397be8f257cb6f51/docs/MIXED_SPLIT.md",
+        "purpose": "Assign contiguous layers to separate native CUDA and HIP processes.",
+        "scope": "Host-shared layer split, not TP or direct P2P.",
+        "reviewed_on": "2026-12-29"
       }
     ],
-    "milestones": []
+    "milestones": [
+      {
+        "id": "seabraid-strata-live",
+        "date": "2026-11-17",
+        "title": "Seabraid reports native HIP/CUDA expert execution on one host",
+        "source": "https://github.com/saltwater-research/seabraid/tree/98e1c41affbd38f73b9097c05603713c74592036",
+        "change": "Patched Strata used an R9700 and RTX 3090 in both role orders; the tests do not establish a fitting same-primary speedup.",
+        "kind": "published-experiment",
+        "tools": [
+          "seabraid"
+        ]
+      },
+      {
+        "id": "warpgrid-expert-banks",
+        "date": "2026-12-22",
+        "title": "Warpgrid merges remote expert banks and proportional overflow",
+        "source": "https://github.com/cglab-public/warpgrid/pull/270",
+        "change": "TCP whole-expert execution supports a local TP primary. One three-vendor test regressed decode; auto standby can have no assigned work.",
+        "kind": "integration",
+        "tools": [
+          "warpgrid"
+        ]
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -4699,8 +4752,8 @@
     "schema_version": 1,
     "lane_id": "runtimes-13",
     "title": "Tensor, pipeline and expert parallelism",
-    "summary": "Partition strategies place different demands on the links between devices. In a wide-area layer pipeline, activations cross each stage boundary and the number of accepted tokens per pass affects how much network latency each generated token incurs.",
-    "reviewed_on": "2026-12-27",
+    "summary": "Choose tensor, whole-expert or pipeline boundaries per operation. Include small-message startup, synchronization, quant-block legality and verified transport, not just capacity and aggregate bandwidth.",
+    "reviewed_on": "2026-12-29",
     "tools": [
       {
         "id": "lampas",
@@ -4721,6 +4774,86 @@
         "purpose": "Places experts by layer across GPU, RAM and NVMe and reduces helper-link traffic with producer-side aggregation and compact activations.",
         "scope": "One RTX 5090 + 4070 Ti SUPER (Gen3 x1 helper). Author cold 103K prompt 52.6 to 21.1 s in earlier stack; no RDNA4 or mixed-vendor validation.",
         "reviewed_on": "2026-12-27"
+      },
+      {
+        "id": "hetccl-kim",
+        "name": "HetCCL (Kim et al.)",
+        "kind": "interface",
+        "url": "https://github.com/mcrl/hetccl/tree/4dfddf5b5a66fbdf5be009e58302391d9fd8c8a6",
+        "source": "https://github.com/mcrl/hetccl/tree/4dfddf5b5a66fbdf5be009e58302391d9fd8c8a6",
+        "purpose": "Unify CUDA/HIP collective calls over RDMA between vendor islands.",
+        "scope": "V100 and Radeon PRO W7800 cluster demonstration, not same-host AMD–NVIDIA P2P. Restricted commercial reuse.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "hetccl-wang",
+        "name": "HetCCL (Wang et al.)",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2605.31000",
+        "source": "https://arxiv.org/abs/2605.31000",
+        "purpose": "Connect vendor-native reductions through border communicators and RNIC-to-device transport.",
+        "scope": "Distinct from Kim's code. Cluster/disaggregated serving, not desktop TP; no verified public implementation.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "msccl",
+        "name": "MSCCL",
+        "kind": "interface",
+        "url": "https://github.com/Azure/msccl/tree/87048bd294599ed1ce5c2a10908583ee3a87b226",
+        "source": "https://github.com/Azure/msccl/tree/87048bd294599ed1ce5c2a10908583ee3a87b226",
+        "purpose": "Generate and run topology-specific collective schedules on supported backends.",
+        "scope": "MIT. Homogeneous accelerator measurements, not a unified mixed-vendor communicator.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "hexgen",
+        "name": "HexGen",
+        "kind": "runtime",
+        "url": "https://github.com/Relaxed-System-Lab/HexGen/tree/949414d1be18e504752508c0559cb966ddf999f4",
+        "source": "https://github.com/Relaxed-System-Lab/HexGen/tree/949414d1be18e504752508c0559cb966ddf999f4",
+        "purpose": "Assign asymmetric TP and pipeline stages under hardware and network constraints.",
+        "scope": "Apache 2.0, CUDA implementation. Findings are request-rate and SLO improvements, not per-token or cross-vendor gains.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "hexgen-2",
+        "name": "HexGen-2",
+        "kind": "research-method",
+        "url": "https://arxiv.org/abs/2502.07903",
+        "source": "https://arxiv.org/abs/2502.07903",
+        "purpose": "Schedule separate prefill/decode replicas and KV transfers with graph partitioning and max-flow.",
+        "scope": "Cluster CUDA/NCCL. Separate deployable code release not verified.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "asymgroup",
+        "name": "AsymGroup",
+        "kind": "research-method",
+        "url": "https://dtl.yonsei.ac.kr/docs/International_Journal/%5B2025%5D%5BACCESS%5D%20AsymGroup.pdf",
+        "source": "https://dtl.yonsei.ac.kr/docs/International_Journal/%5B2025%5D%5BACCESS%5D%20AsymGroup.pdf",
+        "purpose": "Optimize unequal 2D tensor-parallel groups under topology and device constraints.",
+        "scope": "IEEE Access 2025, A100 simulation at batch 200, not a mixed-vendor execution measurement.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "radiance-native-tp",
+        "name": "Radiance native TP and RAD v2",
+        "kind": "runtime",
+        "url": "https://github.com/elestril/radiance/blob/be9bcf820d64efac4bb60975dd13c68537d2da58/spec.md",
+        "source": "https://github.com/elestril/radiance/blob/be9bcf820d64efac4bb60975dd13c68537d2da58/spec.md",
+        "purpose": "Separate canonical encodings from kernel-native layouts and implement width-sharded experts and native reductions.",
+        "scope": "Pinned fork spec; same-vendor Nano scaling is from a distinct branch and artifact.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "basalt-native-hybrid",
+        "name": "Basalt native tensor and expert modes",
+        "kind": "runtime",
+        "url": "https://github.com/jesdga95/basalt/blob/f3f0a0d9d9c66c4a6e4624ee295224ef11b15c42/docs/configuration/gpus.md",
+        "source": "https://github.com/jesdga95/basalt/blob/f3f0a0d9d9c66c4a6e4624ee295224ef11b15c42/docs/configuration/gpus.md",
+        "purpose": "Combine local TP, distributed whole experts, CPU miss paths and model-specific native layouts.",
+        "scope": "MIT. Blackwell full runtime, selected Ada/Ampere helpers, not CUDA/HIP or Turing.",
+        "reviewed_on": "2026-12-29"
       }
     ],
     "milestones": [
@@ -4744,6 +4877,39 @@
         "kind": "published-experiment",
         "tools": [
           "basalt-deepseek-flash"
+        ]
+      },
+      {
+        "id": "hexgen-disaggregated",
+        "date": "2025-02-11",
+        "title": "HexGen-2 co-optimizes prefill/decode placement and KV transfer",
+        "source": "https://arxiv.org/abs/2502.07903",
+        "change": "The authors report mean 1.3× DistServe throughput at the same budget on a heterogeneous NVIDIA cluster.",
+        "kind": "research",
+        "tools": [
+          "hexgen-2"
+        ]
+      },
+      {
+        "id": "kim-hetccl-preprint",
+        "date": "2026-01-30",
+        "title": "Kim et al. report native cross-vendor collectives over RDMA",
+        "source": "https://arxiv.org/abs/2601.22585",
+        "change": "V100 and Radeon PRO W7800 nodes share a collective API over RDMA; no intra-node mixed-vendor path was validated.",
+        "kind": "research",
+        "tools": [
+          "hetccl-kim"
+        ]
+      },
+      {
+        "id": "wang-hetccl-preprint",
+        "date": "2026-05-29",
+        "title": "Wang et al. introduce vendor-border communicators",
+        "source": "https://arxiv.org/abs/2605.31000",
+        "change": "A separate project measures hierarchy-aware mixed-vendor RDMA, not PCIe-only consumer TP.",
+        "kind": "research",
+        "tools": [
+          "hetccl-wang"
         ]
       }
     ]
@@ -5007,5 +5173,35 @@
       }
     ],
     "milestones": []
+  },
+  {
+    "schema_version": 1,
+    "lane_id": "runtimes-07",
+    "title": "Quantized inference kernels",
+    "tools": [
+      {
+        "id": "exllamav3-turing",
+        "name": "ExLlamaV3 Turing port",
+        "kind": "platform-port",
+        "url": "https://github.com/weicj/exllamav3-turing/blob/1e9a4a20ac1a8103d74731b63dfc1f989c219bce/doc/sm75.md",
+        "source": "https://github.com/weicj/exllamav3-turing/blob/1e9a4a20ac1a8103d74731b63dfc1f989c219bce/doc/sm75.md",
+        "purpose": "Run EXL3 with SM75-specific MMA, copy and attention kernels.",
+        "scope": "MIT. Tesla T4 parity/timings, not Quadro/NemoChonk worker tests.",
+        "reviewed_on": "2026-12-29"
+      },
+      {
+        "id": "strata-exl3-native",
+        "name": "Strata EXL3 fork",
+        "kind": "platform-port",
+        "url": "https://github.com/nasone32/Strata-EXL3-fork/tree/be2ad2838c55376856362d8551ec9cfa0292de92",
+        "source": "https://github.com/nasone32/Strata-EXL3-fork/tree/be2ad2838c55376856362d8551ec9cfa0292de92",
+        "purpose": "Load supported EXL3 weights directly and execute on HIP or CPU.",
+        "scope": "Fork with same-vendor author measurements; no verified native mixed-vendor EXL3.",
+        "reviewed_on": "2026-12-29"
+      }
+    ],
+    "milestones": [],
+    "summary": "Quantized kernel support depends on instruction set, packing and model operations. The EXL3 cases are experimental ports, not evidence of backend interchangeability.",
+    "reviewed_on": "2026-12-29"
   }
 ]

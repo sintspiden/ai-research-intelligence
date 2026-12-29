@@ -50,5 +50,6 @@
   "investigations/ssd-native-inference.md": "runtimes-14",
   "investigations/gpu-lab.md": "runtimes-03",
   "investigations/diet-video-expert-pruning.md": "video-11",
-  "investigations/fastflowlm.md": "runtimes-14"
+  "investigations/fastflowlm.md": "runtimes-14",
+  "investigations/native-heterogeneous-inference.md": "runtimes-12"
 }

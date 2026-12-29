@@ -2652,5 +2652,65 @@
       "video-11"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2605-31000",
+    "date": "2026-05-29",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2605.31000",
+    "title": "HetCCL: Enabling Collective Communication For Mixed-Vendor Heterogeneous Clusters",
+    "url": "https://arxiv.org/abs/2605.31000",
+    "summary": "Wang et al. connect vendor-native reductions with host-controlled device RDMA. They report 17–19× Gloo mixed collective bandwidth and disaggregated inference gains, not same-host CUDA/HIP TP.",
+    "lanes": [
+      "runtimes-12",
+      "runtimes-13"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2601-22585",
+    "date": "2026-01-30",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2601.22585",
+    "title": "HetCCL: Efficient LLM Training on Heterogeneous Vendor GPUs",
+    "url": "https://arxiv.org/abs/2601.22585",
+    "summary": "Kim et al. wrap native CUDA/HIP on V100 and Radeon PRO W7800 nodes linked by RDMA. Llama 3.2 1B training approached the sum of homogeneous throughputs; same-node P2P was not validated.",
+    "lanes": [
+      "runtimes-12",
+      "runtimes-13"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2502-07903",
+    "date": "2025-02-11",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2502.07903",
+    "title": "HexGen-2: Disaggregated Generative Inference of LLMs in Heterogeneous Environment",
+    "url": "https://arxiv.org/abs/2502.07903",
+    "summary": "Graph partitioning and max-flow place prefill and decode replicas and route KV transfers. OPT-30B/Llama 2 70B serving averaged 1.3× DistServe throughput at equal budget, on NVIDIA GPUs.",
+    "lanes": [
+      "runtimes-12",
+      "runtimes-13"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2311-11514",
+    "date": "2023-11-20",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2311.11514",
+    "title": "HexGen: Generative Inference of Large Language Model over Heterogeneous Environment",
+    "url": "https://arxiv.org/abs/2311.11514",
+    "summary": "Asymmetric TP/PP places Llama 2 70B across heterogeneous CUDA clusters. Up to 4× greater request-rate tolerance or a tighter latency deadline at comparable budget, not 4× token throughput.",
+    "lanes": [
+      "runtimes-12",
+      "runtimes-13"
+    ],
+    "kind": "preprint"
   }
 ]

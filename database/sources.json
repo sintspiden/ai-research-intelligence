@@ -1035,5 +1035,90 @@
     "id": "fastflowlm-qwen4-bench",
     "title": "FastFlowLM: Qwen4 LowMem, cache and DFlash 2 measurements",
     "url": "https://fastflowlm.com/docs/benchmarks/qwen4_results/"
+  },
+  {
+    "id": "seabraid",
+    "title": "Seabraid",
+    "url": "https://github.com/saltwater-research/seabraid/tree/98e1c41affbd38f73b9097c05603713c74592036"
+  },
+  {
+    "id": "strata-cuda-hip-expert-helper",
+    "title": "Strata CUDA/HIP expert helper prototype",
+    "url": "https://github.com/alizand1992/Strata/tree/abb684a1bd0a420e15489d5578f6a218d1603c44"
+  },
+  {
+    "id": "strata-mixedgpu",
+    "title": "Strata-MixedGPU",
+    "url": "https://github.com/civcode/Strata-MixedGPU/blob/49ff29aa9ac41144b51e516b397be8f257cb6f51/docs/MIXED_SPLIT.md"
+  },
+  {
+    "id": "hetccl-kim",
+    "title": "HetCCL (Kim et al.)",
+    "url": "https://github.com/mcrl/hetccl/tree/4dfddf5b5a66fbdf5be009e58302391d9fd8c8a6"
+  },
+  {
+    "id": "hetccl-wang",
+    "title": "HetCCL (Wang et al.)",
+    "url": "https://arxiv.org/abs/2605.31000"
+  },
+  {
+    "id": "msccl",
+    "title": "MSCCL",
+    "url": "https://github.com/Azure/msccl/tree/87048bd294599ed1ce5c2a10908583ee3a87b226"
+  },
+  {
+    "id": "hexgen",
+    "title": "HexGen",
+    "url": "https://github.com/Relaxed-System-Lab/HexGen/tree/949414d1be18e504752508c0559cb966ddf999f4"
+  },
+  {
+    "id": "hexgen-2",
+    "title": "HexGen-2",
+    "url": "https://arxiv.org/abs/2502.07903"
+  },
+  {
+    "id": "asymgroup",
+    "title": "AsymGroup",
+    "url": "https://dtl.yonsei.ac.kr/docs/International_Journal/%5B2025%5D%5BACCESS%5D%20AsymGroup.pdf"
+  },
+  {
+    "id": "radiance-native-tp",
+    "title": "Radiance native TP and RAD v2",
+    "url": "https://github.com/elestril/radiance/blob/be9bcf820d64efac4bb60975dd13c68537d2da58/spec.md"
+  },
+  {
+    "id": "basalt-native-hybrid",
+    "title": "Basalt native tensor and expert modes",
+    "url": "https://github.com/jesdga95/basalt/blob/f3f0a0d9d9c66c4a6e4624ee295224ef11b15c42/docs/configuration/gpus.md"
+  },
+  {
+    "id": "exllamav3-turing",
+    "title": "ExLlamaV3 Turing port",
+    "url": "https://github.com/weicj/exllamav3-turing/blob/1e9a4a20ac1a8103d74731b63dfc1f989c219bce/doc/sm75.md"
+  },
+  {
+    "id": "strata-exl3-native",
+    "title": "Strata EXL3 fork",
+    "url": "https://github.com/nasone32/Strata-EXL3-fork/tree/be2ad2838c55376856362d8551ec9cfa0292de92"
+  },
+  {
+    "id": "warpgrid-expert-pool-262",
+    "title": "Warpgrid cross-vendor whole-expert banks",
+    "url": "https://github.com/cglab-public/warpgrid/pull/262"
+  },
+  {
+    "id": "warpgrid-expert-pool-270",
+    "title": "Warpgrid proportional expert placement and local TP",
+    "url": "https://github.com/cglab-public/warpgrid/pull/270"
+  },
+  {
+    "id": "radiance-nano-native-mxfp4-tp",
+    "title": "Radiance same-vendor Nano TP measurements",
+    "url": "https://huggingface.co/gostar77/NemoChonk-Nano-95B-A7B-Preview-radiance"
+  },
+  {
+    "id": "basalt-modelfile-spec",
+    "title": "Basalt BASALTMF section specification",
+    "url": "https://github.com/jesdga95/basalt/blob/f3f0a0d9d9c66c4a6e4624ee295224ef11b15c42/docs/model-file.md"
   }
 ]
