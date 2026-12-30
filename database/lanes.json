@@ -78,11 +78,12 @@
     "question": "Can a controlled evaluation run a reference operator on each claimed backend and record version-specific failures?",
     "promotion": "Run a reference operator on each claimed backend and record version-specific failures.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-19",
-    "state": "Backend support varies by feature and build options. A successful build establishes neither parity nor throughput.",
+    "assessed": "2026-12-31",
+    "state": "Backend support varies by feature and build options. A successful build establishes neither parity nor throughput. Strata 0.2.46 replaced the Linux AMD nightly runtime with ROCm 7.14.1. The release team reports successful 110K and post-reset 36K Nano runs on the RX 7900 XT and RX 6700 XT. Its Windows R9700 Qwen4 figures use Q4_0 KV and compare different pinning behavior. These checks qualify the Linux repair on the tested cards and leave Linux R9700 long-context coding fidelity open.",
     "sources": [
       "matrix",
-      "buildopts"
+      "buildopts",
+      "strata-0246-amd-runtime"
     ],
     "history": [
       "nemochonk-nano-radiance",
@@ -432,10 +433,13 @@
     "related_lanes": [],
     "question": "Can a controlled evaluation measure encoder plus decoder latency and image-conditioned correctness at the same input size?",
     "promotion": "Measure encoder plus decoder latency and image-conditioned correctness at the same input size.",
-    "status": "not-assessed",
-    "assessed": null,
-    "state": null,
-    "sources": [],
+    "status": "scoped-evidence",
+    "assessed": "2026-12-31",
+    "state": "In Maya 1.2.48, a NemoChonk Nano image turn can temporarily free GPU-resident expert weights to make space for the vision encoder. After encoding, the runtime releases the encoder memory and restores the experts for text generation. The pinned tests exercise lending, rollback and restoration with simulated device operations. End-to-end image-turn latency, peak memory and image-conditioned answer quality on an 8 GiB Turing card remain unmeasured in these sources.",
+    "sources": [
+      "maya-1248-vision",
+      "maya-1248-vision-tests"
+    ],
     "history": []
   },
   {

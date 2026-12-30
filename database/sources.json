@@ -1125,5 +1125,20 @@
     "id": "strata-0245-r9700-qwen4",
     "title": "Strata 0.2.45 release benchmark against 0.2.44 on R9700 (release revision 233fe3b)",
     "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.45"
+  },
+  {
+    "id": "strata-0246-amd-runtime",
+    "title": "Strata 0.2.46 Linux AMD runtime and reset measurements (d339af1)",
+    "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.46"
+  },
+  {
+    "id": "maya-1248-vision",
+    "title": "Maya 1.2.48 on-demand vision memory sharing",
+    "url": "https://github.com/mw00/project-maya/releases/tag/v1.2.48"
+  },
+  {
+    "id": "maya-1248-vision-tests",
+    "title": "Maya pinned vision memory lending and restoration tests",
+    "url": "https://github.com/mw00/project-maya/blob/580ba5b5aeb9c1d21c952ab5e4ce896f2374d0a8/tests/nemochonk/test_vision_vram_lend.cpp"
   }
 ]
