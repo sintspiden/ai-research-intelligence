@@ -177,13 +177,16 @@
     "question": "Can a controlled evaluation compare occupied-cache bytes and retrieval accuracy at equal token count?",
     "promotion": "Compare occupied-cache bytes and retrieval accuracy at equal token count.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-28",
-    "state": "Choose by bottleneck. For one long prompt limited by resident memory, compare cache precision at fixed weights and attention architecture. For several active requests, measure how tightly blocks pack. For repeated prompts, measure saved prefill. CPU or storage tiers trade recomputation for transfer and miss latency. At a 256k target, record actual occupied input tokens and reserve output space. Compare one filled stream and simultaneous filled streams separately. Report peak GPU and host memory in GiB, cold and warm time to first token, decode rate, repeat-run stability and task correctness. Reserve headroom for weights, recurrent or index state, draft models and runtime buffers. zLLM shows short document-prefix caching using either quantized tensor pages or native llama.cpp slots. Neither establishes lower live KV memory or occupied long-context fidelity.",
+    "assessed": "2027-01-01",
+    "state": "Choose by bottleneck. For one long prompt limited by resident memory, compare cache precision at fixed weights and attention architecture. For several active requests, measure how tightly blocks pack. For repeated prompts, measure saved prefill. CPU or storage tiers trade recomputation for transfer and miss latency. At a 256k target, record actual occupied input tokens and reserve output space. Compare one filled stream and simultaneous filled streams separately. Report peak GPU and host memory in GiB, cold and warm time to first token, decode rate, repeat-run stability and task correctness. Reserve headroom for weights, recurrent or index state, draft models and runtime buffers. zLLM shows short document-prefix caching using either quantized tensor pages or native llama.cpp slots. Neither establishes lower live KV memory or occupied long-context fidelity. LastKV changes the model through post-training. Its shared global cache uses 2 KiB per token in BF16 versus 20 for the original Qwen4-35B-A3B. The pinned card reports 733 output tokens/s at batch 6 versus 1,646 at batch 30 on one H100 at 256K. The author’s separate serving chart reports 740 versus 1,882 across its concurrency sweep. These measure aggregate decode capacity. In the author’s evaluation, 256K RULER fell from 91.7 to 87.5. No matched single-stream Radeon coding result was established.",
     "sources": [
       "hicache",
       "trial",
       "zllm-v021",
-      "lmcache-storage-study"
+      "lmcache-storage-study",
+      "lastkv-qwen4-measurements",
+      "lastkv-qwen4-preview",
+      "lastkv-serving"
     ],
     "history": []
   },

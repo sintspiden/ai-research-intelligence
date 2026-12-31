@@ -1140,5 +1140,20 @@
     "id": "maya-1248-vision-tests",
     "title": "Maya pinned vision memory lending and restoration tests",
     "url": "https://github.com/mw00/project-maya/blob/580ba5b5aeb9c1d21c952ab5e4ce896f2374d0a8/tests/nemochonk/test_vision_vram_lend.cpp"
+  },
+  {
+    "id": "lastkv-qwen4-measurements",
+    "title": "LastKV author evaluation and H100 serving curves",
+    "url": "https://zefancai.com/en/blog/lastkv/"
+  },
+  {
+    "id": "lastkv-qwen4-preview",
+    "title": "LastKV-Qwen4-Preview checkpoint and release measurements",
+    "url": "https://huggingface.co/ZefanCai/LastKV-Qwen4-Preview/tree/d48c500c8eb7e7bc4a8b2279c2d87c054223d569"
+  },
+  {
+    "id": "lastkv-serving",
+    "title": "LastKV shared-cache implementation and vLLM V1 integration",
+    "url": "https://github.com/Zefan-Cai/LastKV/tree/16481546c8b85acbe2e6f663ad0b69990330e0e4"
   }
 ]
