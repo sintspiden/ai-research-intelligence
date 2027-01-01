@@ -11,13 +11,13 @@
   "database/capabilities.json": "f6faaa0a860ecbc04c759620a9043896b764c1ce2ee0a7f681c767931ade21af",
   "database/schema.json": "c6d0fccf2c6cdc7c2180f71e92aca4b49c602d69bba6705be54d683a01f166ca",
   "database/events.json": "0f420e52954e20a8d3a1a10b3fab74a98486ac62afa20ec505ba0b995e27b708",
-  "database/sources.json": "4d298a04e700e22cdabc1ce38b0f7caaa682715f3692cf02a53e0981724131c5",
+  "database/sources.json": "a4484a9cf0189b208ada584d346511adfbf6d8bb13749dfc02040640ec8cc89c",
   "database/assessments.json": "82c570aed23dac92009fbf9fcbc484321084153f08ce38cd598d613be2ffbb60",
-  "database/lanes.json": "be93771b0b4649178343b31b9783d794997dfbaf8d8daadedf0865ac3c592875",
+  "database/lanes.json": "435e868395f0064242892d51d1bb30553a907a1be62a30edf14c3d62893d881a",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
-  "database/papers.json": "59582c681a089439d133f581bde984138e6a272a70c785352bd2770137f99863",
-  "database/landscapes.json": "c475500913b918af2403625c7d9096abef0aeaac6602861c00097ac41b073c7c",
+  "database/papers.json": "c551697dfc4e2ca5aaa2c2b76820ac5b22869c271abfb6f6f0f366e783fc0ef3",
+  "database/landscapes.json": "8f88290183ded955f84132d41d08896155a3bcc43355e605564ef4f4761615bf",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -97,5 +97,6 @@
   "investigations/native-heterogeneous-inference.md": "1f46bebc61d473982b063f8db18e6fcc1a6794f5f221cd14bea63c84f8c16d1d",
   "briefings/daily/2026-12-30.md": "37626847a7bbd31a449a37e25e9c6f7514bcb409ed7f73202390a78e1b038a44",
   "briefings/daily/2026-12-31.md": "b4932a2bf9ffa00a17d8626bd2b3008853b226e7826383bb8d48649c615a5b0e",
-  "briefings/daily/2027-01-01.md": "7e6a37304c8ab56c24028fc1c97e038788ae14255cf9652aadc25b105482b71b"
+  "briefings/daily/2027-01-01.md": "7e6a37304c8ab56c24028fc1c97e038788ae14255cf9652aadc25b105482b71b",
+  "investigations/lacuna-alien-science.md": "fd2689075baec87b05e4f38d0a8bfdb54eeaf033e51405cd7cc8dbc4a1632c5f"
 }

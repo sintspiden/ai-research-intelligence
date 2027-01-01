@@ -3465,12 +3465,16 @@
     ],
     "related_lanes": [
       "training-01",
-      "training-04"
+      "training-04",
+      "formal-02",
+      "formal-03",
+      "formal-04",
+      "harness-14"
     ],
     "question": "How does experiment search perform under matched budgets?",
     "promotion": "Confirm the selected result with independent held-out evaluation.",
     "status": "scoped-evidence",
-    "assessed": "2026-12-28",
+    "assessed": "2027-01-02",
     "state": "Start with a greedy baseline when a cheap, repeatable metric gives clear feedback. In FML-bench, greedy search nearly matched the strongest tree-search agent; widening exploration after a plateau did best among seven strategies. Fork-and-Flush separately found that fixed-budget branches and fresh chats improved normalized scores on its 13-task suite. These are different experiments. For a C# build-time trial, the practical inference is to preserve correctness checks, freeze the scorer, and rerun the winner on a separately held-out build before adopting it. GPU Lab provides calibrated kernel comparisons and workload regression checks. Its Lean replay checks decision arithmetic, not kernel correctness.",
     "sources": [
       "fork-flush",
@@ -3480,7 +3484,16 @@
       "auto-case-scroll",
       "auto-case-eigh",
       "fml-bench-study",
-      "gpu-lab-source"
+      "gpu-lab-source",
+      "lacuna",
+      "lacuna-construction",
+      "lacuna-mcp",
+      "lacuna-client",
+      "lacuna-paper",
+      "alien-science",
+      "alien-code",
+      "alien-weights",
+      "alien-data"
     ],
     "history": [],
     "facets": [
@@ -3518,6 +3531,11 @@
         "id": "field-reports",
         "label": "Field reports and transfer",
         "state": "Three first-person accounts use different endpoints. Shopify measured parse-plus-render time and allocations with regression tests. The Vesuvius team tracked overlap on a repeatedly observed scroll. A GPU MODE entrant followed a kernel leaderboard result with time to sustained training quality. The dated reports below document the measurement conditions and where the gains held up."
+      },
+      {
+        "id": "literature-composition",
+        "label": "Literature mapping and compositional discovery",
+        "state": "Lacuna exposes hosted paper and direction retrieval through MCP and CLI. Alien Science separately ranks combinations of idea atoms using learned coherence and estimated availability, producing more diverse portfolios than the tested LLM prompt baselines. A literature-grounded rank proposes a candidate; it cannot replace prior-art checks or independent acceptance."
       }
     ]
   },

@@ -1155,5 +1155,50 @@
     "id": "lastkv-serving",
     "title": "LastKV shared-cache implementation and vLLM V1 integration",
     "url": "https://github.com/Zefan-Cai/LastKV/tree/16481546c8b85acbe2e6f663ad0b69990330e0e4"
+  },
+  {
+    "id": "lacuna",
+    "title": "Lacuna research map",
+    "url": "https://lacuna.tiptreesystems.com/"
+  },
+  {
+    "id": "lacuna-construction",
+    "title": "How Lacuna is made",
+    "url": "https://lacuna.tiptreesystems.com/how-lacuna-is-made"
+  },
+  {
+    "id": "lacuna-mcp",
+    "title": "Lacuna MCP",
+    "url": "https://lacuna.tiptreesystems.com/mcp"
+  },
+  {
+    "id": "lacuna-client",
+    "title": "Lacuna MCP and CLI implementation",
+    "url": "https://github.com/tiptreesystems/lacuna-research-mcp/tree/ee9dd87d7106765506faf4d35ec9183f4ba4ffde"
+  },
+  {
+    "id": "lacuna-paper",
+    "title": "Lacuna: A Research Map for Machine Learning",
+    "url": "https://arxiv.org/abs/2606.26246"
+  },
+  {
+    "id": "alien-science",
+    "title": "The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions",
+    "url": "https://arxiv.org/abs/2603.01092"
+  },
+  {
+    "id": "alien-code",
+    "title": "Alien Science implementation",
+    "url": "https://github.com/alejandrohdez00/alien-space-of-science/tree/9007d03167cdc0cd4963f1a649b2f7e3f290b6a1"
+  },
+  {
+    "id": "alien-weights",
+    "title": "Alien Science scorer checkpoints",
+    "url": "https://huggingface.co/alejandrohdez/alien-models"
+  },
+  {
+    "id": "alien-data",
+    "title": "Alien Science corpus and decoded proposals",
+    "url": "https://huggingface.co/datasets/alejandrohdez/alien-data"
   }
 ]

@@ -2712,5 +2712,33 @@
       "runtimes-13"
     ],
     "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2606-26246",
+    "date": "2026-06-24",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2606.26246",
+    "title": "Lacuna: A Research Map for Machine Learning",
+    "url": "https://arxiv.org/abs/2606.26246",
+    "summary": "Connects paper records to source-linked concept clusters and generated research directions. The authors report LitSearch Recall@10 of 0.538 vs 0.424 for OpenScholar v3; this is retrieval evidence, not validation of generated proposals.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
+  },
+  {
+    "id": "arxiv-2603-01092",
+    "date": "2026-03-01",
+    "date_basis": "arXiv v1 submission",
+    "date_precision": "day",
+    "date_source": "https://arxiv.org/abs/2603.01092",
+    "title": "The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions",
+    "url": "https://arxiv.org/abs/2603.01092",
+    "summary": "Ranks combinations of literature-derived ideas by coherence and low estimated author availability. In v3 the selected portfolios were more diverse than the LLM baselines; the forward-in-time audit recovers atom combinations, not verified discoveries.",
+    "lanes": [
+      "autoresearch"
+    ],
+    "kind": "preprint"
   }
 ]

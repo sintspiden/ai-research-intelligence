@@ -1029,7 +1029,7 @@
     "schema_version": 1,
     "lane_id": "autoresearch",
     "title": "Autoresearch",
-    "reviewed_on": "2026-12-28",
+    "reviewed_on": "2027-01-02",
     "summary": "Start with a greedy baseline when a cheap, repeatable metric gives clear feedback. In FML-bench, greedy search nearly matched the strongest tree-search agent; widening exploration after a plateau did best among seven strategies. Fork-and-Flush separately found that fixed-budget branches and fresh chats improved normalized scores on its 13-task suite. These are different experiments. For a C# build-time trial, the practical inference is to preserve correctness checks, freeze the scorer, and rerun the winner on a separately held-out build before adopting it.",
     "tools": [
       {
@@ -1191,6 +1191,56 @@
         "purpose": "Calibrates device rates, ranks traces, compares kernels and gates workload regressions.",
         "scope": "Physical R9700 evidence; CUDA and Level Zero experimental. Lean checks decision arithmetic only.",
         "reviewed_on": "2026-12-28"
+      },
+      {
+        "id": "lacuna",
+        "name": "Lacuna research map",
+        "kind": "catalog",
+        "url": "https://lacuna.tiptreesystems.com/",
+        "purpose": "Find source-linked papers, concept clusters, directions, benchmarks and associated assets.",
+        "scope": "Generated reports and directions are not independently verified; corpus is hosted.",
+        "source": "https://lacuna.tiptreesystems.com/",
+        "reviewed_on": "2027-01-02"
+      },
+      {
+        "id": "lacuna-client",
+        "name": "Lacuna MCP and CLI implementation",
+        "kind": "workflow",
+        "url": "https://github.com/tiptreesystems/lacuna-research-mcp/tree/ee9dd87d7106765506faf4d35ec9183f4ba4ffde",
+        "purpose": "Read-only MCP and CLI through a public HTTP API; also supports a hosted MCP endpoint.",
+        "scope": "MIT client, not a self-hostable corpus. Numeric rate limit not verified.",
+        "source": "https://github.com/tiptreesystems/lacuna-research-mcp/tree/ee9dd87d7106765506faf4d35ec9183f4ba4ffde",
+        "reviewed_on": "2027-01-02"
+      },
+      {
+        "id": "alien-code",
+        "name": "Alien Science implementation",
+        "kind": "workflow",
+        "url": "https://github.com/alejandrohdez00/alien-space-of-science/tree/9007d03167cdc0cd4963f1a649b2f7e3f290b6a1",
+        "purpose": "Offline scoring over combinations using released coherence and availability models.",
+        "scope": "Reference proposal decoding uses a hosted LLM; local substitutions and ROCm performance unverified.",
+        "source": "https://github.com/alejandrohdez00/alien-space-of-science/tree/9007d03167cdc0cd4963f1a649b2f7e3f290b6a1",
+        "reviewed_on": "2027-01-02"
+      },
+      {
+        "id": "alien-weights",
+        "name": "Alien Science scorer checkpoints",
+        "kind": "research-method",
+        "url": "https://huggingface.co/alejandrohdez/alien-models",
+        "purpose": "Released checkpoints for coherence and cognitive availability.",
+        "scope": "Rank proposals relative to the authors’ corpus; do not verify claims.",
+        "source": "https://huggingface.co/alejandrohdez/alien-models",
+        "reviewed_on": "2027-01-02"
+      },
+      {
+        "id": "alien-data",
+        "name": "Alien Science corpus and decoded proposals",
+        "kind": "dataset",
+        "url": "https://huggingface.co/datasets/alejandrohdez/alien-data",
+        "purpose": "Published method units, atom assignments, training data and decoded proposals.",
+        "scope": "Literature snapshot, not an exhaustive inventory of ideas.",
+        "source": "https://huggingface.co/datasets/alejandrohdez/alien-data",
+        "reviewed_on": "2027-01-02"
       }
     ],
     "milestones": [
@@ -1273,6 +1323,30 @@
           "hym140-traces"
         ],
         "source": "https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hym140-hy4-trajectories"
+      },
+      {
+        "id": "alien-science-first-preprint",
+        "date": "2026-03-01",
+        "title": "Alien Science introduces coherence and availability ranking",
+        "change": "Scores combinations of reusable ideas to search outside familiar research communities; evaluation does not establish independent discoveries.",
+        "kind": "research",
+        "tools": [
+          "alien-code",
+          "alien-weights",
+          "alien-data"
+        ],
+        "source": "https://arxiv.org/abs/2603.01092"
+      },
+      {
+        "id": "lacuna-map-preprint",
+        "date": "2026-06-24",
+        "title": "Lacuna publishes research-map evaluation",
+        "change": "Source-linked concept clusters and directions support retrieval; author-reported LitSearch Recall@10 0.538 vs 0.424 OpenScholar v3.",
+        "kind": "research",
+        "tools": [
+          "lacuna"
+        ],
+        "source": "https://arxiv.org/abs/2606.26246"
       }
     ]
   },
