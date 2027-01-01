@@ -1200,5 +1200,20 @@
     "id": "alien-data",
     "title": "Alien Science corpus and decoded proposals",
     "url": "https://huggingface.co/datasets/alejandrohdez/alien-data"
+  },
+  {
+    "id": "basalt-four-history-report",
+    "title": "Basalt four-history adapter transfer on RTX 5090 and 8 GB RTX 5060 Ti",
+    "url": "https://github.com/jesdga95/basalt/issues/5659#issuecomment-8257006653"
+  },
+  {
+    "id": "radiance-qwen4-1m-comparison",
+    "title": "Radiance 2.13.0 Qwen4 IQ6R at 512K and 1M",
+    "url": "https://github.com/kr4ckhe4d/local-llm-benchmarks/blob/f62e062064cd6d94f0f3c8143f1c1edfad38cf03/radiance-256k.md#qwen4-at-1m-2027-01-01"
+  },
+  {
+    "id": "radiance-qwen4-1m-retrieval",
+    "title": "Radiance Qwen4 IQ6R occupied-token retrieval and summary measurements",
+    "url": "https://github.com/kr4ckhe4d/local-llm-benchmarks/blob/f62e062064cd6d94f0f3c8143f1c1edfad38cf03/benchmarks/qwen4-1m/run-checks/iq6r-1m/needle-iq6r-1m.json"
   }
 ]
