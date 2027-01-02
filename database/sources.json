@@ -1215,5 +1215,10 @@
     "id": "radiance-qwen4-1m-retrieval",
     "title": "Radiance Qwen4 IQ6R occupied-token retrieval and summary measurements",
     "url": "https://github.com/kr4ckhe4d/local-llm-benchmarks/blob/f62e062064cd6d94f0f3c8143f1c1edfad38cf03/benchmarks/qwen4-1m/run-checks/iq6r-1m/needle-iq6r-1m.json"
+  },
+  {
+    "id": "openthink-verified-ouroboros",
+    "title": "OpenThink-Verified-Ouroboros dataset and generation recipe",
+    "url": "https://huggingface.co/datasets/Ouroboros-Research/OpenThink-Verified-Ouroboros/blob/da1ee93d1acc68a04c84f34345a77e0a08d05522/README.md"
   }
 ]

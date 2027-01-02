@@ -845,7 +845,7 @@
     "schema_version": 1,
     "lane_id": "training-03",
     "title": "Synthetic training data",
-    "reviewed_on": "2026-12-24",
+    "reviewed_on": "2027-01-03",
     "summary": "For structured supervised examples, Data Designer makes schemas and checks explicit; Distilabel gives finer control over a multi-stage pipeline. For engineering tasks, start from trusted tests or replayable state transitions. A toy .NET inventory API can check stock conservation and idempotency with xUnit and expose a plausible but wrong call. Hold out whole repositories or scenario families before generating variants. Record the seed, teacher, verifier and license; sample disagreements where judgment is unavoidable. Export fixed traces for supervised fine-tuning or package executable tasks for RL. Compare verified outcomes on the held-out student tasks. Training cost and local GPU fit remain unmeasured.",
     "tools": [
       {
@@ -987,6 +987,16 @@
         "purpose": "Uses out-of-sample class probabilities to prioritize possible labeling issues.",
         "scope": "Flags for review. Not a generic loss-based or open-ended text cleanup rule.",
         "reviewed_on": "2026-12-24"
+      },
+      {
+        "id": "openthink-verified-ouroboros",
+        "name": "OpenThink-Verified-Ouroboros",
+        "kind": "dataset",
+        "url": "https://huggingface.co/datasets/Ouroboros-Research/OpenThink-Verified-Ouroboros",
+        "purpose": "Download 19,969 reasoning and chat SFT conversations, with documented generation, cross-family auditing and deterministic checks on defined puzzle subsets.",
+        "scope": "Train-only release; generator and audit scripts not shipped. No controlled student improvement reported.",
+        "source": "https://huggingface.co/datasets/Ouroboros-Research/OpenThink-Verified-Ouroboros/blob/da1ee93d1acc68a04c84f34345a77e0a08d05522/README.md",
+        "reviewed_on": "2027-01-03"
       }
     ],
     "milestones": [

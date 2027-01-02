@@ -2023,7 +2023,8 @@
     "sources": [
       "sdg-original",
       "sdg-roadmap",
-      "sdg-agent"
+      "sdg-agent",
+      "openthink-verified-ouroboros"
     ],
     "history": []
   },
@@ -2073,7 +2074,8 @@
       "distillation-sft",
       "distillation-trl",
       "distillation-steering",
-      "gradiated-grad"
+      "gradiated-grad",
+      "openthink-verified-ouroboros"
     ],
     "history": [],
     "facets": [

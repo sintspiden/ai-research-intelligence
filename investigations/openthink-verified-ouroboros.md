@@ -1,0 +1,38 @@
+# OpenThink-Verified-Ouroboros: synthetic reasoning data and production pipeline
+
+Reviewed January 3, 2027 JST. This is a released supervised fine-tuning dataset and a documented data-production recipe, not a released data factory or evidence that a student improves after training.
+
+## Release and composition
+
+[Dataset card](https://huggingface.co/datasets/Ouroboros-Research/OpenThink-Verified-Ouroboros/blob/da1ee93d1acc68a04c84f34345a77e0a08d05522/README.md) · [Pinned files](https://huggingface.co/datasets/Ouroboros-Research/OpenThink-Verified-Ouroboros/tree/da1ee93d1acc68a04c84f34345a77e0a08d05522) · [Manifest](https://huggingface.co/datasets/Ouroboros-Research/OpenThink-Verified-Ouroboros/blob/da1ee93d1acc68a04c84f34345a77e0a08d05522/manifest.json) · [Author discussion](https://www.reddit.com/r/LocalLaMA/comments/1yzn7a9/no_lab_level_datasets_exist_so_i_made_one/)
+
+Hugging Face reports **19,969 English conversations in 14 configured train-only subsets**. The 14 configured JSONL files total about 178 MB; the Hub's converted Parquet totals about 79 MB. The repository tree also contains a 4.33 MB WildChat file not exposed as a configured subset; the card says WildChat was dropped. That orphan file should not be included by a wildcard loader. The manifest counts **32,885,478 OLMo-3 tokens**, including **29,089,240 assistant-masked tokens**; these are publisher counts, not a retokenization for another model. The uploader declares **CC BY 4.0**, credits [Nemotron-SFT-Science-v2](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Science-v2) for STEM seeds and Wikipedia Vital Articles (source text CC BY-SA 4.0) for grounding. The card describes newly generated dialogues, not raw article copies; the declared license is not an independent rights audit.
+
+| Configured slice | Conversations | Contents |
+| --- | ---: | --- |
+| STEM | 2,448 | 1,972 DeepSeek and 476 Kimi traces; card reports the 476 share seed IDs with the DeepSeek slice |
+| State tracking, epistemic logic and math | 5,556 | Three tracking configs (2,804), two logic configs (1,753), and three-turn math (999) |
+| Wikipedia-grounded chat | 8,542 | Three configurations; the 6,541-row DeepSeek variant accounts for 39.1% of all reported tokens |
+| Persona and cross-cultural discussion | 3,423 | 1,027 persona dialogues and 1,198 each single/multi-turn nuance; card documents shared first turns across the nuance pair |
+
+Rows provide conversation IDs, source/subset, topic, turn count, role/content messages and serialized provenance metadata. The assistant target combines an explicit five-part synthetic trace and a final answer. It is text distillation, not teacher-logit distillation or a record of hidden model reasoning. The release contains no held-out split. Group shared STEM seeds and nuance base IDs before splitting; do not confuse exact deduplication or suppression of reference text with benchmark decontamination.
+
+## What produced it
+
+| Stage | Author-documented implementation | What can be reproduced from the release |
+| --- | --- | --- |
+| Seed and answer generation | Sample upstream STEM prompts or generate tracking and propositional-logic instances. A Python state simulator and exhaustive truth-table solver generate labels for defined puzzle families | Design is described; the named generator scripts, exact seed inventories and solver executions were not in the pinned tree |
+| Teacher execution | DeepSeek V4.1 Flash 1214 for much of STEM, math and multi-turn synthesis; Kimi K2.8 for the initial STEM slice and k3.2-flash for other subsets and audits; k3.1-pro appears in a logic experiment. Locally self-hosted Gemma 4 31B handles some simulation, prose and checks. DeepSeek's largest chat subset uses cached article context | Model routes and roles are described. Generator metadata is not always uniform: the viewer shows a 1017 generator label in the epistemic subset while the card labels final traces 1214; these may be different stages. Exact API routing, hardware, concurrency, cost, retries and execution logs were not verified. Gemini 3.8 Flash and Gemini 4 Helium assisted pipeline development, not row generation, per the card |
+| Audit and repair | STEM: solve with reference withheld, compare candidate solutions without source labels, and let a different model family assess problem validity and reasoning. At most one targeted repair, then re-audit or quarantine. For some qualitative slices, a critic must point to the offending text | Structured audit fields and the control flow are documented, but no released grader suite, audit logs or reject archive were found. Model-family diversity does not make the verdict independent ground truth |
+| Isolation and staging | Keep hidden persona details out of trace backfill; retain the original reply. Use distinct blind prompts. Enforce trace structure and schema, remove exact duplicates and recognizable meta-leaks, then count tokenizer and assistant-masked tokens | Final rows, manifest and tag-transformation examples are public. Named scripts such as `verify_traces.py` and `build_hf_staging.py` are not shipped. Packaging is inspectable; end-to-end regeneration is not verified |
+
+The useful production pattern is to keep answer keys and generator-only context out of the writing stage, check software-verifiable facts with code, use a separate judge only where judgment is necessary, and run deterministic hygiene *after* judge acceptance. Keep task-level source IDs and audit outcomes so a later release can explain which rows changed and why.
+
+## What the checks actually showed
+
+- **Upstream STEM defects, author audit:** DeepSeek disagreed with the reference on 555 of 1,719 sampled Nemotron seeds. The uploader adjudicated 552 disagreements, labeling 235 reference answers wrong, 184 questions underspecified and two with neither solution valid (421/552). This is a selected disagreement set with model adjudication, **not** a measured defect rate for all Nemotron data. No independent adjudication was found.
+- **Leakage and hygiene, author counts:** The manifest records 559 discarded rows and zero format-gate drops in staging, not zero earlier rejects. The author found 347 older Kimi STEM traces with indirect reference language missed by a model judge. Removing private persona context from the backfill was associated with clean-pass improvement from 65/99 to 869/895 judged. These are pipeline measurements, not a random audit of the public rows. The reported approximate 99.5% accuracy in the release discussion is an estimate, not an independently measured result.
+- **Reasoning depth, not student learning:** The harder Kimi logic runs reportedly improved gate pass rates after making the generated, visible content carry the reasoning and adjusting word-count rules. That measures production yield against those gates. A correct final label from a deterministic oracle does not establish that every prose step is valid.
+- **Training outcomes:** The author mentions using the data for a 0.5B model. No linked student checkpoint, matched fine-tuning comparison, measured generalization gain or independent evaluation was found. A useful future comparison is equal-token SFT with shared seed families kept out of evaluation and trace-plus-answer compared directly with the same answers alone.
+
+Catalogue classification: [Synthetic training data](https://sintspiden.github.io/ai-research-intelligence/#lane-training-03) and [Distillation](https://sintspiden.github.io/ai-research-intelligence/#lane-training-05), within Training and Adaptation. Watch for pinned releases, published generators and audit artifacts, independent error and contamination checks, and held-out student results.

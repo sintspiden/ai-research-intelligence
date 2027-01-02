@@ -11,13 +11,13 @@
   "database/capabilities.json": "f6faaa0a860ecbc04c759620a9043896b764c1ce2ee0a7f681c767931ade21af",
   "database/schema.json": "c6d0fccf2c6cdc7c2180f71e92aca4b49c602d69bba6705be54d683a01f166ca",
   "database/events.json": "0f420e52954e20a8d3a1a10b3fab74a98486ac62afa20ec505ba0b995e27b708",
-  "database/sources.json": "6f9e1990fed6acaab92444793cd63deebd34f9d04404a8f7f15160d321b87c64",
+  "database/sources.json": "4d36d4a272e25ea1b415f45e41a8cdf19e6d077eddef9cebfc364c6356ee7aac",
   "database/assessments.json": "82c570aed23dac92009fbf9fcbc484321084153f08ce38cd598d613be2ffbb60",
-  "database/lanes.json": "78b513833075eeae6826dbd15a8acad64fbb6f7f100364903a28ebde5e97c1b4",
+  "database/lanes.json": "2cfde6c1a7de50d1409debccc84ef13c0ed52ffa2680d5d99cd7a47009e2350d",
   "database/coverage-schema.json": "5ca2721055950b70cfe8063708c4865ec916b209475d17fd23b29223f39f5c40",
   "database/crosswalk.json": "4efe35696f4c9084e3124d90db3030c12a4ca6a1fb3d6e95564645b9f6cd286d",
   "database/papers.json": "c551697dfc4e2ca5aaa2c2b76820ac5b22869c271abfb6f6f0f366e783fc0ef3",
-  "database/landscapes.json": "8f88290183ded955f84132d41d08896155a3bcc43355e605564ef4f4761615bf",
+  "database/landscapes.json": "9b5005abe39140dfaa5cf35fb7f214cf53babf03f86cf5f3919ea44e4d43923f",
   "investigations/agent-memory.md": "cc0886c59402e215b124da3e2e680c3fc942bec329d5beb7380bc59e623215db",
   "investigations/agent-memory-verification.md": "4431cf0ce8e5b7e639a008ef169d46c65c7520aa25bce0f9fcc8ae01af7c660c",
   "briefings/daily/2026-12-06.md": "643f655a38ea56d9c39c9b0c68139dd6d194d0b82f6b6a76d1d7365be01a2206",
@@ -99,5 +99,6 @@
   "briefings/daily/2026-12-31.md": "b4932a2bf9ffa00a17d8626bd2b3008853b226e7826383bb8d48649c615a5b0e",
   "briefings/daily/2027-01-01.md": "7e6a37304c8ab56c24028fc1c97e038788ae14255cf9652aadc25b105482b71b",
   "investigations/lacuna-alien-science.md": "fd2689075baec87b05e4f38d0a8bfdb54eeaf033e51405cd7cc8dbc4a1632c5f",
-  "briefings/daily/2027-01-02.md": "ef16c739d70ed020d026f5ffb4b45c1307d34e1efad4ff9255eb9628cfcd80c3"
+  "briefings/daily/2027-01-02.md": "ef16c739d70ed020d026f5ffb4b45c1307d34e1efad4ff9255eb9628cfcd80c3",
+  "investigations/openthink-verified-ouroboros.md": "f31af41e6d09050b6f38f9606c8c54966cf607f0f7c0ab202d4a829e8a076802"
 }
